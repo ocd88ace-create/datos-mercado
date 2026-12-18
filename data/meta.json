@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T06:31:38+00:00",
+ "actualizado": "2026-12-18T18:55:11+00:00",
  "activos": {
   "NDX": {
    "simbolo": "^NDX",
@@ -24,30 +24,30 @@
   },
   "SX5E": {
    "simbolo": "^STOXX50E",
-   "ultimo": "2026-12-17",
-   "filas": 4945,
-   "añadidos": 0,
+   "ultimo": "2026-12-18",
+   "filas": 4946,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "IBEX": {
    "simbolo": "^IBEX",
-   "ultimo": "2026-12-17",
-   "filas": 8475,
-   "añadidos": 0,
+   "ultimo": "2026-12-18",
+   "filas": 8476,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "DAX": {
    "simbolo": "^GDAXI",
-   "ultimo": "2026-12-17",
-   "filas": 9856,
-   "añadidos": 0,
+   "ultimo": "2026-12-18",
+   "filas": 9857,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "N225": {
    "simbolo": "^N225",
    "ultimo": "2026-12-18",
    "filas": 10058,
-   "añadidos": 2,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "URTH": {
