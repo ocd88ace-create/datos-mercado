@@ -1,16 +1,16 @@
 {
-  "_ayuda": "Ajustes de las alertas por correo de la página Rotación Nasdaq con fondos. Deben coincidir con los que uses en la página. Cambia un valor y guarda: la próxima actualización diaria lo usará. El repositorio es público: aquí no hay ni debe haber importes. activas: true o false. regla: combo (combinada), mom (momentum), sma (tendencia), vol (solo volatilidad) o bh (mantener). refugio: TREND (bonos euro si suben; si no, monetario), MM (monetario), MOMG (el mejor de bonos, oro y monetario) o MOMW (el mismo con bolsa mundial). revision: m (mensual), w (semanal) o ws (semanal solo para bajar el Nasdaq). umbral, volatilidad_objetivo y gastos_nasdaq en %. aviso_aportacion: true para recibir el recordatorio de la aportación el primer día hábil de cada mes. destino_aportacion: pesos (repartida como la cartera), ndxrot (al Nasdaq; la revisión siguiente la reparte) o ndx (al Nasdaq sin rotar).",
+  "_ayuda": "Ajustes de las alertas por correo de la página Rotación Nasdaq con fondos. Deben coincidir con los que uses en la página: la página los usa la primera vez que la abres en un navegador y avisa si no coinciden. Cambia un valor y guarda: la próxima actualización diaria lo usará. El repositorio es público: aquí no hay ni debe haber importes. activas: true o false. regla: combo (combinada), mom (momentum), sma (tendencia), vol (solo volatilidad) o bh (mantener). refugio: TREND (bonos euro si suben; si no, monetario), MM (monetario), MOMG (el mejor de bonos, oro y monetario) o MOMW (el mismo con bolsa mundial). revision: m (mensual), w (semanal) o ws (semanal solo para bajar el Nasdaq). umbral, volatilidad_objetivo y gastos_nasdaq en %. aviso_aportacion: true para recibir el recordatorio de la aportación el último día hábil de cada mes, para pedirla el primer día hábil del siguiente. destino_aportacion: pesos (repartida como la cartera), ndxrot (al Nasdaq; la revisión siguiente la reparte) o ndx (al Nasdaq sin rotar).",
   "activas": true,
-  "regla": "combo",
+  "regla": "mom",
   "refugio": "TREND",
   "revision": "m",
-  "meses": 10,
+  "meses": 8,
   "volatilidad_objetivo": 20,
   "ventana_volatilidad": 63,
   "umbral": 5,
   "sesiones_traspaso": 3,
   "gastos_nasdaq": 0.40,
   "inicio": "1999-01-04",
-  "aviso_aportacion": false,
+  "aviso_aportacion": true,
   "destino_aportacion": "pesos"
 }

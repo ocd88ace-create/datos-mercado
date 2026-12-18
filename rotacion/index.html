@@ -93,7 +93,7 @@ tr.sel td{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .pr .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
 .pr b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
 .i-acc{background:var(--acc)}.i-bh{background:var(--bh)}.i-mute{background:var(--mute)}
-.note{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}.cfgwarn{color:light-dark(#a3123a,#ff9fb8);font-weight:500}
 ol.steps{padding-left:22px;margin:0}ol.steps li{margin:10px 0;max-width:78ch}
 ul{padding-left:22px}li{margin:6px 0}
 details{margin:14px 0}
@@ -251,7 +251,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   <h2 id="a-title">Calculando…</h2>
   <p class="sub" id="a-sub"></p>
   <div class="acard" id="a-ops" hidden></div>
-  <p class="note mt"><b>Avisos por correo.</b> Cuando una revisión pide traspasar, la actualización diaria abre una incidencia en GitHub y GitHub te la envía por correo, hacia las 14:30 en invierno y las 15:30 en verano (hora peninsular) del día hábil siguiente a la revisión. Usa los ajustes de <a href="https://github.com/ocd88ace-create/datos-mercado/blob/main/config/alertas-rotacion.json">config/alertas-rotacion.json</a> (los recomendados, salvo que los cambies), no los de esta página: si aquí usas otra estrategia, cámbiala también allí. Si quieres, también te recuerda la aportación de cada mes. Las incidencias son públicas y no llevan importes; los euros de tu cartera solo están aquí.</p>
+  <p class="note mt"><b>Avisos por correo.</b> Cuando una revisión pide traspasar, la actualización diaria abre una incidencia en GitHub y GitHub te la envía por correo, hacia las 14:30 en invierno y las 15:30 en verano (hora peninsular) del día hábil siguiente a la revisión. Si quieres, también te recuerda la aportación el último día hábil de cada mes, para que la pidas el primero. Los avisos siguen los ajustes de <a href="https://github.com/ocd88ace-create/datos-mercado/blob/main/config/alertas-rotacion.json">config/alertas-rotacion.json</a>, que ves justo debajo. La primera vez que abres la página en un navegador usa esos mismos ajustes; lo que cambies aquí se guarda en ese navegador. Las incidencias son públicas y no llevan importes: los euros de tu cartera solo están en esta página.</p>
+  <p class="note" id="a-cfg" hidden></p>
   <h3>Próximas fechas</h3>
   <p class="note">Días hábiles de la zona euro. Si tu plataforma cierra algún otro día, la operación pasa al siguiente.</p>
   <div class="scroll"><table class="stack" id="a-cal"></table></div>
@@ -985,14 +986,33 @@ function update(){
   const alt={};for(const fq of ['m','w','ws'])alt[fq]={r:fq===P.fq?rs:run(D,R,f,{...o,freq:fq})};for(const fq in alt)alt[fq].m=metrics(D,alt[fq].r);
   const keep=S?{roRange:S.roRange,aF:S.aF}:{roRange:5,aF:'all'};
   S={P,f,rs,rb,full,alt,ms:alt[P.fq].m,mb:metrics(D,rb),...keep};
-  renderHoy();renderBT();renderAlerts();renderRot();stratSum();
+  renderHoy();renderBT();renderAlerts();renderRot();stratSum();renderCfg();
 }
 let tmr=0;const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,180);};
+/* ---------- ajustes guardados en este navegador y estrategia de los avisos por correo ---------- */
+const SETK='rotacion-ajustes-v1',SAVE=['rule','ref','fq','apm',...PRM.filter(x=>x!=='fin')];
+let CFG=null;
+const savedSet=(()=>{try{return JSON.parse(localStorage.getItem(SETK)||'null');}catch(e){return null;}})();
+function applySet(o){for(const id of SAVE){const x=o[id];if(x==null||x==='')continue;const el=$(id);if(el.tagName==='SELECT'&&![...el.options].some(op=>op.value===String(x)))continue;el.value=String(x);}}
+function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(Object.fromEntries(SAVE.map(id=>[id,$(id).value]))));}catch(e){}}
+const cfgToSet=c=>({rule:c.regla,ref:c.refugio,fq:c.revision,apm:c.destino_aportacion,n:c.meses,vt:c.volatilidad_objetivo,vn:c.ventana_volatilidad,th:c.umbral,L:c.sesiones_traspaso,ter:c.gastos_nasdaq,ini:c.inicio});
+if(savedSet)applySet(savedSet);
+function renderCfg(){
+  const el=$('a-cfg');if(!CFG||!S){el.hidden=true;return;}el.hidden=false;
+  if(CFG.activas===false){el.textContent='Los avisos por correo están apagados (activas: false en config/alertas-rotacion.json).';return;}
+  const c=cfgToSet(CFG),P=S.P,cr={n:Math.round(+c.n||10),vt:(+c.vt||20)/100,vn:Math.round(+c.vn||63)},k=RL[c.rule]?c.rule:'combo';
+  const usesN=['combo','mom','sma'].includes(k),usesV=['combo','vol'].includes(k);
+  const dif=P.rule!==k||(usesN&&P.n!==cr.n)||(usesV&&(Math.abs(P.vt-cr.vt)>1e-9||P.vn!==cr.vn))||(k!=='bh'&&P.ref!==c.ref)||P.fq!==c.fq||Math.abs(P.th-(+c.th||0)/100)>1e-9||(CFG.aviso_aportacion===true&&P.ap>0&&P.apm!==c.apm);
+  let t='Tus avisos por correo siguen: '+ruleName(cr,k,false)+(k!=='bh'?' · refugio '+(RFS[c.ref]||c.ref):'')+' · revisión '+(FQN[c.fq]||'').toLowerCase()+' · umbral del '+(+c.th||0)+' %'+(CFG.aviso_aportacion===true?' · recordatorio de las aportaciones a fin de mes, '+(APM[c.apm]||''):'')+'.';
+  el.textContent='';el.append(t);
+  if(dif){const w=document.createElement('span');w.className='cfgwarn';w.textContent=' Ojo: aquí estás usando otra estrategia, así que lo que ves en la página no coincide con los correos. Cambia los ajustes de una de las dos.';el.append(w);}
+}
 let prevRule=$('rule').value;
 $('rule').addEventListener('change',()=>{const r=$('rule').value;if(+$('n').value===RL[prevRule].n)$('n').value=RL[r].n;prevRule=r;update();});
 $('ref').addEventListener('change',update);$('fq').addEventListener('change',update);$('apm').addEventListener('change',update);
 for(const id of PRM){$(id).addEventListener('input',later);$(id).addEventListener('change',update);}
-$('reset').addEventListener('click',()=>{for(const id of PRM)$(id).value=id==='fin'&&D?D.date[D.n-1]:id==='n'?RL[$('rule').value].n:DEF[id];update();});
+$('reset').addEventListener('click',()=>{for(const id of PRM)$(id).value=id==='fin'&&D?D.date[D.n-1]:id==='n'?RL[$('rule').value].n:DEF[id];update();saveSet();});
+for(const id of SAVE){$(id).addEventListener('change',saveSet);if(PRM.includes(id))$(id).addEventListener('input',saveSet);}
 const PFK=[...ASSETS,'SLV'];
 for(const a of PFK){const el=$('pf-'+a);el.addEventListener('input',()=>{try{localStorage.setItem('rotacion-cartera-v1',JSON.stringify(Object.fromEntries(PFK.map(x=>[x,$('pf-'+x).value]))));}catch(e){}renderPF();renderAlerts();});}
 try{const sv=JSON.parse(localStorage.getItem('rotacion-cartera-v1')||'{}');for(const a of PFK)if(sv[a])$('pf-'+a).value=sv[a];}catch(e){}
@@ -1035,6 +1055,9 @@ async function getText(u,onp){const r=await fetch(u,{cache:'no-cache'});if(!r.ok
   $('status').textContent=st+'.';
   if(src==='historico.csv'&&location.hostname!=='ocd88ace-create.github.io')$('st-fija').hidden=false;
   $('fin').max=$('ini').max=D.date[D.n-1];if(!$('fin').value)$('fin').value=D.date[D.n-1];
+  for(const u of ['../config/alertas-rotacion.json','https://raw.githubusercontent.com/ocd88ace-create/datos-mercado/main/config/alertas-rotacion.json']){
+    try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.regla){CFG=j;break;}}}catch(e){}}
+  if(CFG&&!savedSet){applySet(cfgToSet(CFG));prevRule=$('rule').value;}
   update();
 })();
 }
