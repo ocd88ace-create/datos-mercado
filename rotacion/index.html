@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rotación Nasdaq con fondos</title>
-<meta name="claude:search" content="Panel que simula y sigue una estrategia de inversión en un fondo indexado al Nasdaq-100 que, cuando el índice pierde tendencia o se vuelve muy volátil, traspasa parte del dinero a fondos de bonos euro o monetarios. Muestra la señal del mes, un backtest desde 1999 frente a mantener el fondo, la lista de traspasos, pruebas de robustez y fondos concretos con ISIN. Cartel de laboratorio con banda azul oxford, gráficos de líneas y barras. También: market timing, rotación de activos, media móvil de 10 meses, momentum.">
+<meta name="claude:search" content="Panel que simula y sigue una estrategia de inversión en un fondo indexado al Nasdaq-100 que, cuando el índice pierde tendencia o se vuelve muy volátil, traspasa parte del dinero a fondos de bonos euro o monetarios. Muestra la señal, las alertas con lo que hay que vender y comprar en cada momento, cuándo rota y si conviene revisar cada semana, un backtest desde 1999 frente a mantener el fondo con aportaciones opcionales, pruebas de robustez y fondos concretos con ISIN. Cada ajuste tiene una ventana de ayuda. Cartel de laboratorio con banda azul oxford, gráficos de líneas y barras. También: market timing, rotación de activos, media móvil de 10 meses, momentum.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,12 +32,11 @@ header .wrap{padding-top:24px}
 .tabs a:focus-visible{outline:2px solid #fff;outline-offset:-5px}
 .strat{background:var(--soft);border-bottom:1px solid var(--line)}
 .strat .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;padding-block:12px}
-.strat label{flex:1 1 280px;max-width:470px}
 body[data-v=pruebas] .strat,body[data-v=fondos] .strat,body[data-v=metodo] .strat{display:none}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500;align-content:start}
 select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px;width:100%}
 button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+button[aria-pressed=true]{background:light-dark(#0b1f4b,#eef1f8);border-color:light-dark(#0b1f4b,#eef1f8);color:light-dark(#fff,#0b1530)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 main>section{display:none;padding:28px 0 64px}
 main>section.on{display:block}
@@ -112,6 +111,28 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 dl{margin:0}dt{font-weight:700;margin-top:10px}dd{margin:2px 0 0;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color:var(--mute)}
 .mt{margin-top:28px}
+[hidden]{display:none!important}
+.fld{display:grid;gap:4px;align-content:start}
+.lt{display:flex;align-items:center;gap:6px;min-height:24px;font-size:14px;color:var(--mute);font-weight:500}
+.lt label{display:inline;font-size:inherit;color:inherit}
+.q{position:relative;flex:none;display:inline-grid;place-items:center;width:22px;height:22px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:700 13px/1 "Red Hat Text",system-ui,sans-serif;cursor:help}
+.q::after{content:"";position:absolute;inset:-11px}
+.q:hover,.q[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.pop{position:fixed;z-index:30;top:0;left:0;width:max-content;max-width:min(360px,calc(100vw - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;box-shadow:0 8px 28px rgb(0 0 0/.2)}
+.pop p{margin:0 0 6px;max-width:none}.pop p:last-child{margin-bottom:0}
+.sgrid{display:grid;gap:10px 18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.f-rule,.f-ref,.f-apm{grid-column:span 3}.f-fq{grid-column:span 2}}
+.sd>summary{display:none}
+@media(max-width:699px){.sd>summary{display:flex;gap:10px;font-size:15px;color:var(--ink)}.sd>summary::after{content:"Cambiar";margin-left:auto;color:var(--acc);font-weight:700}.sd[open]>summary::after{content:"Cerrar"}.sd[open]>summary{margin-bottom:6px}}
+.status a{color:#fff}
+.acard{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:6px 18px 10px;background:var(--panel);margin-top:18px;max-width:900px}
+.acard.on{border-left-color:var(--acc)}
+.acard ul{margin:6px 0}
+.mk{stroke:var(--panel);stroke-width:1.5}.mk-down{fill:var(--acc)}.mk-up{fill:var(--c-NDX)}.mk-ref{fill:var(--ink)}
+.lg svg{vertical-align:-1px;margin-right:6px}
+.kd{color:var(--acc)}.ku{color:var(--c-NDX)}
+#ro-lga{display:contents}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.hb{grid-template-columns:96px minmax(0,1fr) 52px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -122,30 +143,32 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
  <div class="wrap">
   <h1>Rotación Nasdaq con fondos</h1>
   <p class="status" id="status" role="status">Cargando datos…</p>
+  <p class="status" id="st-fija" hidden>Copia fija: no se actualiza sola. La versión que se actualiza cada día laborable es la de GitHub Pages, cuando esté activada: <a href="https://ocd88ace-create.github.io/datos-mercado/rotacion/">ocd88ace-create.github.io/datos-mercado/rotacion</a>.</p>
+  <p class="status warn" id="st-nodata" hidden>No he podido descargar los datos. Si has abierto un archivo descargado, el navegador no le deja leer los datos de su carpeta y los pide a GitHub; si tampoco llegan, revisa la conexión o abre la versión de <a href="https://ocd88ace-create.github.io/datos-mercado/rotacion/">GitHub Pages</a>.</p>
   <nav class="tabs" aria-label="Secciones">
-   <a href="#hoy">Hoy</a><a href="#backtest">Backtest</a><a href="#operaciones">Operaciones</a><a href="#pruebas">Pruebas</a><a href="#fondos">Fondos</a><a href="#metodo">Método</a>
+   <a href="#hoy">Hoy</a><a href="#alertas">Alertas</a><a href="#rotaciones">Rotaciones</a><a href="#backtest">Backtest</a><a href="#pruebas">Pruebas</a><a href="#fondos">Fondos</a><a href="#metodo">Método</a>
   </nav>
  </div>
 </header>
 <div class="strat">
  <div class="wrap">
-  <label>Regla
-   <select id="rule">
-    <option value="combo">Combinada: tendencia + volatilidad (recomendada)</option>
+  <details class="sd" id="sd" open>
+   <summary><span id="sd-t">Estrategia</span></summary>
+   <div class="sgrid">
+    <div class="fld f-rule"><div class="lt"><label for="rule">Regla</label><button type="button" class="q" data-h="rule" aria-label="Qué significa «Regla»" aria-describedby="hp-rule">?</button></div><select id="rule"><option value="combo">Combinada: tendencia + volatilidad (recomendada)</option>
     <option value="mom">Momentum de 12 meses</option>
     <option value="sma">Tendencia: media de 10 meses</option>
     <option value="vol">Solo volatilidad</option>
-    <option value="bh">Mantener siempre el Nasdaq</option>
-   </select>
-  </label>
-  <label>Refugio cuando sale del Nasdaq
-   <select id="ref">
-    <option value="TREND">Bonos euro si suben; si no, monetario (recomendado)</option>
+    <option value="bh">Mantener siempre el Nasdaq</option></select></div>
+    <div class="fld f-ref"><div class="lt"><label for="ref">Refugio cuando sale del Nasdaq</label><button type="button" class="q" data-h="ref" aria-label="Qué significa «Refugio cuando sale del Nasdaq»" aria-describedby="hp-ref">?</button></div><select id="ref"><option value="TREND">Bonos euro si suben; si no, monetario (recomendado)</option>
     <option value="MM">Siempre monetario</option>
     <option value="MOMG">El mejor de bonos, oro (ETC) y monetario</option>
-    <option value="MOMW">El mejor de bonos, oro, bolsa mundial y monetario</option>
-   </select>
-  </label>
+    <option value="MOMW">El mejor de bonos, oro, bolsa mundial y monetario</option></select></div>
+    <div class="fld f-fq"><div class="lt"><label for="fq">Revisión</label><button type="button" class="q" data-h="fq" aria-label="Qué significa «Revisión»" aria-describedby="hp-fq">?</button></div><select id="fq"><option value="m">Mensual, a fin de mes (recomendada)</option><option value="w">Semanal: cada viernes y a fin de mes</option><option value="ws">Semanal solo para bajar el Nasdaq</option></select></div>
+    <div class="fld f-ap"><div class="lt"><label for="ap">Aportación al mes (€)</label><button type="button" class="q" data-h="ap" aria-label="Qué significa «Aportación al mes (€)»" aria-describedby="hp-ap">?</button></div><input id="ap" type="number" min="0" step="50" value="0" inputmode="decimal"></div>
+    <div class="fld f-apm"><div class="lt"><label for="apm">Destino de la aportación</label><button type="button" class="q" data-h="apm" aria-label="Qué significa «Destino de la aportación»" aria-describedby="hp-apm">?</button></div><select id="apm"><option value="pesos">Repartida como la cartera de la estrategia</option><option value="ndxrot">Al Nasdaq; la revisión siguiente la reparte</option><option value="ndx">Al Nasdaq y se queda ahí (no rota)</option></select></div>
+   </div>
+  </details>
  </div>
 </div>
 <main>
@@ -171,11 +194,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   <h3>Mi cartera</h3>
   <p class="note">Escribe cuánto tienes hoy en cada fondo y la página calcula los traspasos en euros. Se guarda solo en este navegador.</p>
   <div class="params">
-   <label>Fondo Nasdaq-100 (€)<input id="pf-NDX" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-   <label>Fondo de bonos euro (€)<input id="pf-EGB" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-   <label>Fondo monetario (€)<input id="pf-MM" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-   <label>Oro, ETC (€)<input id="pf-GOLD" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
-   <label>Fondo bolsa mundial (€)<input id="pf-WORLD" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label>
+   <div class="fld"><div class="lt"><label for="pf-NDX">Fondo Nasdaq-100 (€)</label><button type="button" class="q" data-h="pf-NDX" aria-label="Qué significa «Fondo Nasdaq-100 (€)»" aria-describedby="hp-pf-NDX">?</button></div><input id="pf-NDX" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+   <div class="fld"><div class="lt"><label for="pf-EGB">Fondo de bonos euro (€)</label><button type="button" class="q" data-h="pf-EGB" aria-label="Qué significa «Fondo de bonos euro (€)»" aria-describedby="hp-pf-EGB">?</button></div><input id="pf-EGB" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+   <div class="fld"><div class="lt"><label for="pf-MM">Fondo monetario (€)</label><button type="button" class="q" data-h="pf-MM" aria-label="Qué significa «Fondo monetario (€)»" aria-describedby="hp-pf-MM">?</button></div><input id="pf-MM" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+   <div class="fld"><div class="lt"><label for="pf-GOLD">Oro, ETC (€)</label><button type="button" class="q" data-h="pf-GOLD" aria-label="Qué significa «Oro, ETC (€)»" aria-describedby="hp-pf-GOLD">?</button></div><input id="pf-GOLD" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+   <div class="fld"><div class="lt"><label for="pf-WORLD">Fondo bolsa mundial (€)</label><button type="button" class="q" data-h="pf-WORLD" aria-label="Qué significa «Fondo bolsa mundial (€)»" aria-describedby="hp-pf-WORLD">?</button></div><input id="pf-WORLD" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+   <div class="fld" id="pf-slv-f" hidden><div class="lt"><label for="pf-SLV">Del fondo Nasdaq, comprado con aportaciones que no rotan (€)</label><button type="button" class="q" data-h="pf-SLV" aria-label="Qué significa «Del fondo Nasdaq, comprado con aportaciones que no rotan (€)»" aria-describedby="hp-pf-SLV">?</button></div><input id="pf-SLV" data-save type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
   </div>
   <div id="pf-out" class="mt"></div>
   <h3>Todas las reglas hoy</h3>
@@ -188,29 +212,18 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
  <div class="wrap">
   <div class="panel">
    <div class="params">
-    <label>Meses de la señal<input id="n" type="number" min="2" max="24" step="1" value="10"></label>
-    <label>Volatilidad objetivo (%)<input id="vt" type="number" min="5" max="60" step="1" value="20"></label>
-    <label>Ventana de volatilidad (sesiones)<input id="vn" type="number" min="10" max="252" step="1" value="63"></label>
-    <label>Inicio<input id="ini" type="date" min="1999-01-04" value="1999-01-04"></label>
-    <label>Fin<input id="fin" type="date" min="1999-02-01"></label>
-    <label>Sesiones que dura un traspaso<input id="L" type="number" min="0" max="15" step="1" value="3"></label>
-    <label>Gastos del fondo Nasdaq (% anual)<input id="ter" type="number" min="0" max="3" step="0.05" value="0.40"></label>
-    <label>Umbral de reajuste (%)<input id="th" type="number" min="0" max="30" step="1" value="5"></label>
-    <label>Capital inicial (€)<input id="c0" type="number" min="0" step="100" value="10000"></label>
-    <label>Aportación mensual (€)<input id="ap" type="number" min="0" step="50" value="0"></label>
+    <div class="fld"><div class="lt"><label for="n">Meses de la señal</label><button type="button" class="q" data-h="n" aria-label="Qué significa «Meses de la señal»" aria-describedby="hp-n">?</button></div><input id="n" type="number" min="2" max="24" step="1" value="10"></div>
+    <div class="fld"><div class="lt"><label for="vt">Volatilidad objetivo (%)</label><button type="button" class="q" data-h="vt" aria-label="Qué significa «Volatilidad objetivo (%)»" aria-describedby="hp-vt">?</button></div><input id="vt" type="number" min="5" max="60" step="1" value="20"></div>
+    <div class="fld"><div class="lt"><label for="vn">Ventana de volatilidad (sesiones)</label><button type="button" class="q" data-h="vn" aria-label="Qué significa «Ventana de volatilidad (sesiones)»" aria-describedby="hp-vn">?</button></div><input id="vn" type="number" min="10" max="252" step="1" value="63"></div>
+    <div class="fld"><div class="lt"><label for="ini">Inicio</label><button type="button" class="q" data-h="ini" aria-label="Qué significa «Inicio»" aria-describedby="hp-ini">?</button></div><input id="ini" type="date" min="1999-01-04" value="1999-01-04"></div>
+    <div class="fld"><div class="lt"><label for="fin">Fin</label><button type="button" class="q" data-h="fin" aria-label="Qué significa «Fin»" aria-describedby="hp-fin">?</button></div><input id="fin" type="date" min="1999-02-01"></div>
+    <div class="fld"><div class="lt"><label for="L">Sesiones que dura un traspaso</label><button type="button" class="q" data-h="L" aria-label="Qué significa «Sesiones que dura un traspaso»" aria-describedby="hp-L">?</button></div><input id="L" type="number" min="0" max="15" step="1" value="3"></div>
+    <div class="fld"><div class="lt"><label for="ter">Gastos del fondo Nasdaq (% anual)</label><button type="button" class="q" data-h="ter" aria-label="Qué significa «Gastos del fondo Nasdaq (% anual)»" aria-describedby="hp-ter">?</button></div><input id="ter" type="number" min="0" max="3" step="0.05" value="0.40"></div>
+    <div class="fld"><div class="lt"><label for="th">Umbral de reajuste (%)</label><button type="button" class="q" data-h="th" aria-label="Qué significa «Umbral de reajuste (%)»" aria-describedby="hp-th">?</button></div><input id="th" type="number" min="0" max="30" step="1" value="5"></div>
+    <div class="fld"><div class="lt"><label for="c0">Capital inicial (€)</label><button type="button" class="q" data-h="c0" aria-label="Qué significa «Capital inicial (€)»" aria-describedby="hp-c0">?</button></div><input id="c0" type="number" min="0" step="100" value="10000"></div>
    </div>
    <div class="row"><button id="reset" type="button">Restablecer ajustes</button><span class="note" id="p-msg" role="status"></span></div>
-   <details>
-    <summary>Qué significa cada ajuste</summary>
-    <dl>
-     <dt>Meses de la señal</dt><dd>Cierres de mes que usa la media (tendencia) o el periodo de comparación (momentum). Los valores clásicos son 10 y 12; con 6 a 8 o con 14 la caída máxima histórica empeora mucho (pestaña Pruebas).</dd>
-     <dt>Volatilidad objetivo y ventana</dt><dd>La parte de volatilidad invierte en el Nasdaq el mínimo entre 100 % y objetivo ÷ volatilidad de las últimas sesiones (anualizada). Con 20 % y una volatilidad del 40 %, invierte la mitad.</dd>
-     <dt>Sesiones que dura un traspaso</dt><dd>Días hábiles en los que el dinero sale de un fondo y aún no ha entrado en el otro. No rinde nada.</dd>
-     <dt>Gastos del fondo Nasdaq</dt><dd>Gastos corrientes anuales del fondo que uses (0,40 % el de MyInvestor, 1,10 % el de ING). Se suma un 0,10 % estimado por la retención de los dividendos en EE. UU.</dd>
-     <dt>Umbral de reajuste</dt><dd>Solo se traspasa si la cartera objetivo se aleja de la actual más de este porcentaje, y solo se vende de un fondo si le sobra más de ese porcentaje. Evita traspasos pequeños cada mes.</dd>
-     <dt>Aportación mensual</dt><dd>Se invierte el primer día hábil de cada mes con los pesos vigentes. Con aportaciones, la comparación justa es la TIR.</dd>
-    </dl>
-   </details>
+   <p class="note">Pasa el ratón por encima de cada <b>?</b>, o tócalo, para ver qué significa cada ajuste. La regla, el refugio, la revisión y las aportaciones están en la barra de arriba.</p>
   </div>
   <h2 class="mt" id="b-title"></h2>
   <p class="sub" id="b-sub"></p>
@@ -232,12 +245,62 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
  </div>
 </section>
 
-<section id="v-operaciones" data-view="operaciones">
+<section id="v-alertas" data-view="alertas">
  <div class="wrap">
-  <h2 id="o-title"></h2>
-  <p class="sub" id="o-sub"></p>
-  <div class="row"><button id="o-copy" type="button">Copiar en CSV</button><span class="note" id="o-msg" role="status"></span></div>
-  <div class="scroll mt"><table class="stack" id="o-tab"></table></div>
+  <p class="note" id="a-when"></p>
+  <h2 id="a-title">Calculando…</h2>
+  <p class="sub" id="a-sub"></p>
+  <div class="acard" id="a-ops" hidden></div>
+  <p class="note mt">La página no envía avisos: consúltala el día hábil siguiente a cada revisión, a partir de las 15:30 (hora peninsular), cuando ya están los datos de ese cierre.</p>
+  <h3>Próximas fechas</h3>
+  <p class="note">Días hábiles de la zona euro. Si tu plataforma cierra algún otro día, la operación pasa al siguiente.</p>
+  <div class="scroll"><table class="stack" id="a-cal"></table></div>
+  <h3>Qué habría que haber hecho en cada momento</h3>
+  <p class="note" id="a-hnote"></p>
+  <div class="row" id="a-flt" role="group" aria-label="Filtrar operaciones"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="ndx" aria-pressed="false">Nasdaq</button><button type="button" data-f="ref" aria-pressed="false">Refugio</button><button type="button" data-f="dca" aria-pressed="false">Aportaciones</button></div>
+  <div class="row"><button id="a-copy" type="button">Copiar en CSV</button><span class="note" id="a-msg" role="status"></span></div>
+  <div class="scroll mt"><table class="stack" id="a-tab"></table></div>
+  <div class="row"><button id="a-more" type="button" hidden>Ver todas</button></div>
+ </div>
+</section>
+
+<section id="v-rotaciones" data-view="rotaciones">
+ <div class="wrap">
+  <h2 id="ro-title"></h2>
+  <p class="sub" id="ro-sub"></p>
+  <figure class="chart mt">
+   <figcaption><b>Nasdaq-100 en euros y momento de cada rotación</b><div class="lg"><span><i class="bh"></i>Nasdaq-100 en euros (base 100 al inicio)</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk-down" d="M0 1H12L6 11Z"/></svg>Baja el Nasdaq</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk-up" d="M0 11H12L6 1Z"/></svg>Sube el Nasdaq</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk-ref" d="M6 0L12 6L6 12L0 6Z"/></svg>Cambia de refugio</span><span id="ro-lga"></span></div></figcaption>
+   <div class="row" id="ro-rng" role="group" aria-label="Periodo del gráfico"><button type="button" data-r="5" aria-pressed="true">5 años</button><button type="button" data-r="10" aria-pressed="false">10 años</button><button type="button" data-r="0" aria-pressed="false">Todo el backtest</button></div>
+   <div class="cw mt"><svg class="c" id="ch-ro" role="img" aria-label="Nasdaq-100 en euros con una marca en cada rotación de la estrategia y la cartera de cada día"></svg><div class="tip" hidden></div></div>
+   <p class="note">Cada marca es una revisión que movió dinero; pasa el ratón por encima para ver qué hizo. Franja inferior: cartera de la estrategia cada día.</p>
+  </figure>
+
+  <h3>¿Hace falta revisar cada semana?</h3>
+  <div class="cols">
+   <p class="lead"><b>Hecho:</b> con los ajustes recomendados y desde 1999, revisar cada semana rindió menos que revisar a fin de mes en las cuatro reglas (entre 0,1 y 3,2 puntos menos al año) y duplicó los traspasos. La caída máxima solo mejoró con «solo volatilidad» (44,0 % frente a 46,2 %); en la combinada empeoró (31,5 % frente a 29,8 %). Revisar cada semana solo para bajar el Nasdaq tampoco ayudó: 11,5 % al año frente a 13,3 % en la combinada.</p>
+   <p class="lead"><b>Por qué:</b> la semanal sí recortó caídas de varias semanas, como la del otoño de 2018 (−15,5 % frente a −19,6 %), pero sale y entra más veces por movimientos que luego se deshacen. En el covid vendió la mayor parte del Nasdaq el 16 de marzo de 2020, el día del mínimo. <b>Opinión:</b> basta con revisar a fin de mes; mira la página cuando quieras, pero opera solo en la revisión.</p>
+  </div>
+  <p class="note" id="ro-live"></p>
+  <div class="scroll"><table class="stack" id="ro-cmp"></table></div>
+  <p class="note">Con tus ajustes, periodo y aportaciones. Las columnas de crisis miden la pérdida desde el máximo del Nasdaq hasta su mínimo.</p>
+  <figure class="chart">
+   <figcaption><b>Rotaciones de cada año según la revisión</b><div class="lg"><span><span class="sw i-acc"></span>Mensual</span><span><span class="sw i-bh"></span>Semanal</span></div></figcaption>
+   <div class="cw"><svg class="c" id="ch-roy" role="img" aria-label="Número de rotaciones de cada año con revisión mensual y con revisión semanal"></svg><div class="tip" hidden></div></div>
+  </figure>
+
+  <h3>Cómo es cada rotación</h3>
+  <ol class="steps">
+   <li><b>Día de revisión:</b> con el cierre de ese día se calcula la señal. Con la revisión mensual es el último día hábil del mes; con la semanal, también cada viernes.</li>
+   <li><b>Día hábil siguiente, por la tarde:</b> ya están los datos de ese cierre (la curva de tipos del BCE se publica al día siguiente). Si toca mover dinero, la pestaña Alertas lo dice: pide el traspaso ese día.</li>
+   <li><b>Venta:</b> el fondo de origen vende al valor liquidativo del día en que recibe la orden. El backtest supone el día hábil siguiente a la revisión.</li>
+   <li><b>Compra, <span class="vL">3</span> sesiones después:</b> el dinero entra en el fondo de destino. Mientras tanto no rinde, y no se hace otra revisión hasta que llega.</li>
+   <li><b>Aportaciones, si las hay:</b> el primer día hábil de cada mes, según el destino elegido arriba.</li>
+  </ol>
+
+  <h3>Lista de rotaciones</h3>
+  <div class="row"><button id="ro-copy" type="button">Copiar en CSV</button><span class="note" id="ro-msg" role="status"></span></div>
+  <div class="scroll mt"><table class="stack" id="ro-tab"></table></div>
+  <div class="row"><button id="ro-more" type="button" hidden>Ver todas</button></div>
  </div>
 </section>
 
@@ -337,7 +400,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   <div class="cols mt">
    <div>
     <h3>Cómo decide</h3>
-    <p>Solo con el cierre del último día hábil de cada mes, mirando el Nasdaq-100 en euros (el fondo sin cubrir divisa).</p>
+    <p>Con el cierre de cada día de revisión, mirando el Nasdaq-100 en euros (el fondo sin cubrir divisa). Con la revisión mensual, la recomendada, es el último día hábil de cada mes. Con la semanal, también cada viernes: el precio de ese día se compara con la media de los cierres de mes anteriores. La opción «semanal solo para bajar» solo reduce el Nasdaq los viernes y deja las subidas para fin de mes.</p>
     <ul>
      <li><b>Tendencia:</b> está dentro si el cierre del mes supera la media de los últimos 10 cierres de mes, incluido ese.</li>
      <li><b>Momentum de 12 meses:</b> está dentro si el Nasdaq subió en 12 meses más que el monetario.</li>
@@ -348,9 +411,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     </ul>
     <h3>Cómo ejecuta</h3>
     <ul>
-     <li>Vende al valor liquidativo del día hábil siguiente al cierre de mes.</li>
-     <li>Compra 3 sesiones después: es lo que dura el traspaso, sin rentabilidad.</li>
-     <li>Aportaciones: el primer día hábil de cada mes, con los pesos vigentes.</li>
+     <li>Vende al valor liquidativo del día hábil siguiente a la revisión.</li>
+     <li>Compra 3 sesiones después: es lo que dura el traspaso, sin rentabilidad. Mientras dura, no se hace otra revisión.</li>
+     <li>Aportaciones: el primer día hábil de cada mes. Según el destino elegido, se reparten como la cartera de la estrategia, van al fondo Nasdaq y la revisión siguiente las reparte si hace falta, o van al fondo Nasdaq y no rotan nunca (con esta última opción, la caída máxima se mide sobre el valor de cada euro invertido).</li>
      <li>Comisiones restadas cada día: Nasdaq, sus gastos más un 0,10 % estimado de retención sobre dividendos; bonos 0,12 %; monetario 0,10 %; bolsa mundial 0,10 %; oro 0,12 % más un 0,1 % por compraventa y un 21 % sobre sus ganancias.</li>
     </ul>
    </div>
@@ -367,7 +430,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <h3>Limitaciones</h3>
     <ul>
      <li>Un backtest no predice: en 28 años solo hay tres mercados bajistas largos (2000-2002, 2008 y 2022) y de ellos sale casi toda la ventaja.</li>
-     <li>La decisión es mensual: no protege de una caída rápida. En la del covid todas las reglas perdieron cerca de un 30 % en cuatro semanas.</li>
+     <li>La decisión es mensual: no protege de una caída rápida. En la del covid todas las reglas perdieron cerca de un 30 % en cuatro semanas, y revisar cada semana tampoco lo evitó (pestaña Rotaciones).</li>
      <li>Con un horizonte de 6 a 24 meses, el Nasdaq puede estar en pérdidas al final aunque sigas la regla: la caída máxima histórica con la combinada fue del 29,8 %.</li>
      <li>Los fondos reales pueden separarse del índice (el de MyInvestor en 2022-2024).</li>
      <li>No es asesoramiento financiero regulado. Para la fiscalidad, consulta a un asesor.</li>
@@ -380,6 +443,29 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 <footer>
  <div class="wrap">Simulación con datos históricos estimados; no es asesoramiento financiero. Fuentes: Yahoo Finance, Banco Central Europeo, Bundesbank y FRED. Datos y código en el <a href="https://github.com/ocd88ace-create/datos-mercado">repositorio de GitHub</a>.</div>
 </footer>
+<div id="help" hidden>
+ <div id="hp-rule"><p><b>Regla.</b> Decide cuánto dinero va al Nasdaq en cada revisión.</p><p><b>Combinada</b> (recomendada): la mitad sigue a la tendencia, dentro si el Nasdaq está por encima de su media de 10 meses, y la otra mitad a la volatilidad. <b>Momentum</b>: dentro si el Nasdaq subió en 12 meses más que el monetario. <b>Tendencia</b>: solo la media. <b>Solo volatilidad</b>: invierte menos cuanto más se agita el mercado. <b>Mantener</b>: nunca sale.</p></div>
+ <div id="hp-ref"><p><b>Refugio.</b> Dónde va el dinero que sale del Nasdaq.</p><p>Recomendado: bonos euro si están por encima de su media de 10 meses; si no, monetario. Las opciones «el mejor de…» eligen el que más subió en 6 meses, si supera al monetario. El oro solo existe en ETC: no admite traspaso y cada venta con ganancia tributa.</p></div>
+ <div id="hp-fq"><p><b>Revisión.</b> Cada cuánto se mira la señal para decidir.</p><p><b>Mensual</b>: con el cierre del último día hábil de cada mes. <b>Semanal</b>: además, con el cierre de cada viernes. <b>Semanal solo para bajar</b>: los viernes solo se reduce el Nasdaq si la señal empeora; subirlo espera a fin de mes.</p><p>En las pruebas, revisar cada semana rindió menos y no redujo la caída máxima (pestaña Rotaciones).</p></div>
+ <div id="hp-ap"><p><b>Aportación al mes.</b> Dinero que añades el primer día hábil de cada mes; 0 significa sin aportaciones.</p><p>Se usa en el backtest y en las alertas. Con aportaciones, el backtest compara la TIR: la rentabilidad que tiene en cuenta cuándo entra cada euro.</p></div>
+ <div id="hp-apm"><p><b>Destino de la aportación.</b></p><p><b>Repartida</b>: compras cada fondo en la proporción de la cartera de la estrategia. <b>Al Nasdaq; la revisión siguiente la reparte</b>: una sola compra en el fondo Nasdaq; si con eso la cartera se aleja más que el umbral, la revisión traspasa lo que sobre. Da casi el mismo resultado. <b>Al Nasdaq y se queda ahí</b>: compras Nasdaq cada mes pase lo que pase y esa parte nunca se traspasa (aportación periódica pura).</p><p>Desde 1999, con 10.000 € y 500 € al mes: repartida, 13,1 % de TIR y caída máxima del 29,9 %; al Nasdaq sin rotar, 14,5 % y 57,6 %. Sin rotar rinde más, pero la caída crece a medida que esa parte pesa más.</p></div>
+ <div id="hp-n"><p><b>Meses de la señal.</b> Cuántos cierres de mes usa la media (tendencia) o el periodo con el que se compara (momentum).</p><p>Los valores clásicos son 10 y 12. Con 6 a 8 o con 14 meses la caída máxima histórica empeora mucho (pestaña Pruebas).</p></div>
+ <div id="hp-vt"><p><b>Volatilidad objetivo.</b> La parte de volatilidad invierte en el Nasdaq el mínimo entre 100 % y el objetivo dividido entre la volatilidad reciente (anualizada).</p><p>Con 20 % y una volatilidad del 40 %, invierte la mitad. Un objetivo más alto deja más tiempo en el Nasdaq y aumenta la caída.</p></div>
+ <div id="hp-vn"><p><b>Ventana de volatilidad.</b> Número de sesiones de bolsa con las que se mide la volatilidad: 63 sesiones son unos 3 meses.</p><p>Una ventana corta reacciona antes, pero rota más.</p></div>
+ <div id="hp-ini"><p><b>Inicio.</b> Primer día del backtest.</p><p>Los datos empiezan en 1997, pero las medias necesitan meses previos, así que el inicio más temprano es enero de 1999.</p></div>
+ <div id="hp-fin"><p><b>Fin.</b> Último día del backtest. Por defecto, el último día con datos.</p></div>
+ <div id="hp-L"><p><b>Sesiones que dura un traspaso.</b> Días hábiles entre la venta del fondo de origen y la compra del de destino. Mientras tanto el dinero no rinde.</p><p>La CNMV fija unos 5 días hábiles dentro de la misma entidad y hasta unos 8 si cambian gestora o comercializadora.</p></div>
+ <div id="hp-ter"><p><b>Gastos del fondo Nasdaq.</b> Gastos corrientes anuales del fondo que uses: 0,40 % el de MyInvestor, 1,10 % el de ING.</p><p>El backtest suma un 0,10 % estimado por la retención de los dividendos en EE. UU.</p></div>
+ <div id="hp-th"><p><b>Umbral de reajuste.</b> Solo se traspasa si la cartera objetivo se aleja de la actual más de este porcentaje, y solo se vende de un fondo si le sobra más de ese porcentaje.</p><p>Evita traspasos pequeños en cada revisión.</p></div>
+ <div id="hp-c0"><p><b>Capital inicial.</b> Dinero con el que empieza el backtest. Cambia los importes en euros de la simulación, no los porcentajes.</p></div>
+ <div id="hp-pf-NDX"><p><b>Fondo Nasdaq-100.</b> Lo que vale hoy tu fondo indexado al Nasdaq-100 sin cubrir divisa, por ejemplo el de MyInvestor o el de ING.</p><p>Con «Mi cartera» la página compara tu reparto con el de la estrategia y calcula cuánto traspasar. Se guarda solo en este navegador.</p></div>
+ <div id="hp-pf-EGB"><p><b>Fondo de bonos euro.</b> Lo que vale hoy tu fondo de deuda pública de la zona euro, por ejemplo Vanguard Euro Government Bond.</p></div>
+ <div id="hp-pf-MM"><p><b>Fondo monetario.</b> Lo que vale hoy tu fondo monetario en euros, por ejemplo AXA Trésor Court Terme.</p></div>
+ <div id="hp-pf-GOLD"><p><b>Oro (ETC).</b> Solo si usas un refugio con oro. Es un ETC que cotiza en bolsa: se compra y se vende, no se traspasa, y la venta con ganancia tributa.</p></div>
+ <div id="hp-pf-WORLD"><p><b>Fondo de bolsa mundial.</b> Solo con el refugio «el mejor de bonos, oro, bolsa mundial y monetario».</p></div>
+ <div id="hp-pf-SLV"><p><b>Nasdaq comprado con aportaciones.</b> Solo con el destino «Al Nasdaq y se queda ahí». Es la parte del fondo Nasdaq (ya incluida en la casilla del fondo) que compraste con las aportaciones y que no rota: la página la resta antes de calcular los traspasos.</p></div>
+</div>
+<div id="pop" class="pop" hidden></div>
 <script type="application/json" id="rob">{"periodos":[{"rule":"bh","label":"Mantener el fondo del Nasdaq","per":{"1999-2026":{"cagr":10.7,"dd":-83.4,"vol":27.9,"sw":0.0,"worst":-47.5,"total":1628.0},"1999-2012":{"cagr":1.8,"dd":-83.4,"vol":32.8,"sw":0.0,"worst":-47.5,"total":28.0},"2013-2026":{"cagr":20.5,"dd":-31.4,"vol":21.8,"sw":0.0,"worst":-28.6,"total":1255.0},"2004-2026":{"cagr":14.8,"dd":-46.8,"vol":22.2,"sw":0.0,"worst":-38.5,"total":2292.0}}},{"rule":"combo","label":"Combinada (tendencia 10 meses + volatilidad 20 %)","per":{"1999-2026":{"cagr":13.3,"dd":-29.8,"vol":18.8,"sw":3.6,"worst":-20.0,"total":3209.0},"1999-2012":{"cagr":11.2,"dd":-29.1,"vol":19.1,"sw":3.9,"worst":-12.2,"total":341.0},"2013-2026":{"cagr":15.5,"dd":-29.8,"vol":18.5,"sw":3.4,"worst":-20.0,"total":650.0},"2004-2026":{"cagr":12.6,"dd":-29.8,"vol":17.6,"sw":3.5,"worst":-20.0,"total":1440.0}}},{"rule":"mom12","label":"Momentum 12 meses","per":{"1999-2026":{"cagr":14.3,"dd":-40.3,"vol":21.3,"sw":0.9,"worst":-27.4,"total":4132.0},"1999-2012":{"cagr":10.4,"dd":-40.3,"vol":21.8,"sw":1.4,"worst":-19.0,"total":300.0},"2013-2026":{"cagr":18.4,"dd":-30.9,"vol":20.7,"sw":0.4,"worst":-27.4,"total":957.0},"2004-2026":{"cagr":13.3,"dd":-30.9,"vol":18.8,"sw":1.0,"worst":-27.4,"total":1668.0}}},{"rule":"sma10","label":"Tendencia 10 meses (media)","per":{"1999-2026":{"cagr":14.3,"dd":-32.3,"vol":20.4,"sw":1.6,"worst":-18.5,"total":4101.0},"1999-2012":{"cagr":15.0,"dd":-32.3,"vol":21.8,"sw":1.7,"worst":-3.2,"total":607.0},"2013-2026":{"cagr":13.6,"dd":-30.9,"vol":18.8,"sw":1.4,"worst":-18.5,"total":494.0},"2004-2026":{"cagr":11.7,"dd":-30.9,"vol":17.7,"sw":1.7,"worst":-18.5,"total":1171.0}}},{"rule":"vol","label":"Solo volatilidad 20 %","per":{"1999-2026":{"cagr":11.9,"dd":-46.2,"vol":19.3,"sw":3.6,"worst":-23.8,"total":2203.0},"1999-2012":{"cagr":6.7,"dd":-46.2,"vol":19.2,"sw":4.0,"worst":-23.8,"total":148.0},"2013-2026":{"cagr":17.3,"dd":-30.9,"vol":19.4,"sw":3.2,"worst":-21.8,"total":829.0},"2004-2026":{"cagr":13.4,"dd":-30.9,"vol":19.0,"sw":3.2,"worst":-21.8,"total":1679.0}}}],"refugios":[{"rule":"combo","ref":"TREND","label":"Bonos euro si su tendencia sube; si no, monetario","todo":{"cagr":13.3,"dd":-29.8,"vol":18.8,"sw":3.6,"worst":-20.0,"total":3209.0},"desde2013":{"cagr":15.5,"dd":-29.8,"vol":18.5,"sw":3.4,"worst":-20.0,"total":650.0},"impuestos":0.0},{"rule":"combo","ref":"MM","label":"Siempre monetario","todo":{"cagr":12.7,"dd":-32.7,"vol":19.0,"sw":3.3,"worst":-20.0,"total":2735.0},"desde2013":{"cagr":15.4,"dd":-30.9,"vol":18.7,"sw":3.3,"worst":-20.0,"total":638.0},"impuestos":0.0},{"rule":"combo","ref":"MOMG","label":"El mejor por momentum entre bonos, oro (ETC) y monetario","todo":{"cagr":11.8,"dd":-41.3,"vol":20.0,"sw":4.0,"worst":-20.6,"total":2145.0},"desde2013":{"cagr":15.7,"dd":-30.9,"vol":19.2,"sw":3.4,"worst":-20.6,"total":664.0},"impuestos":16.1},{"rule":"combo","ref":"MOMW","label":"El mejor entre bonos, oro, bolsa mundial y monetario","todo":{"cagr":11.5,"dd":-45.3,"vol":20.2,"sw":4.2,"worst":-23.4,"total":1986.0},"desde2013":{"cagr":15.4,"dd":-30.9,"vol":19.3,"sw":3.3,"worst":-23.4,"total":635.0},"impuestos":13.9},{"rule":"mom12","ref":"TREND","label":"Bonos euro si su tendencia sube; si no, monetario","todo":{"cagr":14.3,"dd":-40.3,"vol":21.3,"sw":0.9,"worst":-27.4,"total":4132.0},"desde2013":{"cagr":18.4,"dd":-30.9,"vol":20.7,"sw":0.4,"worst":-27.4,"total":957.0},"impuestos":0.0},{"rule":"mom12","ref":"MM","label":"Siempre monetario","todo":{"cagr":13.6,"dd":-41.7,"vol":21.2,"sw":0.7,"worst":-27.4,"total":3421.0},"desde2013":{"cagr":18.3,"dd":-30.9,"vol":20.7,"sw":0.4,"worst":-27.4,"total":943.0},"impuestos":0.0},{"rule":"mom12","ref":"MOMG","label":"El mejor por momentum entre bonos, oro (ETC) y monetario","todo":{"cagr":11.7,"dd":-63.9,"vol":22.5,"sw":1.5,"worst":-24.9,"total":2098.0},"desde2013":{"cagr":18.3,"dd":-30.9,"vol":21.1,"sw":0.6,"worst":-24.8,"total":941.0},"impuestos":1.5},{"rule":"mom12","ref":"MOMW","label":"El mejor entre bonos, oro, bolsa mundial y monetario","todo":{"cagr":12.1,"dd":-62.0,"vol":22.6,"sw":1.7,"worst":-27.3,"total":2357.0},"desde2013":{"cagr":18.1,"dd":-30.9,"vol":21.1,"sw":0.9,"worst":-27.5,"total":921.0},"impuestos":9.4},{"rule":"sma10","ref":"TREND","label":"Bonos euro si su tendencia sube; si no, monetario","todo":{"cagr":14.3,"dd":-32.3,"vol":20.4,"sw":1.6,"worst":-18.5,"total":4101.0},"desde2013":{"cagr":13.6,"dd":-30.9,"vol":18.8,"sw":1.4,"worst":-18.5,"total":494.0},"impuestos":0.0},{"rule":"sma10","ref":"MM","label":"Siempre monetario","todo":{"cagr":13.4,"dd":-32.3,"vol":20.3,"sw":1.4,"worst":-18.5,"total":3259.0},"desde2013":{"cagr":13.4,"dd":-30.9,"vol":18.8,"sw":1.4,"worst":-18.5,"total":476.0},"impuestos":0.0},{"rule":"sma10","ref":"MOMG","label":"El mejor por momentum entre bonos, oro (ETC) y monetario","todo":{"cagr":11.5,"dd":-42.8,"vol":22.0,"sw":2.1,"worst":-21.8,"total":2018.0},"desde2013":{"cagr":13.4,"dd":-30.9,"vol":19.8,"sw":1.6,"worst":-21.8,"total":476.0},"impuestos":5.9},{"rule":"sma10","ref":"MOMW","label":"El mejor entre bonos, oro, bolsa mundial y monetario","todo":{"cagr":11.0,"dd":-47.9,"vol":22.1,"sw":2.4,"worst":-24.6,"total":1767.0},"desde2013":{"cagr":13.1,"dd":-30.9,"vol":19.8,"sw":1.7,"worst":-24.6,"total":454.0},"impuestos":4.4}],"ventanas":{"3":[{"rule":"combo","label":"Combinada (tendencia 10 meses + volatilidad 20 %)","gana":35.0,"menos_caida":54.0,"dif_mediana":-1.3,"mejora_caida_mediana":6.3,"n":299},{"rule":"mom12","label":"Momentum 12 meses","gana":47.0,"menos_caida":33.0,"dif_mediana":0.0,"mejora_caida_mediana":0.0,"n":299},{"rule":"sma10","label":"Tendencia 10 meses (media)","gana":32.0,"menos_caida":55.0,"dif_mediana":-1.8,"mejora_caida_mediana":8.8,"n":299},{"rule":"vol","label":"Solo volatilidad 20 %","gana":40.0,"menos_caida":36.0,"dif_mediana":-1.1,"mejora_caida_mediana":1.9,"n":299}],"5":[{"rule":"combo","label":"Combinada (tendencia 10 meses + volatilidad 20 %)","gana":41.0,"menos_caida":51.0,"dif_mediana":-1.8,"mejora_caida_mediana":7.1,"n":275},{"rule":"mom12","label":"Momentum 12 meses","gana":57.0,"menos_caida":39.0,"dif_mediana":0.2,"mejora_caida_mediana":2.0,"n":275},{"rule":"sma10","label":"Tendencia 10 meses (media)","gana":40.0,"menos_caida":51.0,"dif_mediana":-2.1,"mejora_caida_mediana":8.2,"n":275},{"rule":"vol","label":"Solo volatilidad 20 %","gana":39.0,"menos_caida":45.0,"dif_mediana":-1.1,"mejora_caida_mediana":1.7,"n":275}],"10":[{"rule":"combo","label":"Combinada (tendencia 10 meses + volatilidad 20 %)","gana":48.0,"menos_caida":54.0,"dif_mediana":-0.6,"mejora_caida_mediana":20.6,"n":215},{"rule":"mom12","label":"Momentum 12 meses","gana":53.0,"menos_caida":54.0,"dif_mediana":0.1,"mejora_caida_mediana":20.2,"n":215},{"rule":"sma10","label":"Tendencia 10 meses (media)","gana":41.0,"menos_caida":54.0,"dif_mediana":-1.7,"mejora_caida_mediana":16.9,"n":215},{"rule":"vol","label":"Solo volatilidad 20 %","gana":52.0,"menos_caida":54.0,"dif_mediana":0.2,"mejora_caida_mediana":16.0,"n":215}]},"walkforward":{"picks":[[2004,"sma10"],[2005,"sma10"],[2006,"sma10"],[2007,"sma10"],[2008,"sma10"],[2009,"sma10"],[2010,"sma10"],[2011,"sma10"],[2012,"sma10"],[2013,"sma10"],[2014,"sma10"],[2015,"sma10"],[2016,"sma10"],[2017,"sma10"],[2018,"sma10"],[2019,"sma10"],[2020,"sma10"],[2021,"sma10"],[2022,"sma10"],[2023,"sma10"],[2024,"sma10"],[2025,"sma10"],[2026,"sma10"]],"wf":{"cagr":11.7,"dd":-30.9},"fijas":{"bh":{"cagr":14.8,"dd":-46.8},"combo":{"cagr":12.6,"dd":-29.8},"mom12":{"cagr":13.3,"dd":-30.9},"sma10":{"cagr":11.7,"dd":-30.9},"vol":{"cagr":13.3,"dd":-30.9}}},"crisis":[{"name":"Burbuja puntocom","desde":"2000-03-27","hasta":"2002-10-09","res":{"bh":-83.3,"combo":-27.8,"mom12":-31.2,"sma10":-9.0,"vol":-46.2}},{"name":"Crisis financiera","desde":"2007-10-31","hasta":"2008-12-29","res":{"bh":-46.8,"combo":-21.0,"mom12":-14.7,"sma10":-12.4,"vol":-29.0}},{"name":"Otoño 2018","desde":"2018-10-03","hasta":"2018-12-25","res":{"bh":-21.7,"combo":-19.6,"mom12":-21.7,"sma10":-21.7,"vol":-17.8}},{"name":"Covid","desde":"2020-02-19","hasta":"2020-03-16","res":{"bh":-30.9,"combo":-29.8,"mom12":-30.9,"sma10":-30.9,"vol":-30.9}},{"name":"Bajista 2022","desde":"2021-11-19","hasta":"2022-12-28","res":{"bh":-31.4,"combo":-21.9,"mom12":-28.7,"sma10":-20.1,"vol":-24.1}},{"name":"Aranceles 2025","desde":"2025-02-19","hasta":"2025-04-08","res":{"bh":-26.4,"combo":-20.1,"mom12":-26.4,"sma10":-15.1,"vol":-24.6}}],"anios":{"1999":{"bh":130.3,"combo":97.4,"mom12":130.3,"sma10":130.3,"vol":67.3},"2000":{"bh":-31.2,"combo":-0.5,"mom12":-19.0,"sma10":7.0,"vol":-8.1},"2001":{"bh":-29.8,"combo":1.5,"mom12":5.6,"sma10":5.6,"vol":-5.9},"2002":{"bh":-47.5,"combo":-8.3,"mom12":9.0,"sma10":9.0,"vol":-23.8},"2003":{"bh":23.9,"combo":17.6,"mom12":11.5,"sma10":16.5,"vol":17.7},"2004":{"bh":2.2,"combo":2.2,"mom12":1.7,"sma10":2.3,"vol":1.7},"2005":{"bh":16.9,"combo":14.1,"mom12":5.8,"sma10":11.3,"vol":16.9},"2006":{"bh":-4.3,"combo":-3.6,"mom12":-9.8,"sma10":-3.2,"vol":-5.0},"2007":{"bh":6.2,"combo":5.4,"mom12":0.1,"sma10":4.9,"vol":5.9},"2008":{"bh":-38.5,"combo":-12.2,"mom12":-6.6,"sma10":-2.9,"vol":-20.8},"2009":{"bh":49.0,"combo":29.1,"mom12":16.1,"sma10":22.4,"vol":34.7},"2010":{"bh":29.1,"combo":29.3,"mom12":29.1,"sma10":29.1,"vol":29.3},"2011":{"bh":6.5,"combo":0.5,"mom12":6.5,"sma10":0.1,"vol":1.0},"2012":{"bh":15.5,"combo":17.6,"mom12":15.5,"sma10":20.7,"vol":14.6},"2013":{"bh":30.3,"combo":26.0,"mom12":30.3,"sma10":21.9,"vol":30.3},"2014":{"bh":35.0,"combo":35.0,"mom12":35.0,"sma10":35.0,"vol":35.0},"2015":{"bh":21.7,"combo":10.2,"mom12":21.7,"sma10":3.6,"vol":15.9},"2016":{"bh":10.3,"combo":7.6,"mom12":11.3,"sma10":3.4,"vol":11.6},"2017":{"bh":16.3,"combo":16.3,"mom12":16.3,"sma10":16.3,"vol":16.3},"2018":{"bh":4.3,"combo":4.4,"mom12":4.3,"sma10":4.3,"vol":3.8},"2019":{"bh":41.2,"combo":28.0,"mom12":41.2,"sma10":25.2,"vol":33.3},"2020":{"bh":35.5,"combo":11.0,"mom12":35.5,"sma10":11.4,"vol":9.0},"2021":{"bh":37.6,"combo":37.4,"mom12":37.6,"sma10":37.6,"vol":37.5},"2022":{"bh":-28.6,"combo":-20.0,"mom12":-27.4,"sma10":-18.5,"vol":-21.8},"2023":{"bh":49.0,"combo":33.4,"mom12":13.2,"sma10":28.3,"vol":41.2},"2024":{"bh":33.2,"combo":32.4,"mom12":33.2,"sma10":33.2,"vol":30.3},"2025":{"bh":6.5,"combo":1.5,"mom12":6.5,"sma10":2.3,"vol":0.8},"2026":{"bh":19.2,"combo":9.2,"mom12":19.2,"sma10":1.7,"vol":16.8}},"dca":[{"desde":"1999","res":{"bh":{"tir":14.7,"dd":-83.4},"combo":{"tir":13.0,"dd":-30.2},"mom12":{"tir":14.3,"dd":-40.3},"sma10":{"tir":12.5,"dd":-32.3},"vol":{"tir":13.5,"dd":-46.2}}},{"desde":"2004","res":{"bh":{"tir":17.6,"dd":-46.8},"combo":{"tir":14.2,"dd":-29.9},"mom12":{"tir":16.0,"dd":-30.9},"sma10":{"tir":12.9,"dd":-30.9},"vol":{"tir":15.2,"dd":-30.9}}},{"desde":"2008","res":{"bh":{"tir":19.6,"dd":-41.0},"combo":{"tir":15.0,"dd":-29.9},"mom12":{"tir":17.6,"dd":-30.9},"sma10":{"tir":13.5,"dd":-30.9},"vol":{"tir":16.5,"dd":-30.9}}},{"desde":"2013","res":{"bh":{"tir":19.3,"dd":-31.4},"combo":{"tir":14.2,"dd":-30.0},"mom12":{"tir":16.5,"dd":-30.9},"sma10":{"tir":12.5,"dd":-30.9},"vol":{"tir":15.7,"dd":-30.9}}},{"desde":"2018","res":{"bh":{"tir":18.8,"dd":-31.4},"combo":{"tir":13.7,"dd":-30.6},"mom12":{"tir":14.9,"dd":-30.9},"sma10":{"tir":12.2,"dd":-30.9},"vol":{"tir":15.1,"dd":-30.9}}},{"desde":"2021","res":{"bh":{"tir":17.6,"dd":-31.4},"combo":{"tir":13.2,"dd":-22.5},"mom12":{"tir":14.0,"dd":-29.3},"sma10":{"tir":11.2,"dd":-22.5},"vol":{"tir":15.2,"dd":-24.7}}}],"sensibilidad":[{"n":6,"vt":15,"todo":{"cagr":11.3,"dd":-37.6,"vol":16.9,"sw":4.8,"worst":-17.9,"total":1918.0},"desde2013":{"cagr":14.4,"dd":-28.8,"vol":16.4,"sw":4.6,"worst":-17.9,"total":552.0}},{"n":6,"vt":20,"todo":{"cagr":11.8,"dd":-42.0,"vol":18.4,"sw":4.3,"worst":-20.5,"total":2182.0},"desde2013":{"cagr":15.1,"dd":-29.9,"vol":17.8,"sw":4.1,"worst":-20.5,"total":616.0}},{"n":6,"vt":25,"todo":{"cagr":12.0,"dd":-47.8,"vol":19.3,"sw":3.7,"worst":-21.9,"total":2280.0},"desde2013":{"cagr":15.8,"dd":-30.4,"vol":18.3,"sw":3.1,"worst":-21.9,"total":677.0}},{"n":8,"vt":15,"todo":{"cagr":11.7,"dd":-39.8,"vol":17.0,"sw":4.4,"worst":-21.7,"total":2080.0},"desde2013":{"cagr":15.2,"dd":-28.8,"vol":16.9,"sw":3.8,"worst":-18.1,"total":620.0}},{"n":8,"vt":20,"todo":{"cagr":12.1,"dd":-43.9,"vol":18.6,"sw":4.0,"worst":-24.7,"total":2362.0},"desde2013":{"cagr":15.9,"dd":-29.9,"vol":18.3,"sw":3.4,"worst":-20.4,"total":684.0}},{"n":8,"vt":25,"todo":{"cagr":12.4,"dd":-48.7,"vol":19.5,"sw":3.3,"worst":-28.3,"total":2510.0},"desde2013":{"cagr":16.6,"dd":-30.4,"vol":18.8,"sw":2.4,"worst":-21.7,"total":752.0}},{"n":10,"vt":15,"todo":{"cagr":12.8,"dd":-28.8,"vol":17.3,"sw":4.0,"worst":-17.8,"total":2826.0},"desde2013":{"cagr":14.7,"dd":-28.8,"vol":17.1,"sw":3.9,"worst":-17.8,"total":582.0}},{"n":10,"vt":20,"todo":{"cagr":13.3,"dd":-29.8,"vol":18.8,"sw":3.6,"worst":-20.0,"total":3209.0},"desde2013":{"cagr":15.5,"dd":-29.8,"vol":18.5,"sw":3.4,"worst":-20.0,"total":650.0}},{"n":10,"vt":25,"todo":{"cagr":13.5,"dd":-35.9,"vol":19.7,"sw":2.9,"worst":-21.7,"total":3356.0},"desde2013":{"cagr":16.2,"dd":-30.4,"vol":19.1,"sw":2.2,"worst":-21.7,"total":708.0}},{"n":12,"vt":15,"todo":{"cagr":13.1,"dd":-28.8,"vol":17.4,"sw":3.8,"worst":-15.3,"total":3047.0},"desde2013":{"cagr":15.9,"dd":-28.8,"vol":17.3,"sw":3.7,"worst":-15.3,"total":683.0}},{"n":12,"vt":20,"todo":{"cagr":13.5,"dd":-29.9,"vol":18.9,"sw":3.4,"worst":-17.9,"total":3375.0},"desde2013":{"cagr":16.5,"dd":-29.9,"vol":18.7,"sw":3.2,"worst":-17.9,"total":746.0}},{"n":12,"vt":25,"todo":{"cagr":13.7,"dd":-35.9,"vol":19.8,"sw":2.6,"worst":-19.6,"total":3534.0},"desde2013":{"cagr":17.2,"dd":-30.4,"vol":19.4,"sw":2.1,"worst":-19.6,"total":814.0}},{"n":14,"vt":15,"todo":{"cagr":13.2,"dd":-33.6,"vol":17.5,"sw":3.8,"worst":-15.3,"total":3063.0},"desde2013":{"cagr":17.4,"dd":-28.8,"vol":17.5,"sw":3.7,"worst":-15.3,"total":839.0}},{"n":14,"vt":20,"todo":{"cagr":13.4,"dd":-39.8,"vol":19.1,"sw":3.3,"worst":-17.9,"total":3292.0},"desde2013":{"cagr":18.1,"dd":-29.9,"vol":18.9,"sw":3.2,"worst":-17.9,"total":914.0}},{"n":14,"vt":25,"todo":{"cagr":13.6,"dd":-45.1,"vol":19.9,"sw":2.6,"worst":-19.6,"total":3435.0},"desde2013":{"cagr":18.6,"dd":-29.7,"vol":19.3,"sw":2.1,"worst":-19.6,"total":984.0}}],"plazo":[{"L":0,"cagr":13.3,"dd":-30.2,"vol":18.9,"sw":3.4,"worst":-20.9,"total":3207.0},{"L":1,"cagr":13.2,"dd":-30.5,"vol":18.9,"sw":3.6,"worst":-21.3,"total":3092.0},{"L":3,"cagr":13.3,"dd":-29.8,"vol":18.8,"sw":3.6,"worst":-20.0,"total":3209.0},{"L":5,"cagr":13.3,"dd":-30.4,"vol":18.8,"sw":3.6,"worst":-19.4,"total":3214.0},{"L":8,"cagr":13.2,"dd":-31.1,"vol":18.7,"sw":3.5,"worst":-19.2,"total":3078.0}],"holdout_usd":[{"rule":"bh","cagr":24.1,"dd":-39.9,"sw":0.0},{"rule":"combo","cagr":17.3,"dd":-39.9,"sw":2.6},{"rule":"mom12","cagr":17.9,"dd":-39.9,"sw":1.6},{"rule":"sma10","cagr":14.7,"dd":-39.9,"sw":1.6},{"rule":"vol","cagr":19.9,"dd":-39.9,"sw":3.5}],"validacion":[{"serie":"NDX","fondo":"MyInvestor Nasdaq 100 FI","desde":"2021-06-17","hasta":"2026-12-15","real":8.85,"estimado":13.95,"corr":0.942},{"serie":"NDX","fondo":"Fondo Naranja Nasdaq 100 FI","desde":"2024-09-16","hasta":"2026-12-16","real":15.44,"estimado":15.7,"corr":0.99},{"serie":"EGB","fondo":"Vanguard Euro Government Bond Index","desde":"2018-01-02","hasta":"2026-12-16","real":-0.32,"estimado":-0.21,"corr":0.967},{"serie":"WORLD","fondo":"Fidelity MSCI World Index","desde":"2018-03-20","hasta":"2026-12-16","real":12.44,"estimado":12.73,"corr":0.983},{"serie":"MM","fondo":"Schroder ISF Euro Liquidity (monetario)","desde":"2022-03-07","hasta":"2026-12-17","real":2.14,"estimado":2.25,"corr":0.862}]}</script>
 <script>
 {
@@ -396,76 +482,84 @@ function parseCSV(txt){
   for(const a of ASSETS){if(!D[a])throw new Error('falta la columna '+a);for(let i=0;i<n;i++)if(!(D[a][i]>0))throw new Error('dato no válido en '+a+' el '+D.date[i]);}
   D.ME=[];D.meIdx=new Int32Array(n).fill(-1);
   for(let i=0;i<n;i++)if(i===n-1||D.date[i].slice(5,7)!==D.date[i+1].slice(5,7)){D.meIdx[i]=D.ME.length;D.ME.push(i);}
+  D.mIdx=new Int32Array(n);for(let i=0,k=0;i<n;i++){while(D.ME[k]<i)k++;D.mIdx[i]=k;}
+  const wk=i=>Math.floor((D.t[i]/864e5+3)/7);D.wEnd=new Uint8Array(n);for(let i=0;i<n;i++)D.wEnd[i]=i===n-1||wk(i+1)!==wk(i)?1:0;
   D.M={};for(const a of ASSETS)D.M[a]=D.ME.map(i=>D[a][i]);
   return D;
 }
 function netReturns(D,fees){const R={};for(const a of ASSETS){const p=D[a],r=new Float64Array(D.n),f=fees[a]||0;for(let i=1;i<D.n;i++)r[i]=p[i]/p[i-1]*(1-f*D.ndays[i]/365)-1;R[a]=r;}return R;}
-function sma(x,n,i){if(i-n+1<0)return NaN;let s=0;for(let k=i-n+1;k<=i;k++)s+=x[k];return s/n;}
-function mom(x,n,i){return i-n<0?NaN:x[i]/x[i-n]-1;}
 function rvol(r,i,n){const a=Math.max(0,i-n+1);let s=0,c=0,v=0;for(let k=a;k<=i;k++){s+=r[k];c++;}const m=s/c;for(let k=a;k<=i;k++)v+=(r[k]-m)**2;return Math.sqrt(v/c)*Math.sqrt(252);}
+// i: mes que contiene el día d. El valor de ese mes es el del propio día d (a fin de mes, el cierre del mes).
+function smaD(D,a,n,i,d){if(i-n+1<0)return NaN;let s=D[a][d];for(let j=i-n+1;j<i;j++)s+=D.M[a][j];return s/n;}
+function momD(D,a,n,i,d){return i-n<0?NaN:D[a][d]/D.M[a][i-n]-1;}
 function makeRule(D,R,name,p){
-  p=p||{};const M=D.M,sig=p.sig||'NDX',n=p.n||10,lb=p.lb||6,cands=p.cands||['EGB','MM'],core=p.core||0,vt=p.vt||0.2,vn=p.vn||63;
-  const inNdx=i=>{if((p.kind||'sma')==='sma'){const s=sma(M[sig],n,i);return !isNaN(s)&&M[sig][i]>s;}const m1=mom(M[sig],n,i);return !isNaN(m1)&&m1>mom(M.MM,n,i);};
-  const refuge=i=>{const mode=p.ref||'MM';if(mode==='MM')return 'MM';
-    if(mode==='TREND'){const as=p.ref_asset||'EGB',s=sma(M[as],p.ref_n||10,i);return !isNaN(s)&&M[as][i]>s?as:'MM';}
-    if(mode==='MOM'){const mm=mom(M.MM,lb,i);let best='MM',bv=-1e9;for(const c of cands){if(c==='MM')continue;const v=mom(M[c],lb,i);if(isNaN(v)||!(v>mm))continue;if(v>bv){best=c;bv=v;}}return best;}
+  p=p||{};const n=p.n||10,lb=p.lb||6,cands=p.cands||['EGB','MM'],core=p.core||0,vt=p.vt||0.2,vn=p.vn||63;
+  const inNdx=(i,d)=>{if((p.kind||'sma')==='sma'){const s=smaD(D,'NDX',n,i,d);return !isNaN(s)&&D.NDX[d]>s;}const m1=momD(D,'NDX',n,i,d);return !isNaN(m1)&&m1>momD(D,'MM',n,i,d);};
+  const refuge=(i,d)=>{const mode=p.ref||'MM';if(mode==='MM')return 'MM';
+    if(mode==='TREND'){const as=p.ref_asset||'EGB',s=smaD(D,as,p.ref_n||10,i,d);return !isNaN(s)&&D[as][d]>s?as:'MM';}
+    if(mode==='MOM'){const mm=momD(D,'MM',lb,i,d);let best='MM',bv=-1e9;for(const c of cands){if(c==='MM')continue;const v=momD(D,c,lb,i,d);if(isNaN(v)||!(v>mm))continue;if(v>bv){best=c;bv=v;}}return best;}
     return mode;};
   const volw=d=>Math.min(1,vt/Math.max(rvol(R.NDX,d,vn),1e-6));
   return (i,d)=>{let w={};
     if(name==='bh')return {NDX:1};
-    if(name==='trend')w=inNdx(i)?{NDX:1}:{[refuge(i)]:1};
-    else if(name==='combo'||name==='vol'){const x=name==='combo'?0.5*(inNdx(i)?1:0)+0.5*volw(d):volw(d);w={NDX:x};const r=refuge(i);w[r]=(w[r]||0)+1-x;}
+    if(name==='trend')w=inNdx(i,d)?{NDX:1}:{[refuge(i,d)]:1};
+    else if(name==='combo'||name==='vol'){const x=name==='combo'?0.5*(inNdx(i,d)?1:0)+0.5*volw(d):volw(d);w={NDX:x};const r=refuge(i,d);w[r]=(w[r]||0)+1-x;}
     if(core>0){for(const k in w)w[k]*=1-core;w.NDX=(w.NDX||0)+core;}
     return w;};
 }
 function lowerB(a,x){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<x)lo=m+1;else hi=m;}return lo;}
 function upperB(a,x){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<=x)lo=m+1;else hi=m;}return lo;}
+const isDec=(D,t,fq)=>fq==='m'?D.meIdx[t]>=0:(D.wEnd[t]===1||D.meIdx[t]>=0);
+// o.freq: 'm' revisión a fin de mes; 'w' también el último día hábil de cada semana; 'ws' cada semana solo para bajar el Nasdaq y a fin de mes para todo.
+// o.dcaMode: 'pesos' (la aportación sigue la cartera de la estrategia), 'ndxrot' (va al Nasdaq y se reajusta en la siguiente revisión) o 'ndx' (va al Nasdaq y no se rota).
 function run(D,R,f,o){
-  o=o||{};const L=o.L??3,dca=o.dca||0,tc=o.tc||{},tax=o.tax||{},th=o.thresh??0.02,K=ASSETS.length;
+  o=o||{};const L=o.L??3,dca=o.dca||0,tc=o.tc||{},tax=o.tax||{},th=o.thresh??0.02,K=ASSETS.length,fq=o.freq||'m',slv=o.dcaMode==='ndx',nrot=o.dcaMode==='ndxrot';
   const i0=lowerB(D.t,o.start??0),i1=o.end==null?D.n-1:upperB(D.t,o.end)-1;
-  let im=-1;for(let k=0;k<D.ME.length&&D.ME[k]<i0;k++)im=k;
-  if(im<0||i1<=i0)return null;
-  const w0=f(im,D.ME[im]),h=new Float64Array(K),basis=new Float64Array(K),carry=new Float64Array(K),A={};
+  let j0=-1;for(let t=i0-1;t>=0;t--)if(isDec(D,t,fq)){j0=t;break;}
+  if(j0<0||i1<=i0)return null;
+  const w0=f(D.mIdx[j0],j0),h=new Float64Array(K),basis=new Float64Array(K),carry=new Float64Array(K),A={};
   ASSETS.forEach((a,k)=>A[a]=k);
-  const inv0=o.c0>0?o.c0:(dca>0?dca:1);
-  for(const a in w0){h[A[a]]=inv0*w0[a];basis[A[a]]=inv0*w0[a];}
-  const N=i1-i0+1,eq=new Float64Array(N),nav=new Float64Array(N),W=new Float32Array(N*K),flows=[[D.t[i0],-inv0]],events=[];
+  const inv0=o.c0>0?o.c0:(dca>0?dca:1),rot0=slv&&!(o.c0>0)?0:inv0;let hd=inv0-rot0;
+  if(nrot&&!(o.c0>0)){h[0]=rot0;basis[0]=rot0;}else for(const a in w0){h[A[a]]=rot0*w0[a];basis[A[a]]=rot0*w0[a];}
+  const N=i1-i0+1,eq=new Float64Array(N),nav=new Float64Array(N),W=new Float32Array(N*K),flows=[[D.t[i0],-inv0]],events=[],dcaDays=[];
   let transit=0,pB=null,pS=null,units=inv0,unav=1,cur={...w0},taxes=0,contrib=inv0;
   const tot=()=>{let s=transit;for(let k=0;k<K;k++)s+=h[k];return s;};
   for(let t=i0;t<=i1;t++){
-    if(t>i0)for(let k=0;k<K;k++)h[k]*=1+R[ASSETS[k]][t];
+    if(t>i0){for(let k=0;k<K;k++)h[k]*=1+R[ASSETS[k]][t];hd*=1+R.NDX[t];}
     let V=tot();
     if(dca>0&&t>i0&&D.date[t].slice(5,7)!==D.date[t-1].slice(5,7)){
-      unav=units>0?V/units:unav;
-      for(const a in cur){h[A[a]]+=dca*cur[a];basis[A[a]]+=dca*cur[a];}
-      units+=dca/unav;flows.push([D.t[t],-dca]);contrib+=dca;V=tot();
+      unav=units>0?(V+hd)/units:unav;
+      if(slv)hd+=dca;else if(nrot){h[0]+=dca;basis[0]+=dca;}else for(const a in cur){h[A[a]]+=dca*cur[a];basis[A[a]]+=dca*cur[a];}
+      units+=dca/unav;flows.push([D.t[t],-dca]);contrib+=dca;dcaDays.push([t,slv||nrot?{NDX:1}:{...cur}]);V=tot();
     }
     if(pS&&pS[0]===t){
-      const tw=pS[1],e=pS[2];e.sellT=t;
+      const tw=pS[1],e=pS[2],Vt=V+hd;e.sellT=t;
       for(let k=0;k<K;k++){const a=ASSETS[k],target=(tw[a]||0)*V;
         if(h[k]>target+th*V){const sell=h[k]-target,frac=sell/h[k],cost=sell*(tc[a]||0),gain=sell-basis[k]*frac;let tx=0;
           if(a in tax){const g=gain-carry[k];if(g>0){tx=g*tax[a];carry[k]=0;}else carry[k]=-g;}
-          basis[k]*=1-frac;h[k]-=sell;transit+=sell-cost-tx;taxes+=tx;e.tax+=tx;e.sells.push([a,sell/V]);}}
+          basis[k]*=1-frac;h[k]-=sell;transit+=sell-cost-tx;taxes+=tx;e.tax+=tx;e.sells.push([a,sell/Vt,sell]);}}
       pB=[Math.min(t+L,i1),tw,e];pS=null;V=tot();
     }
     if(pB&&pB[0]===t){
-      const tw=pB[1],e=pB[2],def=new Float64Array(K);let sd=0;
+      const tw=pB[1],e=pB[2],def=new Float64Array(K),Vt=V+hd;let sd=0;
       for(let k=0;k<K;k++){def[k]=Math.max(0,(tw[ASSETS[k]]||0)*V-h[k]);sd+=def[k];}
       if(transit>0)e.buyT=t;
-      if(sd>0&&transit>0){for(let k=0;k<K;k++){if(def[k]<=0)continue;const amt=transit*def[k]/sd,cost=amt*(tc[ASSETS[k]]||0);h[k]+=amt-cost;basis[k]+=amt;e.buys.push([ASSETS[k],amt/V]);}transit=0;}
-      else if(transit>0){let best=null,bv=-Infinity;for(const a in tw)if(tw[a]>bv){bv=tw[a];best=a;}h[A[best]]+=transit;basis[A[best]]+=transit;e.buys.push([best,transit/V]);transit=0;}
+      if(sd>0&&transit>0){for(let k=0;k<K;k++){if(def[k]<=0)continue;const amt=transit*def[k]/sd,cost=amt*(tc[ASSETS[k]]||0);h[k]+=amt-cost;basis[k]+=amt;e.buys.push([ASSETS[k],amt/Vt,amt]);}transit=0;}
+      else if(transit>0){let best=null,bv=-Infinity;for(const a in tw)if(tw[a]>bv){bv=tw[a];best=a;}h[A[best]]+=transit;basis[A[best]]+=transit;e.buys.push([best,transit/Vt,transit]);transit=0;}
       pB=null;
     }
-    if(D.meIdx[t]>=0&&t<i1){
-      const raw=f(D.meIdx[t],t),tw={};for(const a in raw)if(raw[a]>1e-9)tw[a]=raw[a];
-      V=tot();let ch=0;for(let k=0;k<K;k++)ch+=Math.abs((tw[ASSETS[k]]||0)-(h[k]>0?h[k]/V:0));ch/=2;
-      if(ch>th){const e={dec:t,target:tw,sells:[],buys:[],tax:0};events.push(e);pS=[t+1,tw,e];}
-      cur=tw;
+    if(isDec(D,t,fq)&&t<i1&&!pS&&!pB){
+      const raw=f(D.mIdx[t],t),tw={};for(const a in raw)if(raw[a]>1e-9)tw[a]=raw[a];
+      V=tot();
+      const full=fq!=='ws'||D.meIdx[t]>=0,cut=V>1e-12&&(tw.NDX||0)<h[0]/V-th;
+      if(V>1e-12&&(full||cut)){let ch=0;for(let k=0;k<K;k++)ch+=Math.abs((tw[ASSETS[k]]||0)-(h[k]>0?h[k]/V:0));ch/=2;
+        if(ch>th){const pv={};for(let k=0;k<K;k++)if(h[k]>1e-12)pv[ASSETS[k]]=h[k]/V;const e={dec:t,target:tw,prev:pv,sells:[],buys:[],tax:0,wk:D.meIdx[t]<0};events.push(e);pS=[t+1,tw,e];}}
+      if(full||cut)cur=tw;
     }
-    V=tot();eq[t-i0]=V;nav[t-i0]=V/units;for(let k=0;k<K;k++)W[(t-i0)*K+k]=h[k]/V;
+    V=tot();const Vt=V+hd;eq[t-i0]=Vt;nav[t-i0]=Vt/units;for(let k=0;k<K;k++)W[(t-i0)*K+k]=(h[k]+(k===0?hd:0))/Vt;
   }
   flows.push([D.t[i1],eq[N-1]]);
-  return {i0,i1,N,eq,nav,W,events,flows,taxes,contrib,pending:!!(pS||pB)};
+  return {i0,i1,N,eq,nav,W,events,flows,taxes,contrib,dcaDays,hd,rot:tot(),pending:!!(pS||pB)};
 }
 function xirr(fl){const t0=fl[0][0],ts=fl.map(x=>(x[0]-t0)/864e5/365.25),cf=fl.map(x=>x[1]);let lo=-0.99,hi=1,mid=0;for(let it=0;it<200;it++){mid=(lo+hi)/2;let v=0;for(let k=0;k<cf.length;k++)v+=cf[k]/Math.pow(1+mid,ts[k]);if(v>0)lo=mid;else hi=mid;}return mid;}
 function metrics(D,res){
@@ -515,12 +609,17 @@ function plan(cur,tw,th){let ch=0;for(const a of ASSETS)ch+=Math.abs((tw[a]||0)-
   const pairs=sd>0?pairUp(sells,def.map(([a,d])=>[a,tr*d/sd])):[];
   for(const p of pairs)p.push(!(tw[p[0]]>0)&&pairs.filter(q=>q[0]===p[0]).length===1);
   return {ch,pairs};}
-const pairsText=ps=>joinY(ps.map(([a,b,x,all])=>(all?'todo el '+LO[a]+' (hoy, el '+pc(x,0)+' de la cartera)':'el '+pc(x,0)+' de la cartera de '+LO[a])+' a '+LO[b]));
+const TODO={NDX:'todo el Nasdaq',EGB:'todos los bonos euro',MM:'todo el monetario',GOLD:'todo el oro',WORLD:'toda la bolsa mundial'};
+const FNs={NDX:'fondo Nasdaq',EGB:'fondo de bonos euro',MM:'fondo monetario',GOLD:'ETC de oro',WORLD:'fondo de bolsa mundial'};
+const pairsText=ps=>joinY(ps.map(([a,b,x,all])=>(all?TODO[a]+' (hoy, el '+pc(x,0)+' de la cartera)':'el '+pc(x,0)+' de la cartera de '+LO[a])+' a '+LO[b]));
+const opLine=([a,b,x,all,amt])=>{const g=a==='GOLD'||b==='GOLD',v=g?'Vende ':'Traspasa ',to=g?' y compra el '+FNs[b]:' al '+FNs[b];
+  if(amt!=null)return v+eur(amt)+' del '+FNs[a]+to+(all?' (todo lo que tienes en él)':' (el '+pc(x,0)+' de la cartera)')+'.';
+  return v+(all?'todo el '+FNs[a]+to+' (hoy, el '+pc(x,0)+' de la cartera)':'el '+pc(x,0)+' de la cartera del '+FNs[a]+to)+'.';};
 
 function params(){
   const num=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)?v:d;},cl=(x,a,b)=>Math.min(b,Math.max(a,x));
-  const rule=$('rule').value,ref=$('ref').value;
-  return {rule,ref,n:Math.round(cl(num('n',RL[rule].n),2,24)),vt:cl(num('vt',20),5,60)/100,vn:Math.round(cl(num('vn',63),10,252)),
+  const rule=$('rule').value,ref=$('ref').value,fq=$('fq').value,apm=$('apm').value;
+  return {rule,ref,fq,apm,n:Math.round(cl(num('n',RL[rule].n),2,24)),vt:cl(num('vt',20),5,60)/100,vn:Math.round(cl(num('vn',63),10,252)),
     ini:Math.max(toMs($('ini').value)??toMs(DEF.ini),toMs(DEF.ini)),fin:toMs($('fin').value),L:Math.round(cl(num('L',3),0,15)),
     ter:cl(num('ter',0.4),0,3)/100,th:cl(num('th',5),0,30)/100,c0:Math.max(0,num('c0',10000)),ap:Math.max(0,num('ap',0))};
 }
@@ -568,6 +667,9 @@ function lineChart(svg,o){
     if(s.pts){const ps=s.pts.filter(([i])=>i>=a&&i<=b);ps.forEach(([i,y],j)=>{d+=(j?'L':'M')+X(t[i]).toFixed(1)+' '+Y(y).toFixed(1);});}
     if(s.seg){const [i,j,y]=s.seg,yy=Y(y).toFixed(1);d=`M${X(t[Math.max(i,a)]).toFixed(1)} ${yy}L${X(t[j]).toFixed(1)} ${yy}`;}
     g+=`<path class="ln ${s.c}" d="${d}"/>`;}
+  const mks=[],r1=v=>v.toFixed(1);
+  if(o.mk)for(const [i,y,k,tx] of o.mk){if(i<a||i>b)continue;const x=X(t[i]),yy=Y(y);mks.push([x,tx]);
+    g+=`<path class="mk mk-${k}" d="${k==='down'?`M${r1(x-6)} ${r1(yy-14)}L${r1(x+6)} ${r1(yy-14)}L${r1(x)} ${r1(yy-3)}Z`:k==='up'?`M${r1(x-6)} ${r1(yy+14)}L${r1(x+6)} ${r1(yy+14)}L${r1(x)} ${r1(yy+3)}Z`:`M${r1(x)} ${r1(yy-6)}L${r1(x+6)} ${r1(yy)}L${r1(x)} ${r1(yy+6)}L${r1(x-6)} ${r1(yy)}Z`}"/>`;}
   if(labs.length){labs.sort((p,q)=>p[0]-q[0]);for(let k=1;k<labs.length;k++)if(labs[k][0]-labs[k-1][0]<17)labs[k][0]=labs[k-1][0]+17;for(const [y,tx] of labs)g+=`<text class="lab" x="${m.l+pw+6}" y="${(y+4).toFixed(1)}">${esc(tx)}</text>`;}
   g+=`<g class="hov" style="display:none"><line class="xh" y1="${m.t}" y2="${m.t+ph+(sH?sH+6:0)}"/>${o.s.map(s=>`<circle class="dot ${s.c.replace('s-','d-')}" r="4.5"/>`).join('')}</g><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph+(sH?sH+6:0)}" fill="transparent"/>`;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;
@@ -578,16 +680,19 @@ function lineChart(svg,o){
     o.s.forEach((s,k)=>{let y=null;if(s.v)y=val(s,i);else if(s.pts){for(const [pi,py] of s.pts)if(pi<=i)y=py;}else if(s.seg&&i>=s.seg[0])y=s.seg[2];
       if(y==null||!(y===y)){dots[k].style.display='none';return;}dots[k].style.display='';dots[k].setAttribute('cx',x);dots[k].setAttribute('cy',Y(y));h+=`<span>${esc(s.name)}: ${esc(s.f(y))}</span>`;});
     if(o.W){const r2=i-o.wb;if(r2>=0&&r2<o.wN){const w={};ASSETS.forEach((as,k)=>w[as]=o.W[r2*5+k]);h+=`<span>Cartera: ${esc(wtext(w))}</span>`;}}
+    if(mks.length){let bt=null,bd=8;for(const [mx,tx] of mks){const dd=Math.abs(mx-x);if(dd<bd){bd=dd;bt=tx;}}if(bt)h+=`<span><b>${esc(bt)}</b></span>`;}
     tip.innerHTML=h;tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=(x+14+tw>W?Math.max(0,x-14-tw):x+14)+'px';tip.style.top=m.t+'px';};
   const hide=()=>{hov.style.display='none';tip.hidden=true;};
   svg.onpointermove=show;svg.onpointerdown=show;svg.onpointerleave=hide;
 }
-function yearBars(svg,rows){
+function yearBars(svg,rows,o){
+  o=o||{};const f=o.f||(v=>pc(v)),n1=o.n1||'Estrategia',n2=o.n2||'Mantener';
   const W=svg.clientWidth,nar=W<560,H=nar?240:290,m={l:nar?46:54,r:8,t:12,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b;
   let lo=0,hi=0;for(const [,s,b] of rows){lo=Math.min(lo,s,b);hi=Math.max(hi,s,b);}
-  const tk=niceTicks(lo,hi,ph/45);lo=Math.min(lo,tk[0]);hi=Math.max(hi,tk[tk.length-1]);
+  let tk;if(o.int){const st=[1,2,5,10,20,50].find(x=>Math.max(1,hi)/x<=6)||100;tk=[];for(let v=0;v<=Math.ceil(Math.max(1,hi)/st)*st;v+=st)tk.push(v);}else tk=niceTicks(lo,hi,ph/45);
+  lo=Math.min(lo,tk[0]);hi=Math.max(hi,tk[tk.length-1]);
   const Y=v=>m.t+(hi-v)/(hi-lo)*ph,bw=pw/rows.length,gp=Math.max(2,bw*0.22),w=Math.max(1,(bw-gp-2)/2),every=[1,2,5,10].find(s=>rows.length/s<=pw/(nar?40:48))||10;
-  let g='';for(const v of tk){const y=Y(v).toFixed(1);g+=`<line class="gl" x1="${m.l}" x2="${m.l+pw}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${(+y+4).toFixed(1)}" text-anchor="end">${esc(pc(v,0))}</text>`;}
+  let g='';for(const v of tk){const y=Y(v).toFixed(1);g+=`<line class="gl" x1="${m.l}" x2="${m.l+pw}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${(+y+4).toFixed(1)}" text-anchor="end">${esc(o.int?nf(v,0):pc(v,0))}</text>`;}
   rows.forEach(([yr,s,b],j)=>{const x0=m.l+j*bw+gp/2;
     for(const [v,cls,dx] of [[s,'i-acc',0],[b,'i-bh',w+2]]){const y=Y(Math.max(v,0)),hh=Math.max(1,Math.abs(Y(v)-Y(0)));g+=`<rect class="${cls==='i-acc'?'d-acc':'d-bh'}" x="${(x0+dx).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${Math.min(2,w/2).toFixed(1)}"/>`;}
     if(yr%every===0)g+=`<text x="${(x0+w+1).toFixed(1)}" y="${H-6}" text-anchor="middle">${yr}</text>`;});
@@ -595,94 +700,132 @@ function yearBars(svg,rows){
   rows.forEach((r,j)=>{g+=`<rect data-j="${j}" x="${(m.l+j*bw).toFixed(1)}" y="${m.t}" width="${bw.toFixed(1)}" height="${ph}" fill="transparent"/>`;});
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;
   const tip=svg.parentNode.querySelector('.tip');
-  svg.onpointermove=svg.onpointerdown=ev=>{const j=+(ev.target.dataset.j??-1);if(j<0)return;const [yr,s,b]=rows[j];tip.innerHTML=`<b>${yr}</b><span>Estrategia: ${esc(pc(s))}</span><span>Mantener: ${esc(pc(b))}</span>`;tip.hidden=false;const x=m.l+(j+0.5)*bw,tw=tip.offsetWidth;tip.style.left=(x+12+tw>W?Math.max(0,x-12-tw):x+12)+'px';tip.style.top=m.t+'px';};
+  svg.onpointermove=svg.onpointerdown=ev=>{const j=+(ev.target.dataset.j??-1);if(j<0)return;const [yr,s,b]=rows[j];tip.innerHTML=`<b>${yr}</b><span>${esc(n1)}: ${esc(f(s))}</span><span>${esc(n2)}: ${esc(f(b))}</span>`;tip.hidden=false;const x=m.l+(j+0.5)*bw,tw=tip.offsetWidth;tip.style.left=(x+12+tw>W?Math.max(0,x-12-tw):x+12)+'px';tip.style.top=m.t+'px';};
   svg.onpointerleave=()=>{tip.hidden=true;};
 }
 
+/* ---------- calendario: días hábiles de la zona euro ---------- */
+const DAY=864e5,HOL={};
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return Date.UTC(y,Math.floor(x/31)-1,x%31+1);}
+function isBD(ms){const d=new Date(ms),w=d.getUTCDay();if(w===0||w===6)return false;const y=d.getUTCFullYear();if(!HOL[y]){const e=easter(y);HOL[y]=new Set([Date.UTC(y,0,1),e-2*DAY,e+DAY,Date.UTC(y,4,1),Date.UTC(y,11,25),Date.UTC(y,11,26)]);}return !HOL[y].has(ms);}
+const nextBD=ms=>{let x=ms+DAY;while(!isBD(x))x+=DAY;return x;};
+const addBD=(ms,k)=>{let x=ms;for(let j=0;j<k;j++)x=nextBD(x);return x;};
+const lastBDm=ms=>{const d=new Date(ms);let e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0);while(!isBD(e))e-=DAY;return e;};
+const lastBDw=ms=>{let e=ms+(5-new Date(ms).getUTCDay())*DAY;while(!isBD(e))e-=DAY;return e;};
+const isRev=(ms,fq)=>isBD(ms)&&(lastBDm(ms)===ms||(fq!=='m'&&lastBDw(ms)===ms));
+const nextRev=(ms,fq)=>{let x=ms+DAY;while(!isRev(x,fq))x+=DAY;return x;};
+const nextDCA=ms=>{const d=new Date(ms);for(let k=0;k<3;k++){let x=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1);while(!isBD(x))x+=DAY;if(x>=ms)return x;}return ms;};
+const todayMs=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());};
+const fds=ms=>new Date(ms).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const FQT={m:'revisión mensual',w:'revisión semanal',ws:'revisión semanal solo para bajar el Nasdaq'};
+const FQS={m:'la estrategia solo decide con el último cierre de cada mes',w:'se revisa con el cierre de cada viernes y del último día hábil de cada mes',ws:'los viernes solo se reduce el Nasdaq si la señal empeora; a fin de mes se revisa todo'};
+const FQN={m:'Mensual',w:'Semanal',ws:'Semanal solo para bajar'};
+const APM={pesos:'repartidas como la cartera de la estrategia',ndxrot:'al fondo Nasdaq, que la revisión siguiente reparte',ndx:'al fondo Nasdaq, sin rotar'};
+const RFS={TREND:'bonos o monetario',MM:'monetario',MOMG:'el mejor de 3',MOMW:'el mejor de 4'};
+function dcaHow(P,w){if(P.apm==='pesos')return 'compra '+joinY(wl(w).map(([a,v])=>eur(P.ap*v)+' de '+LO[a]))+', como la cartera de la estrategia';if(P.apm==='ndxrot')return 'cómprala toda en el fondo Nasdaq; la revisión siguiente la repartirá si hace falta';return 'cómprala toda en el fondo Nasdaq y no la traspases nunca';}
+
 /* ---------- Hoy ---------- */
+function hoyState(){
+  const {P,f,full}=S,n=D.n,K=D.ME.length-1,last=D.t[n-1],fq=P.fq,th=P.th;
+  const rev=isRev(last,fq),me=lastBDm(last)===last;
+  let pd=-1;for(let t=n-2;t>=0;t--)if(isDec(D,t,fq)){pd=t;break;}
+  if(fq==='ws'){let pm=-1;for(let t=n-2;t>=0;t--)if(D.meIdx[t]>=0){pm=t;break;}const ew=full.events.filter(e=>e.wk&&e.dec>pm).pop();pd=ew?ew.dec:pm;}
+  const wV=clean(f(D.mIdx[pd],pd)),wN=clean(f(K,n-1));
+  const N=full.N,Vt=full.eq[N-1],rot=full.rot,cur={};
+  ASSETS.forEach((a,k)=>{let x=full.W[(N-1)*5+k]*Vt;if(a==='NDX')x-=full.hd;cur[a]=rot>1e-9?Math.max(0,x)/rot:0;});
+  const nx=nextRev(last,fq),onlyCut=fq==='ws'&&!(rev?me:lastBDm(nx)===nx);
+  let pl=plan(cur,wN,th);
+  if(onlyCut&&!((wN.NDX||0)<(cur.NDX||0)-th))pl={ch:pl.ch,pairs:[],skip:true};
+  return {n,K,last,fq,rev,me,pd,wV,wN,cur,pl,nx,onlyCut};
+}
 function renderHoy(){
-  const {P,f,full}=S,n=D.n,K=D.ME.length-1,last=D.t[n-1],isME=lastWeekday(last)===last;
-  const kd=isME?K:K-1,wD=clean(f(kd,D.ME[kd])),wP=clean(f(K,n-1));
-  const cur={};ASSETS.forEach((a,k)=>cur[a]=full.W[(full.N-1)*5+k]);
-  const tgt=isME?wD:wP,pl=plan(cur,tgt,P.th),next=lastWeekday(isME?Date.UTC(new Date(last).getUTCFullYear(),new Date(last).getUTCMonth()+1,1):last);
-  $('h-when').textContent=ruleName(P,P.rule)+' · refugio: '+RF[P.ref]+'.';
-  if(!isME){
-    $('h-title').textContent='Mantén '+wtext(wD)+' hasta el cierre del '+fdm(next);
-    $('h-sub').textContent=(pl.pairs.length?'Si el mes cerrara hoy, la estrategia traspasaría '+pairsText(pl.pairs)+'.':'Si el mes cerrara hoy, no habría que mover nada.')+' La decisión firme se toma con el cierre del '+fdl(next)+'.';
-    $('h-l1').textContent='Señal vigente, decidida con el cierre del '+fd(D.t[D.ME[kd]]);allocBar($('h-a1'),$('h-k1'),wD);
-    $('h-l2').textContent='Si el mes cerrara hoy (datos del '+fd(last)+')';allocBar($('h-a2'),$('h-k2'),wP);
+  const {P,full}=S,H=hoyState();S.hoy=H;
+  const {n,K,last,fq,rev,pd,wV,wN,cur,pl,nx}=H;
+  $('h-when').textContent=ruleName(P,P.rule)+' · refugio: '+RF[P.ref]+' · '+FQT[fq]+'.';
+  if(!rev){
+    $('h-title').textContent='Mantén '+wtext(wV)+' hasta la revisión del '+fdm(nx);
+    $('h-sub').textContent=(pl.pairs.length?'Si se revisara hoy, la estrategia traspasaría '+pairsText(pl.pairs)+'.':'Si se revisara hoy, no habría que mover nada.')+' La próxima revisión es con el cierre del '+fdl(nx)+'.';
+    $('h-l1').textContent='Señal vigente, decidida con el cierre del '+fd(D.t[pd]);allocBar($('h-a1'),$('h-k1'),wV);
+    $('h-l2').textContent='Si se revisara hoy (datos del '+fd(last)+')';allocBar($('h-a2'),$('h-k2'),wN);
   }else{
-    $('h-title').textContent=pl.pairs.length?'Toca traspasar '+pairsText(pl.pairs):'Este mes no hay que mover nada';
-    $('h-sub').textContent='Decidido con el cierre del '+fdl(last)+', último día hábil del mes. '+(pl.pairs.length?'Ordena los traspasos el primer día hábil siguiente.':'La próxima decisión será con el cierre del '+fdl(next)+'.');
+    $('h-title').textContent=pl.pairs.length?'Toca traspasar '+pairsText(pl.pairs):'En esta revisión no hay que mover nada';
+    $('h-sub').textContent='Decidido con el cierre del '+fdl(last)+'. '+(pl.pairs.length?'Pide los traspasos el primer día hábil siguiente.':'La próxima revisión será con el cierre del '+fdl(nx)+'.');
     $('h-l1').textContent='Cartera de la estrategia antes de decidir';allocBar($('h-a1'),$('h-k1'),cur);
-    $('h-l2').textContent='Señal nueva (cierre del '+fd(last)+')';allocBar($('h-a2'),$('h-k2'),wD);
+    $('h-l2').textContent='Señal nueva (cierre del '+fd(last)+')';allocBar($('h-a2'),$('h-k2'),wN);
   }
   // cifras clave
-  const M=D.M,figs=[];
+  const M=D.M,figs=[],en=fq==='m'?'a fin de mes':'en la próxima revisión',an=fq==='m'?'antes de fin de mes':'antes de la próxima revisión';
   if(P.rule==='combo'||P.rule==='sma'){let s=0;for(let k=K-P.n+1;k<K;k++)s+=M.NDX[k];const F=s/(P.n-1),x=M.NDX[K]/F-1;
-    figs.push([spc(x),'Margen del Nasdaq sobre su nivel de salida (media de '+P.n+' meses)',x>=0?'Si a fin de mes cae más de un '+pc(1-F/M.NDX[K])+' desde hoy, la tendencia pasa al refugio.':'Tendría que subir un '+pc(F/M.NDX[K]-1)+' antes de fin de mes para volver a entrar.',true]);}
-  if(P.rule==='mom'){const m1=mom(M.NDX,P.n,K),mm=mom(M.MM,P.n,K),F=M.NDX[K-P.n]*(1+mm);
-    figs.push([spc(m1),'Subida del Nasdaq en '+P.n+' meses (monetario: '+spc(mm)+')',m1>mm?'Saldría si a fin de mes ha caído más de un '+pc(1-F/M.NDX[K])+' desde hoy.':'Volvería a entrar si sube un '+pc(F/M.NDX[K]-1)+' antes de fin de mes.',true]);}
+    figs.push([spc(x),'Margen del Nasdaq sobre su nivel de salida (media de '+P.n+' meses)',x>=0?'Si '+en+' ha caído más de un '+pc(1-F/M.NDX[K])+' desde hoy, la tendencia pasa al refugio.':'Tendría que subir un '+pc(F/M.NDX[K]-1)+' '+an+' para volver a entrar.',true]);}
+  if(P.rule==='mom'){const m1=momD(D,'NDX',P.n,K,n-1),mm=momD(D,'MM',P.n,K,n-1),F=M.NDX[K-P.n]*(1+mm);
+    figs.push([spc(m1),'Subida del Nasdaq en '+P.n+' meses (monetario: '+spc(mm)+')',m1>mm?'Saldría si '+en+' ha caído más de un '+pc(1-F/M.NDX[K])+' desde hoy.':'Volvería a entrar si sube un '+pc(F/M.NDX[K]-1)+' '+an+'.',true]);}
   if(P.rule==='combo'||P.rule==='vol'){const v=rvol(R.NDX,n-1,P.vn),x=Math.min(1,P.vt/v);
     figs.push([pc(v),'Volatilidad de las últimas '+P.vn+' sesiones, anualizada','Con objetivo del '+pc(P.vt,0)+', esa parte invierte el '+pc(x,0)+' en el Nasdaq.',P.rule==='vol']);}
   if(P.rule!=='bh'){
     if(P.ref==='TREND'){let s=0;for(let k=K-9;k<K;k++)s+=M.EGB[k];const F=s/9,x=M.EGB[K]/F-1;figs.push([spc(x),'Bonos euro sobre su nivel de salida (media de 10 meses)',x>=0?'El refugio hoy serían los bonos.':'El refugio hoy sería el monetario.',false]);}
-    else if(P.ref!=='MM'){const c=P.ref==='MOMG'?['EGB','GOLD','MM']:['EGB','GOLD','WORLD','MM'],ws=c.map(a=>[a,mom(M[a],6,K)]).sort((p,q)=>q[1]-p[1]);figs.push([NM[clean(f(K,n-1)).MM!==undefined&&ws[0][0]!=='MM'?ws[0][0]:ws[0][0]],'Refugio con más subida en 6 meses',ws.map(([a,v])=>NM[a]+' '+spc(v)).join(' · '),false]);}
+    else if(P.ref!=='MM'){const c=P.ref==='MOMG'?['EGB','GOLD','MM']:['EGB','GOLD','WORLD','MM'],ws=c.map(a=>[a,momD(D,a,6,K,n-1)]).sort((p,q)=>q[1]-p[1]);figs.push([NM[ws[0][0]],'Refugio con más subida en 6 meses',ws.map(([a,v])=>NM[a]+' '+spc(v)).join(' · '),false]);}
   }
   $('h-figs').innerHTML=figs.map(([v,l,e,hot])=>`<div class="fig${hot?' hot':''}"><b>${esc(v)}</b><span>${esc(l)}</span><em>${esc(e)}</em></div>`).join('');
   // pasos
   const steps=[],gold=pl.pairs.some(p=>p[0]==='GOLD'||p[1]==='GOLD');
-  if(!isME){
-    steps.push('No hagas nada hasta el cierre del '+fdl(next)+': la estrategia solo decide con el último cierre de cada mes.');
-    steps.push('El dato de ese cierre aparece aquí el siguiente día hábil por la tarde (hace falta el cierre de EE. UU. y la curva de tipos del BCE, que se publica al día siguiente). Entonces esta página dirá si toca traspasar.');
-    steps.push(pl.pairs.length?'Con los datos de hoy tocaría traspasar '+pairsText(pl.pairs)+'. Los importes en euros salen abajo, en «Mi cartera».':'Con los datos de hoy no tocaría mover nada: la diferencia con la cartera actual de la estrategia es menor que el umbral del '+pc(P.th,0)+'.');
+  if(!rev){
+    steps.push('No hagas nada hasta la próxima revisión, con el cierre del '+fdl(nx)+': '+FQS[fq]+'.');
+    steps.push('El dato de ese cierre aparece aquí el siguiente día hábil por la tarde (hace falta el cierre de EE. UU. y la curva de tipos del BCE, que se publica al día siguiente). Entonces esta página y la pestaña Alertas dirán si toca traspasar.');
+    steps.push(pl.pairs.length?'Con los datos de hoy tocaría traspasar '+pairsText(pl.pairs)+'. Los importes en euros salen abajo, en «Mi cartera».':pl.skip?'Con los datos de hoy no tocaría mover nada: en la revisión del viernes solo se reduce el Nasdaq.':'Con los datos de hoy no tocaría mover nada: la diferencia con la cartera actual de la estrategia es menor que el umbral del '+pc(P.th,0)+'.');
   }else{
-    steps.push(pl.pairs.length?'Pide en tu plataforma el traspaso: '+pairsText(pl.pairs)+'. Los importes en euros salen abajo, en «Mi cartera».':'No hace falta mover nada este mes.');
+    steps.push(pl.pairs.length?'Pide en tu plataforma el traspaso: '+pairsText(pl.pairs)+'. Los importes en euros salen abajo, en «Mi cartera».':pl.skip?'No hace falta mover nada: en las revisiones de los viernes solo se reduce el Nasdaq.':'No hace falta mover nada en esta revisión.');
     steps.push('El dinero tarda de 2 a 8 días hábiles en llegar al fondo de destino y mientras tanto no está invertido.');
-    steps.push('No toques nada más hasta el cierre del '+fdl(next)+'.');
+    steps.push('No toques nada más hasta la revisión del '+fdl(nx)+'.');
   }
+  if(P.ap>0)steps.push('Aportación de '+eur(P.ap)+' el primer día hábil de cada mes (la próxima, el '+fdl(nextDCA(todayMs()))+'): '+dcaHow(P,wV)+'.');
   if(gold)steps.push('El oro solo se puede tener en un ETC: no es un traspaso, sino una venta y una compra en bolsa. La venta con ganancia tributa.');
   const ev=full.events.filter(e=>e.sells.length).pop();
-  if(ev)steps.push('Último cambio de la estrategia: decisión del '+fd(D.t[ev.dec])+', '+joinY(pairUp(ev.sells,ev.buys).map(([a,b,x])=>pc(x,0)+' de '+LO[a]+' a '+LO[b]))+(ev.buyT!=null?' (compra el '+fd(D.t[ev.buyT])+').':', compra pendiente.'));
+  if(ev)steps.push('Último cambio de la estrategia: decisión del '+fd(D.t[ev.dec])+', '+joinY(pairUp(netEv(ev).sells,netEv(ev).buys).map(([a,b,x])=>pc(x,0)+' de '+LO[a]+' a '+LO[b]))+(ev.buyT!=null?' (compra el '+fd(D.t[ev.buyT])+').':', compra pendiente.'));
   if(full.pending)steps.unshift('Hay un traspaso en curso en la simulación: la cartera de la estrategia aún no tiene los pesos nuevos.');
   $('h-steps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');
-  S.hoy={isME,kd,wD,wP,tgt,next,last};
   renderPF();
   // todas las reglas
-  $('r-note').textContent='Con el refugio elegido y los ajustes recomendados de cada regla (la elegida, con tus ajustes).';
-  const rows=['combo','mom','sma','vol','bh'].map(k=>{const g=mkRule(P,k,k!==P.rule);return `<tr${k===P.rule?' class="sel"':''}><td>${esc(ruleName(P,k,k!==P.rule))}</td><td>${esc(wtext(clean(g(kd,D.ME[kd]))))}</td><td>${esc(wtext(clean(g(K,n-1))))}</td></tr>`;});
-  $('h-rules').innerHTML=`<thead><tr><th>Regla</th><th>${isME?'Señal del mes anterior':'Señal vigente ('+fd(D.t[D.ME[kd]])+')'}</th><th>${isME?'Señal nueva ('+fd(last)+')':'Si el mes cerrara hoy ('+fd(last)+')'}</th></tr></thead><tbody>${rows.join('')}</tbody>`;
-  if(isME)$('h-rules').querySelectorAll('tbody tr').forEach((tr,j)=>{const k=['combo','mom','sma','vol','bh'][j],g=mkRule(P,k,k!==P.rule);tr.cells[1].textContent=wtext(clean(g(K-1,D.ME[K-1])));tr.cells[2].textContent=wtext(clean(g(K,D.ME[K])));});
+  $('r-note').textContent='Con el refugio y la revisión elegidos y los ajustes recomendados de cada regla (la elegida, con tus ajustes).';
+  const rows=['combo','mom','sma','vol','bh'].map(k=>{const g=mkRule(P,k,k!==P.rule);return `<tr${k===P.rule?' class="sel"':''}><td>${esc(ruleName(P,k,k!==P.rule))}</td><td>${esc(wtext(clean(g(D.mIdx[pd],pd))))}</td><td>${esc(wtext(clean(g(K,n-1))))}</td></tr>`;});
+  $('h-rules').innerHTML=`<thead><tr><th>Regla</th><th>${rev?'Señal anterior':'Señal vigente'} (${fd(D.t[pd])})</th><th>${rev?'Señal nueva':'Si se revisara hoy'} (${fd(last)})</th></tr></thead><tbody>${rows.join('')}</tbody>`;
   setChart('ch-hoy',drawHoy);
 }
 function drawHoy(svg){
   const {P,full}=S,n=D.n,b=n-1,a=Math.max(0,lowerB(D.t,D.t[b]-5*365.25*864e5)),base=D.NDX[a],K=D.ME.length-1;
   const v=new Float64Array(n);for(let i=a;i<=b;i++)v[i]=D.NDX[i]/base*100;
   const fx=x=>nf(x,1),s=[{v,c:'s-ndx',name:'Nasdaq-100 en euros (base 100)',lab:'Nasdaq',f:fx}],lg=['<span><i class="ndx"></i>Nasdaq-100 en euros (base 100 hace 5 años)</span>'];
-  if(P.rule==='combo'||P.rule==='sma'){const pts=[];for(let k=0;k<K;k++){const i=D.ME[k];if(i<a)continue;const m=sma(D.M.NDX,P.n,k);if(m===m)pts.push([i,m/base*100]);}
+  if(P.rule==='combo'||P.rule==='sma'){const pts=[];for(let k=0;k<K;k++){const i=D.ME[k];if(i<a)continue;const m=smaD(D,'NDX',P.n,k,i);if(m===m)pts.push([i,m/base*100]);}
     s.push({pts,c:'s-sma',name:'Media de '+P.n+' cierres de mes',f:fx});lg.push('<span><i class="sma"></i>Media de '+P.n+' cierres de mes</span>');
     let sm=0;for(let k=K-P.n+1;k<K;k++)sm+=D.M.NDX[k];s.push({seg:[D.ME[K-1],b,sm/(P.n-1)/base*100],c:'s-flip',name:'Nivel de salida este mes',f:fx});lg.push('<span><i class="flip"></i>Nivel de salida de este mes</span>');}
-  if(P.rule==='mom'){const F=D.M.NDX[K-P.n]*(1+mom(D.M.MM,P.n,K));s.push({seg:[D.ME[K-1],b,F/base*100],c:'s-flip',name:'Nivel de salida este mes',f:fx});lg.push('<span><i class="flip"></i>Nivel de salida de este mes</span>');}
+  if(P.rule==='mom'){const F=D.M.NDX[K-P.n]*(1+momD(D,'MM',P.n,K,n-1));s.push({seg:[D.ME[K-1],b,F/base*100],c:'s-flip',name:'Nivel de salida este mes',f:fx});lg.push('<span><i class="flip"></i>Nivel de salida de este mes</span>');}
   const used=ORDER.filter(as=>{const k=ASSETS.indexOf(as);for(let i=Math.max(a,full.i0);i<=b;i++)if(full.W[(i-full.i0)*5+k]>0.002)return true;return false;});
   if(P.rule!=='bh')lg.push(...used.map(as=>`<span><span class="sw b-${as}"></span>${NM[as]}</span>`));
   $('hc-lg').innerHTML=lg.join('');
   lineChart(svg,{a,b,s,W:P.rule!=='bh'?full.W:null,wb:full.i0,wN:full.N,yf:x=>nf(x,0),endLab:false});
 }
+function myPF(){const v={};let tot=0;for(const a of ASSETS){const x=parseFloat($('pf-'+a).value);v[a]=isFinite(x)&&x>0?x:0;tot+=v[a];}
+  let slv=0;if(S&&S.P.apm==='ndx'){const x=parseFloat($('pf-SLV').value);slv=isFinite(x)&&x>0?Math.min(x,v.NDX):0;}
+  const rt=tot-slv,cw={};for(const a of ASSETS)cw[a]=rt>0?(v[a]-(a==='NDX'?slv:0))/rt:0;return {v,tot,slv,rt,cw};}
+function eurPlan(tw,onlyCut){const m=myPF();if(!(m.rt>0))return null;let pl=plan(m.cw,tw,S.P.th);
+  if(onlyCut&&!((tw.NDX||0)<(m.cw.NDX||0)-S.P.th))pl={ch:pl.ch,pairs:[],skip:true};
+  return {...m,pl,ps:pl.pairs.map(([a,b,x,all])=>[a,b,x,all,x*m.rt]).filter(p=>p[4]>=1)};}
 function renderPF(){
   if(!S||!S.hoy)return;
-  const v={};let tot=0;for(const a of ASSETS){const x=parseFloat($('pf-'+a).value);v[a]=isFinite(x)&&x>0?x:0;tot+=v[a];}
-  const out=$('pf-out');
-  if(!tot){out.innerHTML='<p class="note">Sin importes no puedo calcular los traspasos en euros.</p>';return;}
-  const cw={};for(const a of ASSETS)cw[a]=v[a]/tot;
-  const {isME,wD,wP,last,kd}=S.hoy,th=S.P.th;
-  const block=(title,tw)=>{const pl=plan(cw,tw,th),ps=pl.pairs.map(([a,b,x])=>[a,b,x*tot]).filter(p=>p[2]>=1);
-    let h=`<p><b>${esc(title)}:</b> ${esc(wtext(tw))}. `;
-    if(pl.ch<=th)h+=`Tu cartera se aleja un ${esc(pc(pl.ch))}, menos que el umbral del ${esc(pc(th,0))}: no hace falta mover nada.</p>`;
+  $('pf-slv-f').hidden=S.P.apm!=='ndx';
+  const out=$('pf-out'),m=myPF();
+  if(!m.tot){out.innerHTML='<p class="note">Sin importes no puedo calcular los traspasos en euros.</p>';return;}
+  const {rev,wV,wN,last,pd,onlyCut}=S.hoy,th=S.P.th;
+  const block=(title,tw,oc)=>{const E=eurPlan(tw,oc);let h=`<p><b>${esc(title)}:</b> ${esc(wtext(tw))}. `;
+    if(!E)return h+'No queda dinero que rote.</p>';
+    const {pl,ps}=E;
+    if(pl.skip)h+='En las revisiones de los viernes solo se reduce el Nasdaq: no hace falta mover nada.</p>';
+    else if(pl.ch<=th)h+=`Tu cartera se aleja un ${esc(pc(pl.ch))}, menos que el umbral del ${esc(pc(th,0))}: no hace falta mover nada.</p>`;
     else if(!ps.length)h+=`Tu cartera se aleja un ${esc(pc(pl.ch))}, pero a ningún fondo le sobra más del ${esc(pc(th,0))}: la estrategia no movería nada.</p>`;
-    else h+=`Tu cartera se aleja un ${esc(pc(pl.ch))}. Como haría la estrategia (solo sale de un fondo si le sobra más del ${esc(pc(th,0))}):</p><ul>${ps.map(([a,b,x])=>`<li>${a==='GOLD'||b==='GOLD'?'Vende':'Traspasa'} <b>${esc(eur(x))}</b> de ${esc(NM[a])} ${a==='GOLD'||b==='GOLD'?'y compra':'a'} ${esc(NM[b])}${a==='GOLD'?' (la venta del ETC tributa)':''}.</li>`).join('')}</ul>`;
+    else h+=`Tu cartera se aleja un ${esc(pc(pl.ch))}. Como haría la estrategia (solo sale de un fondo si le sobra más del ${esc(pc(th,0))}):</p><ul>${ps.map(p=>`<li>${esc(opLine(p))}</li>`).join('')}</ul>`;
     return h;};
-  let h=`<p>Tienes <b>${esc(eur(tot))}</b>: ${esc(wtext(cw))}.</p>`;
-  h+=isME?block('Señal nueva, decidida con el cierre del '+fd(last),wD):block('Señal vigente ('+fd(D.t[D.ME[kd]])+')',wD)+block('Si el mes cerrara hoy ('+fd(last)+')',wP);
+  const wAll={};for(const a of ASSETS)wAll[a]=m.v[a]/m.tot;
+  let h=`<p>Tienes <b>${esc(eur(m.tot))}</b>: ${esc(wtext(wAll))}.`+(m.slv?` De ellos, ${esc(eur(m.slv))} son Nasdaq comprado con aportaciones que no rota; los traspasos se calculan con los ${esc(eur(m.rt))} restantes.`:'')+'</p>';
+  h+=rev?block('Señal nueva, decidida con el cierre del '+fd(last),wN,onlyCut):block('Señal vigente ('+fd(D.t[pd])+')',wV,false)+block('Si se revisara hoy ('+fd(last)+')',wN,onlyCut);
   out.innerHTML=h;
 }
 
@@ -690,7 +833,7 @@ function renderPF(){
 function renderBT(){
   const {P,rs,rb,ms,mb}=S,t0=D.t[rs.i0],t1=D.t[rs.i1],dca=P.ap>0;
   $('b-title').textContent=ruleName(P,P.rule)+': '+pc(ms.cagr)+' al año y caída máxima del '+pc(-ms.maxdd);
-  $('b-sub').textContent='Mantener el fondo del Nasdaq en el mismo periodo: '+pc(mb.cagr)+' al año y '+pc(-mb.maxdd)+' de caída máxima. Del '+fd(t0)+' al '+fd(t1)+' ('+nf(ms.yrs,1)+' años), con refugio '+RF[P.ref]+', '+pc(P.ter,2)+' de gastos del fondo y '+P.L+' sesiones por traspaso.';
+  $('b-sub').textContent='Mantener el fondo del Nasdaq en el mismo periodo: '+pc(mb.cagr)+' al año y '+pc(-mb.maxdd)+' de caída máxima. Del '+fd(t0)+' al '+fd(t1)+' ('+nf(ms.yrs,1)+' años), con refugio '+RF[P.ref]+', '+FQT[P.fq]+', '+pc(P.ter,2)+' de gastos del fondo y '+P.L+' sesiones por traspaso'+(P.ap>0?'; aportaciones de '+eur(P.ap)+' al mes, '+APM[P.apm]:'')+'.';
   const pair=(h,a,b,f,abs)=>{const mx=Math.max(Math.abs(a),Math.abs(b))||1;return `<div class="pair"><div class="h">${esc(h)}</div>${[['Estrategia',a,'i-acc'],['Mantener',b,'i-bh']].map(([l,v,c])=>`<div class="pr"><span>${l}</span><div class="tr"><i class="${c}" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%"></i></div><b>${esc(f(abs?Math.abs(v):v))}</b></div>`).join('')}</div>`;};
   $('b-pairs').innerHTML=(dca?pair('TIR con aportaciones',ms.irr,mb.irr,pc):pair('Rentabilidad anual',ms.cagr,mb.cagr,pc))+pair('Caída máxima',ms.maxdd,mb.maxdd,x=>pc(x),true)+pair('Volatilidad anual',ms.vol,mb.vol,pc)+pair('Peor año natural',ms.worst,mb.worst,pc);
   const fg=[[eur(rs.eq[rs.N-1]),'Valor final con la estrategia','Manteniendo: '+eur(rb.eq[rb.N-1])+(dca?' · aportado: '+eur(rs.contrib):' · invertido: '+eur(rs.contrib)),true],
@@ -709,15 +852,100 @@ function renderBT(){
   $('b-years').innerHTML='<thead><tr><th>Año</th><th class="n">Estrategia</th><th class="n">Mantener</th><th class="n">Diferencia</th></tr></thead><tbody>'+yr.slice().reverse().map(([y,s,b])=>`<tr><td>${y}</td><td class="n">${esc(pc(s))}</td><td class="n">${esc(pc(b))}</td><td class="n">${esc(spc(s-b))}</td></tr>`).join('')+'</tbody>';
 }
 
-/* ---------- Operaciones ---------- */
-function renderOps(){
-  const {P,rs,ms}=S,ev=rs.events.filter(e=>e.sells.length).reverse();
-  $('o-title').textContent=ms.switches+' traspasos en '+nf(ms.yrs,1)+' años ('+nf(ms.swy,1)+' al año)';
-  $('o-sub').textContent='Cada fila es una decisión de fin de mes que movió más del '+pc(P.th,0)+' de la cartera: vende al día hábil siguiente y compra cuando llega el dinero, '+P.L+' sesiones después. Porcentajes sobre el valor de la cartera ese día.';
-  const mv=e=>pairUp(e.sells,e.buys).map(([a,b,x])=>pc(x,0)+' de '+NM[a]+' a '+NM[b]);
-  S.csv=['decision;venta;compra;movimientos;cartera_objetivo'].concat(ev.map(e=>[isoD(D.t[e.dec]),isoD(D.t[e.sellT]),e.buyT!=null?isoD(D.t[e.buyT]):'pendiente',mv(e).join(' | '),wtext(e.target)].join(';'))).join('\n');
-  $('o-tab').innerHTML='<thead><tr><th>Decisión</th><th>Vende</th><th>Compra</th><th>Movimiento</th><th>Cartera objetivo</th></tr></thead><tbody>'+ev.map(e=>`<tr><td>${fd(D.t[e.dec])}</td><td>${fd(D.t[e.sellT])}</td><td>${e.buyT!=null?fd(D.t[e.buyT]):'pendiente'}</td><td>${esc(mv(e).join(' · '))}${e.tax>0?' <span class="note">(impuestos del oro)</span>':''}</td><td>${esc(wtext(e.target))}</td></tr>`).join('')+'</tbody>';
+/* ---------- Alertas ---------- */
+// Neto por fondo: el motor reparte el dinero en tránsito según lo que falta a cada fondo el día de la compra, y a veces recompra un poco del mismo fondo que vendió.
+const netEv=e=>{if(e._n)return e._n;const m={};for(const [a,fr,x] of e.sells){const v=m[a]||(m[a]=[0,0]);v[0]-=fr;v[1]-=x;}for(const [a,fr,x] of e.buys){const v=m[a]||(m[a]=[0,0]);v[0]+=fr;v[1]+=x;}const sells=[],buys=[];for(const a in m){const [fr,x]=m[a];if(fr<-5e-4)sells.push([a,-fr,-x]);else if(fr>5e-4)buys.push([a,fr,x]);}return e._n={sells,buys};};
+const kindOf=e=>{const n=netEv(e);if(n.sells.some(x=>x[0]==='NDX'))return 'down';if(n.buys.some(x=>x[0]==='NDX'))return 'up';if(n.buys.length)return 'ref';const d=(e.target.NDX||0)-(e.prev.NDX||0);return d<-0.01?'down':d>0.01?'up':'ref';};
+const KT={down:'baja el Nasdaq',up:'sube el Nasdaq',ref:'cambia de refugio'};
+const evMove=e=>{const n=netEv(e);if(!n.buys.length)return n.sells.map(([a,fr])=>pc(fr,0)+' de '+NM[a]+' (compra pendiente)');return pairUp(n.sells,n.buys).map(([a,b,x])=>pc(x,0)+' de '+NM[a]+' a '+NM[b]);};
+const evText=e=>{const k=kindOf(e);return (e.wk?'Revisión semanal del ':'Revisión del ')+fd(D.t[e.dec])+': '+(k==='ref'?'cambia de refugio':KT[k]+' del '+pc(e.prev.NDX||0,0)+' al '+pc(e.target.NDX||0,0));};
+function renderAlerts(){
+  if(!S||!S.hoy)return;
+  const {P,full,rs}=S,H=S.hoy,{rev,last,nx,pl,wV,wN,onlyCut}=H,today=todayMs();
+  $('a-when').textContent=ruleName(P,P.rule)+' · refugio: '+RF[P.ref]+' · '+FQT[P.fq]+(P.ap>0?' · aportación de '+eur(P.ap)+' al mes':'')+'.';
+  const lastEv=full.events.filter(e=>e.sells.length).pop(),ep=full.pending&&lastEv&&lastEv.buyT==null?lastEv:null,items=[];let on=false,title,sub;
+  if(rev&&pl.pairs.length){
+    on=true;const od=nextBD(last),E=eurPlan(wN,onlyCut);
+    title='Toca traspasar';
+    sub='Lo dice la revisión con el cierre del '+fdl(last)+'. Pide la operación '+(today<=od?'el '+fdl(od):'en cuanto puedas')+'. El dinero tarda unos '+P.L+' días hábiles en llegar y mientras tanto no rinde.';
+    if(!E){for(const p of pl.pairs)items.push(opLine(p));items.push('Para ver los importes en euros, escribe lo que tienes en la pestaña Hoy, en «Mi cartera».');}
+    else if(E.ps.length)for(const p of E.ps)items.push(opLine(p));
+    else items.push('Según lo que has escrito en «Mi cartera», ya tienes el reparto de la señal nueva: no hace falta mover nada.');
+    if(pl.pairs.some(p=>p[0]==='GOLD'))items.push('La venta del ETC de oro con ganancia tributa; los traspasos entre fondos, no.');
+  }else if(ep){
+    title='Traspaso en curso';
+    const sd=ep.sellT!=null?D.t[ep.sellT]:nextBD(D.t[ep.dec]);
+    sub='Decidido con el cierre del '+fdl(D.t[ep.dec])+' ('+evMove(ep).join(', ')+'). El dinero debería llegar al fondo de destino hacia el '+fdl(addBD(sd,P.L))+'. No hay que hacer nada más.';
+  }else{
+    title='Ahora no hay que hacer nada';
+    sub=(rev?'La revisión con el cierre del '+fdl(last)+' no pide cambios. ':'')+'Próxima revisión: cierre del '+fdl(nx)+'. Si toca mover dinero, aparecerá aquí el '+fdl(nextBD(nx))+' por la tarde.';
+    if(!rev&&pl.pairs.length)items.push('Orientativo: si se revisara hoy, tocaría traspasar '+pairsText(pl.pairs)+'. Puede cambiar antes de la revisión.');
+  }
+  if(P.ap>0)items.push('Próxima aportación, el '+fdl(nextDCA(today))+': '+eur(P.ap)+'; '+dcaHow(P,wV)+'.');
+  $('a-title').textContent=title;$('a-sub').textContent=sub;
+  const card=$('a-ops');card.className='acard'+(on?' on':'');card.hidden=!items.length;card.innerHTML='<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  // próximas fechas
+  const end=today+42*DAY,cal=[];let r=last;
+  for(let j=0;j<30;j++){r=nextRev(r,P.fq);const me=lastBDm(r)===r;if(r>end&&cal.some(c=>c.k==='me'))break;cal.push({t:r,k:me?'me':'wk'});}
+  if(P.ap>0){let d=nextDCA(today);while(d<=end){cal.push({t:d,k:'dca'});d=nextDCA(d+DAY);}}
+  cal.sort((x,y)=>x.t-y.t||(x.k==='dca')-(y.k==='dca'));
+  const CK={me:'Revisión de fin de mes',wk:P.fq==='ws'?'Revisión semanal (solo para bajar)':'Revisión semanal',dca:'Aportación'};
+  $('a-cal').innerHTML='<thead><tr><th>Fecha</th><th>Qué toca</th><th>Detalle</th></tr></thead><tbody>'+cal.map(c=>`<tr><td>${esc(fds(c.t))}</td><td>${esc(CK[c.k])}</td><td>${esc(c.k==='dca'?eur(P.ap)+': '+dcaHow(P,wV)+'.':'Con el cierre de ese día. '+(c.k==='wk'&&P.fq==='ws'?'Solo se reduce el Nasdaq si la señal empeora. ':'')+'La página dirá el '+fdl(nextBD(c.t))+', por la tarde, si toca traspasar.')}</td></tr>`).join('')+'</tbody>';
+  // historial
+  const rows=[],sl=P.apm==='ndx';
+  for(const e of rs.events){if(!e.sells.length)continue;const why=evText(e)+(e.buyT==null?' (compra pendiente)':'');
+    const ne=netEv(e);for(const [a,fr,x] of ne.sells)rows.push({t:D.t[e.sellT],op:'Vender',a,x,fr,why,g:a==='NDX'?'ndx':'ref',o:0});
+    if(e.buyT!=null)for(const [a,fr,x] of ne.buys)rows.push({t:D.t[e.buyT],op:'Comprar',a,x,fr,why,g:a==='NDX'?'ndx':'ref',o:1});}
+  for(const [t,w] of rs.dcaDays)for(const [a,v] of wl(w))rows.push({t:D.t[t],op:'Aportar',a,x:P.ap*v,fr:null,why:'Aportación mensual'+(sl?', no rota':P.apm==='ndxrot'?', la revisión siguiente la reparte':''),g:'dca',o:2});
+  rows.sort((p,q)=>q.t-p.t||p.o-q.o);
+  S.ops=rows;
+  S.opsCsv=['fecha;operacion;fondo;importe_eur;porcentaje_cartera;motivo'].concat(rows.map(x=>[isoD(x.t),x.op,NM[x.a],Math.round(x.x),x.fr!=null?(x.fr*100).toFixed(2).replace('.',','):'',x.why].join(';'))).join('\n');
+  $('a-hnote').textContent='Simulación del backtest, del '+fd(D.t[rs.i0])+' al '+fd(D.t[rs.i1])+', con '+eur(P.c0)+' iniciales'+(P.ap>0?' y '+eur(P.ap)+' al mes, '+APM[P.apm]:'')+'. Vende el día hábil siguiente a la revisión y compra cuando llega el dinero. El porcentaje es sobre el valor total de la cartera ese día.';
+  renderHist();
 }
+function renderHist(){
+  const fl=S.aF||'all',all=S.ops.filter(r=>fl==='all'||r.g===fl),lim=S.aAll?all.length:40;
+  $('a-tab').innerHTML=all.length?'<thead><tr><th>Fecha</th><th>Operación</th><th>Fondo</th><th class="n">Importe</th><th class="n">% cartera</th><th>Motivo</th></tr></thead><tbody>'+all.slice(0,lim).map(r=>`<tr><td>${fd(r.t)}</td><td>${esc(r.op)}</td><td>${esc(NM[r.a])}</td><td class="n">${esc(eur(r.x))}</td><td class="n">${r.fr!=null?esc(pc(r.fr)):'—'}</td><td>${esc(r.why)}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>No hay operaciones de este tipo en el periodo.</td></tr></tbody>';
+  $('a-more').hidden=all.length<=lim;$('a-more').textContent='Ver todas ('+all.length+')';
+  for(const b of $('a-flt').querySelectorAll('button[data-f]'))b.setAttribute('aria-pressed',String(b.dataset.f===fl));
+}
+
+/* ---------- Rotaciones ---------- */
+const KS={down:'<span class="kd" aria-hidden="true">▼</span> Baja el Nasdaq',up:'<span class="ku" aria-hidden="true">▲</span> Sube el Nasdaq',ref:'<span aria-hidden="true">◆</span> Cambia de refugio'};
+function drawRo(){
+  const {P,rs}=S,rg=S.roRange,b=rs.i1,a=rg?Math.max(rs.i0,lowerB(D.t,D.t[b]-rg*365.25*DAY)):rs.i0,base=D.NDX[a],v=new Float64Array(D.n);
+  for(let i=a;i<=b;i++)v[i]=D.NDX[i]/base*100;
+  const mk=rs.events.filter(e=>e.sells.length&&e.dec>=a&&e.dec<=b).map(e=>[e.dec,v[e.dec],kindOf(e),evText(e)]);
+  for(const x of $('ro-rng').querySelectorAll('button'))x.setAttribute('aria-pressed',String(+x.dataset.r===rg));
+  setChart('ch-ro',svg=>lineChart(svg,{a,b,log:true,s:[{v,c:'s-bh',name:'Nasdaq-100 en euros',f:x=>nf(x,1)}],mk,W:P.rule!=='bh'?rs.W:null,wb:rs.i0,wN:rs.N,yf:x=>nf(x,0)}));
+}
+function renderRotList(){
+  const ev=S.rs.events.filter(e=>e.sells.length).reverse(),lim=S.roAll?ev.length:24;
+  $('ro-tab').innerHTML=ev.length?'<thead><tr><th>Revisión</th><th>Cambio</th><th class="n">Nasdaq</th><th>Movimiento</th><th>Vende</th><th>Compra</th></tr></thead><tbody>'+ev.slice(0,lim).map(e=>`<tr><td>${fd(D.t[e.dec])}${e.wk?' <span class="note">(semanal)</span>':''}</td><td>${KS[kindOf(e)]}</td><td class="n">${esc(pc(e.prev.NDX||0,0))} → ${esc(pc(e.target.NDX||0,0))}</td><td>${esc(evMove(e).join(' · '))}${e.tax>0?' <span class="note">(impuestos del oro)</span>':''}</td><td>${fd(D.t[e.sellT])}</td><td>${e.buyT!=null?fd(D.t[e.buyT]):'pendiente'}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>No hay rotaciones en este periodo.</td></tr></tbody>';
+  $('ro-more').hidden=ev.length<=lim;$('ro-more').textContent='Ver todas ('+ev.length+')';
+}
+function renderRot(){
+  const {P,rs,rb,ms,mb,alt}=S,dca=P.ap>0,t0=D.t[rs.i0],t1=D.t[rs.i1];
+  $('ro-title').textContent=P.rule==='bh'?'Mantener el Nasdaq no rota nunca':ms.switches+' rotaciones en '+nf(ms.yrs,1)+' años: '+nf(ms.swy,1)+' al año';
+  $('ro-sub').textContent=ruleName(P,P.rule)+', refugio '+RF[P.ref]+', '+FQT[P.fq]+', del '+fd(t0)+' al '+fd(t1)+'. Cada rotación se decide con un cierre, vende el día hábil siguiente y compra '+P.L+' sesiones después.';
+  for(const el of document.querySelectorAll('.vL'))el.textContent=P.L;
+  const used=ORDER.filter(as=>{const k=ASSETS.indexOf(as);for(let i=0;i<rs.N;i++)if(rs.W[i*5+k]>0.002)return true;return false;});
+  $('ro-lga').innerHTML=P.rule!=='bh'?used.map(as=>`<span><span class="sw b-${as}"></span>${NM[as]}</span>`).join(''):'';
+  drawRo();
+  const cr=ROB.crisis.filter(c=>toMs(c.desde)>=t0&&toMs(c.hasta)<=t1);
+  const crv=(r,c)=>{const i=lowerB(D.t,toMs(c.desde))-r.i0,j=lowerB(D.t,toMs(c.hasta))-r.i0;return r.nav[j]/r.nav[i]-1;};
+  const RW=[...['m','w','ws'].map(fq=>[FQN[fq],alt[fq].r,alt[fq].m,fq===P.fq]),['Mantener el Nasdaq (referencia)',rb,mb,false]];
+  $('ro-cmp').innerHTML=`<thead><tr><th>Revisión</th><th class="n">${dca?'TIR':'Rentabilidad anual'}</th><th class="n">Caída máxima</th><th class="n">Peor año</th><th class="n">Rotaciones al año</th>${cr.map(c=>`<th class="n">${esc(c.name)}</th>`).join('')}</tr></thead><tbody>`+RW.map(([nm,r,m,sel])=>`<tr${sel?' class="sel"':''}><td>${esc(nm)}</td><td class="n">${esc(pc(dca?m.irr:m.cagr))}</td><td class="n">${esc(pc(m.maxdd))}</td><td class="n">${esc(pc(m.worst))}</td><td class="n">${esc(nf(m.swy,1))}</td>${cr.map(c=>`<td class="n">${esc(pc(crv(r,c)))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  if(P.rule==='bh')$('ro-live').textContent='Con «Mantener el Nasdaq» la revisión no cambia nada: elige otra regla para comparar.';
+  else{const key=dca?'irr':'cagr',bR=['m','w','ws'].reduce((p,q)=>alt[q].m[key]>alt[p].m[key]+1e-9?q:p,'m'),bD=['m','w','ws'].reduce((p,q)=>alt[q].m.maxdd>alt[p].m.maxdd+1e-9?q:p,'m');
+    $('ro-live').textContent='Con tus ajustes y periodo, la revisión '+FQN[bR].toLowerCase()+' es la que más rindió'+(bR===bD?' y también la de menor caída máxima.':', y la '+FQN[bD].toLowerCase()+', la de menor caída máxima.');}
+  const y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear(),cnt=r=>{const c={};for(const e of r.events)if(e.sells.length){const y=new Date(D.t[e.dec]).getUTCFullYear();c[y]=(c[y]||0)+1;}return c;},cm=cnt(alt.m.r),cw=cnt(alt.w.r),yr=[];
+  for(let y=y0;y<=y1;y++)yr.push([y,cm[y]||0,cw[y]||0]);
+  setChart('ch-roy',svg=>yearBars(svg,yr,{int:true,f:x=>nf(x,0),n1:'Mensual',n2:'Semanal'}));
+  S.rotCsv=['revision;tipo;cambio;nasdaq_antes;nasdaq_despues;venta;compra;movimientos;cartera_objetivo'].concat(rs.events.filter(e=>e.sells.length).map(e=>[isoD(D.t[e.dec]),e.wk?'semanal':'fin de mes',KT[kindOf(e)],(100*(e.prev.NDX||0)).toFixed(1).replace('.',','),(100*(e.target.NDX||0)).toFixed(1).replace('.',','),isoD(D.t[e.sellT]),e.buyT!=null?isoD(D.t[e.buyT]):'pendiente',evMove(e).join(' | '),wtext(e.target)].join(';'))).join('\n');
+  renderRotList();
+}
+function stratSum(){const P=S.P;$('sd-t').textContent=RL[P.rule].t+' · '+RFS[P.ref]+' · '+FQN[P.fq].toLowerCase()+(P.ap>0?' · '+eur(P.ap)+' al mes':'');}
 
 /* ---------- Pruebas (fijas) ---------- */
 function renderTests(){
@@ -747,25 +975,48 @@ function update(){
   if(!D)return;
   const P=params();
   if(P.ter!==feeKey){R=netReturns(D,{NDX:P.ter+0.001,EGB:0.0012,MM:0.001,GOLD:0.0012,WORLD:0.001});feeKey=P.ter;}
-  const f=mkRule(P,P.rule),o={start:P.ini,end:P.fin,L:P.L,c0:P.c0,dca:P.ap,tc:TC,tax:TAX,thresh:P.th};
-  const rs=run(D,R,f,o),rb=run(D,R,mkRule(P,'bh'),o);
+  const f=mkRule(P,P.rule),o={start:P.ini,end:P.fin,L:P.L,c0:P.c0,dca:P.ap,dcaMode:P.apm,tc:TC,tax:TAX,thresh:P.th,freq:P.fq};
+  const rs=run(D,R,f,o),rb=run(D,R,mkRule(P,'bh'),{...o,freq:'m'});
   if(!rs||!rb||rs.N<40){$('p-msg').textContent='El periodo elegido es demasiado corto o está fuera de los datos.';return;}
   $('p-msg').textContent='';
   const full=rs.i1===D.n-1&&P.c0>0?rs:run(D,R,f,{...o,end:null});
-  S={P,f,rs,rb,full,ms:metrics(D,rs),mb:metrics(D,rb)};
-  renderHoy();renderBT();renderOps();
+  const alt={};for(const fq of ['m','w','ws'])alt[fq]={r:fq===P.fq?rs:run(D,R,f,{...o,freq:fq})};for(const fq in alt)alt[fq].m=metrics(D,alt[fq].r);
+  const keep=S?{roRange:S.roRange,aF:S.aF}:{roRange:5,aF:'all'};
+  S={P,f,rs,rb,full,alt,ms:alt[P.fq].m,mb:metrics(D,rb),...keep};
+  renderHoy();renderBT();renderAlerts();renderRot();stratSum();
 }
 let tmr=0;const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,180);};
 let prevRule=$('rule').value;
 $('rule').addEventListener('change',()=>{const r=$('rule').value;if(+$('n').value===RL[prevRule].n)$('n').value=RL[r].n;prevRule=r;update();});
-$('ref').addEventListener('change',update);
+$('ref').addEventListener('change',update);$('fq').addEventListener('change',update);$('apm').addEventListener('change',update);
 for(const id of PRM){$(id).addEventListener('input',later);$(id).addEventListener('change',update);}
 $('reset').addEventListener('click',()=>{for(const id of PRM)$(id).value=id==='fin'&&D?D.date[D.n-1]:id==='n'?RL[$('rule').value].n:DEF[id];update();});
-for(const a of ASSETS){const el=$('pf-'+a);el.addEventListener('input',()=>{try{localStorage.setItem('rotacion-cartera-v1',JSON.stringify(Object.fromEntries(ASSETS.map(x=>[x,$('pf-'+x).value]))));}catch(e){}renderPF();});}
-try{const sv=JSON.parse(localStorage.getItem('rotacion-cartera-v1')||'{}');for(const a of ASSETS)if(sv[a])$('pf-'+a).value=sv[a];}catch(e){}
-$('o-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S?S.csv:'');$('o-msg').textContent='Copiado: pégalo en una hoja de cálculo (separador punto y coma).';}catch(e){$('o-msg').textContent='El navegador no ha dejado copiar.';}});
-const VIEWS=['hoy','backtest','operaciones','pruebas','fondos','metodo'];
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'hoy';document.body.dataset.v=v;for(const s of document.querySelectorAll('main>section'))s.classList.toggle('on',s.dataset.view===v);for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}}
+const PFK=[...ASSETS,'SLV'];
+for(const a of PFK){const el=$('pf-'+a);el.addEventListener('input',()=>{try{localStorage.setItem('rotacion-cartera-v1',JSON.stringify(Object.fromEntries(PFK.map(x=>[x,$('pf-'+x).value]))));}catch(e){}renderPF();renderAlerts();});}
+try{const sv=JSON.parse(localStorage.getItem('rotacion-cartera-v1')||'{}');for(const a of PFK)if(sv[a])$('pf-'+a).value=sv[a];}catch(e){}
+const copyBtn=(b,m,k)=>$(b).addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S?S[k]:'');$(m).textContent='Copiado: pégalo en una hoja de cálculo (separador punto y coma).';}catch(e){$(m).textContent='El navegador no ha dejado copiar.';}});
+copyBtn('a-copy','a-msg','opsCsv');copyBtn('ro-copy','ro-msg','rotCsv');
+$('a-flt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b||!S||!S.ops)return;S.aF=b.dataset.f;S.aAll=false;renderHist();});
+$('a-more').addEventListener('click',()=>{if(!S)return;S.aAll=true;renderHist();});
+$('ro-rng').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b||!S)return;S.roRange=+b.dataset.r;drawRo();});
+$('ro-more').addEventListener('click',()=>{if(!S)return;S.roAll=true;renderRotList();});
+/* ---------- ventanas de ayuda ---------- */
+const pop=$('pop');let popB=null,pin=false;
+function placePop(){if(!popB)return;const r=popB.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.max(12,Math.min(innerWidth-12-w,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+h>innerHeight-8&&r.top-8-h>8)y=r.top-8-h;pop.style.left=x+'px';pop.style.top=y+'px';}
+function showPop(b,p){const src=$('hp-'+b.dataset.h);if(!src)return;if(popB&&popB!==b)popB.setAttribute('aria-expanded','false');pop.innerHTML=src.innerHTML;pop.hidden=false;popB=b;pin=p;b.setAttribute('aria-expanded','true');placePop();}
+function hidePop(){if(!popB)return;pop.hidden=true;popB.setAttribute('aria-expanded','false');popB=null;pin=false;}
+for(const b of document.querySelectorAll('.q'))b.setAttribute('aria-expanded','false');
+document.addEventListener('pointerover',e=>{const b=e.target.closest?.('.q');if(b&&e.pointerType==='mouse'&&!pin)showPop(b,false);});
+document.addEventListener('pointerout',e=>{const b=e.target.closest?.('.q');if(b&&b===popB&&!pin&&e.pointerType==='mouse'&&!b.contains(e.relatedTarget))hidePop();});
+document.addEventListener('click',e=>{const b=e.target.closest('.q');if(b){if(b===popB&&pin)hidePop();else showPop(b,true);return;}if(popB&&!pop.contains(e.target))hidePop();});
+document.addEventListener('focusin',e=>{const b=e.target.closest?.('.q');if(b&&b!==popB&&b.matches(':focus-visible'))showPop(b,false);});
+document.addEventListener('focusout',e=>{if(e.target===popB&&!pin)hidePop();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popB){const b=popB;hidePop();b.focus();}});
+addEventListener('scroll',placePop,{passive:true});addEventListener('resize',placePop);
+/* ---------- barra de estrategia plegable en el móvil ---------- */
+const mq=matchMedia('(max-width:699px)'),sdSet=()=>{$('sd').open=!mq.matches;};sdSet();mq.addEventListener('change',sdSet);
+const VIEWS=['hoy','alertas','rotaciones','backtest','pruebas','fondos','metodo'];
+function route(){let v=location.hash.slice(1);if(v==='operaciones')v='alertas';if(!VIEWS.includes(v))v='hoy';document.body.dataset.v=v;for(const s of document.querySelectorAll('main>section'))s.classList.toggle('on',s.dataset.view===v);for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}}
 addEventListener('hashchange',()=>{route();scrollTo(0,0);});route();
 renderTests();
 const SRC=['historico.csv','../data/rotacion/historico.csv','https://raw.githubusercontent.com/ocd88ace-create/datos-mercado/main/data/rotacion/historico.csv'];
@@ -773,13 +1024,14 @@ async function getText(u,onp){const r=await fetch(u,{cache:'no-cache'});if(!r.ok
 (async()=>{
   let txt=null,src=null;
   for(const u of SRC){try{const x=await getText(u,g=>{$('status').textContent='Cargando datos… '+Math.round(g/1024)+' KB';});if(x.startsWith('date,')){txt=x;src=u;break;}}catch(e){}}
-  if(!txt){$('status').textContent='No se han podido cargar los datos (historico.csv). Ábrela desde GitHub Pages o desde Claude.';$('status').classList.add('warn');return;}
+  if(!txt){$('status').hidden=true;$('st-nodata').hidden=false;return;}
   try{D=parseCSV(txt);}catch(e){$('status').textContent='Los datos no son válidos: '+e.message;$('status').classList.add('warn');return;}
   const last=D.t[D.n-1],now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()),age=Math.round((today-last)/864e5);
   let st='Datos hasta el '+fdl(last);
   try{const r=await fetch(new URL('meta.json',new URL(src,location.href)),{cache:'no-cache'});if(r.ok){const mj=await r.json(),dt=new Date(mj.actualizado);if(!isNaN(dt))st+=' · revisados el '+dt.toLocaleString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}}catch(e){}
   if(age>5){st+=' · llevan '+age+' días sin actualizarse';$('status').classList.add('warn');}
   $('status').textContent=st+'.';
+  if(src==='historico.csv'&&location.hostname!=='ocd88ace-create.github.io')$('st-fija').hidden=false;
   $('fin').max=$('ini').max=D.date[D.n-1];if(!$('fin').value)$('fin').value=D.date[D.n-1];
   update();
 })();

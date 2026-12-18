@@ -12,7 +12,7 @@ Cierres diarios (Yahoo Finance; Nasdaq-100 desde FRED) que lee el HTML «Seguimi
 
 ## Rotación Nasdaq con fondos
 
-Página `rotacion/index.html`: estrategia que tiene un fondo indexado al Nasdaq-100 y, cuando pierde tendencia o se vuelve muy volátil, traspasa parte del dinero a un fondo de bonos euro o monetario. Muestra la señal del mes, un backtest desde 1999 frente a mantener el fondo, la lista de traspasos, pruebas de robustez y fondos concretos.
+Página `rotacion/index.html`: estrategia que tiene un fondo indexado al Nasdaq-100 y, cuando pierde tendencia o se vuelve muy volátil, traspasa parte del dinero a un fondo de bonos euro o monetario. Pestañas: Hoy (señal y traspasos en euros para tu cartera), Alertas (qué vender y comprar en cada momento, próximas revisiones y aportaciones), Rotaciones (cuándo rota y comparación de la revisión mensual con la semanal), Backtest desde 1999 frente a mantener el fondo, Pruebas de robustez, Fondos concretos y Método. Cada ajuste tiene una ventana de ayuda; las aportaciones mensuales pueden repartirse como la cartera, ir al Nasdaq para que la revisión siguiente las reparta o ir al Nasdaq sin rotar.
 
 - Con GitHub Pages activado (rama `main`, carpeta raíz) se abre en `https://ocd88ace-create.github.io/datos-mercado/rotacion/`.
 - `data/rotacion/historico.csv`: índices diarios en euros (base 100 el 07/08/1997, rentabilidad total bruta; las comisiones las aplica la página): `NDX` fondo Nasdaq-100 sin cubrir, `EGB` bonos de gobierno de la zona euro, `MM` monetario, `GOLD` oro, `WORLD` MSCI World, más `EURUSD` y `NDX_USD` (índice de precio).
