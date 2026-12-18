@@ -974,6 +974,8 @@ function renderTests(){
 function update(){
   if(!D)return;
   const P=params();
+  // El desplegable muestra los meses que se usan de verdad: los del campo «Meses de la señal» en la regla elegida.
+  for(const op of $('rule').options){const k=op.value,m=k===P.rule?P.n:RL[k].n;if(k==='mom')op.textContent='Momentum de '+m+' meses';else if(k==='sma')op.textContent='Tendencia: media de '+m+' meses';}
   if(P.ter!==feeKey){R=netReturns(D,{NDX:P.ter+0.001,EGB:0.0012,MM:0.001,GOLD:0.0012,WORLD:0.001});feeKey=P.ter;}
   const f=mkRule(P,P.rule),o={start:P.ini,end:P.fin,L:P.L,c0:P.c0,dca:P.ap,dcaMode:P.apm,tc:TC,tax:TAX,thresh:P.th,freq:P.fq};
   const rs=run(D,R,f,o),rb=run(D,R,mkRule(P,'bh'),{...o,freq:'m'});
