@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
  <div class="wrap">
   <h1>Rotación Nasdaq con fondos</h1>
   <p class="status" id="status" role="status">Cargando datos…</p>
-  <p class="status" id="st-fija" hidden>Copia fija: no se actualiza sola. La versión que se actualiza cada día laborable es la de GitHub Pages, cuando esté activada: <a href="https://ocd88ace-create.github.io/datos-mercado/rotacion/">ocd88ace-create.github.io/datos-mercado/rotacion</a>.</p>
+  <p class="status" id="st-fija" hidden>Copia fija: no se actualiza sola. La versión que se actualiza cada día laborable es la de GitHub Pages: <a href="https://ocd88ace-create.github.io/datos-mercado/rotacion/">ocd88ace-create.github.io/datos-mercado/rotacion</a>.</p>
   <p class="status warn" id="st-nodata" hidden>No he podido descargar los datos. Si has abierto un archivo descargado, el navegador no le deja leer los datos de su carpeta y los pide a GitHub; si tampoco llegan, revisa la conexión o abre la versión de <a href="https://ocd88ace-create.github.io/datos-mercado/rotacion/">GitHub Pages</a>.</p>
   <nav class="tabs" aria-label="Secciones">
    <a href="#hoy">Hoy</a><a href="#alertas">Alertas</a><a href="#rotaciones">Rotaciones</a><a href="#backtest">Backtest</a><a href="#pruebas">Pruebas</a><a href="#fondos">Fondos</a><a href="#metodo">Método</a>
@@ -251,7 +251,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   <h2 id="a-title">Calculando…</h2>
   <p class="sub" id="a-sub"></p>
   <div class="acard" id="a-ops" hidden></div>
-  <p class="note mt">La página no envía avisos: consúltala el día hábil siguiente a cada revisión, a partir de las 15:30 (hora peninsular), cuando ya están los datos de ese cierre.</p>
+  <p class="note mt"><b>Avisos por correo.</b> Cuando una revisión pide traspasar, la actualización diaria abre una incidencia en GitHub y GitHub te la envía por correo, hacia las 14:30 en invierno y las 15:30 en verano (hora peninsular) del día hábil siguiente a la revisión. Usa los ajustes de <a href="https://github.com/ocd88ace-create/datos-mercado/blob/main/config/alertas-rotacion.json">config/alertas-rotacion.json</a> (los recomendados, salvo que los cambies), no los de esta página: si aquí usas otra estrategia, cámbiala también allí. Si quieres, también te recuerda la aportación de cada mes. Las incidencias son públicas y no llevan importes; los euros de tu cartera solo están aquí.</p>
   <h3>Próximas fechas</h3>
   <p class="note">Días hábiles de la zona euro. Si tu plataforma cierra algún otro día, la operación pasa al siguiente.</p>
   <div class="scroll"><table class="stack" id="a-cal"></table></div>

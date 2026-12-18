@@ -6,9 +6,15 @@ on:
     # ya están publicados el cierre de EE. UU. del día anterior y la curva de tipos del BCE.
     - cron: '15 13 * * 1-6'
   workflow_dispatch:
+    inputs:
+      prueba_alerta:
+        description: 'Crear además una incidencia de prueba para comprobar que llega el correo'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: actualizar-datos
@@ -37,3 +43,12 @@ jobs:
           git commit -m "Datos: actualización automática $(date -u +%F)"
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 15; done
           exit 1
+
+      # Si la última revisión pide mover dinero, abre una incidencia asignada al dueño del repositorio
+      # y GitHub se la envía por correo. Ajustes en config/alertas-rotacion.json.
+      - name: Alertas por correo (incidencias de GitHub)
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PRUEBA: ${{ inputs.prueba_alerta && '1' || '' }}
+        run: node scripts/alertas.js
