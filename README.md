@@ -23,7 +23,8 @@ Página `rotacion/index.html`: estrategia que tiene un fondo indexado al Nasdaq-
 
 `scripts/alertas.js` (Node) calcula la señal con el mismo motor de la página, que lee de `rotacion/index.html`. Si la última revisión pide mover dinero, abre una incidencia con la etiqueta `alerta-rotacion`, asignada al dueño del repositorio, y GitHub la envía por correo. No repite una incidencia con el mismo título y, si los datos de un cierre llegan tarde, avisa igual hasta 3 días hábiles después.
 
-- `config/alertas-rotacion.json`: estrategia que siguen las alertas (por defecto, la recomendada), recordatorio opcional de la aportación del primer día hábil de cada mes y `activas: false` para apagarlas. El repositorio es público: no guarda importes y las incidencias no los llevan.
+- `config/alertas-rotacion.json`: estrategia que siguen las alertas, recordatorio opcional de la aportación el último día hábil de cada mes (para pedirla el primer día hábil del siguiente, que es cuando compra el backtest) y `activas: false` para apagarlas. El repositorio es público: no guarda importes y las incidencias no los llevan.
+- La página usa esos ajustes la primera vez que se abre en un navegador, guarda en ese navegador lo que se cambie y, en la pestaña Alertas, avisa si sus ajustes no coinciden con los de los correos.
 - El correo llega si en GitHub tienes activadas las notificaciones por correo (Settings → Notifications) y sigues el repositorio, que es lo normal en los tuyos.
 - Para comprobarlo: Actions → «Actualizar datos» → «Run workflow» con «Crear además una incidencia de prueba» marcado.
 - Pruebas en local: `SECO=1 HASTA=2026-11-30 node scripts/alertas.js` escribe en pantalla lo que haría con los datos hasta esa fecha.

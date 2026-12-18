@@ -2,7 +2,7 @@
 // Alertas de la página «Rotación Nasdaq con fondos».
 // Calcula la señal con el mismo motor de la página (lo lee de rotacion/index.html) y, si la última
 // revisión pide mover dinero, abre una incidencia en GitHub asignada al dueño del repositorio, que
-// GitHub envía por correo. Si se pide, también recuerda la aportación al empezar cada mes.
+// GitHub envía por correo. Si se pide, también recuerda la aportación el último día hábil de cada mes.
 // Los ajustes están en config/alertas-rotacion.json. No usa ni publica importes: el repositorio es público.
 //
 // Variables de entorno:
@@ -88,7 +88,7 @@ const opLine = ([a, b, x, all]) => {
   return (g ? 'Vende ' : 'Traspasa ') + (all ? 'todo el ' + FNs[a] + to + ' (hoy, el ' + pc(x, 0) + ' de la cartera)' : 'el ' + pc(x, 0) + ' de la cartera del ' + FNs[a] + to) + '.';
 };
 function dcaHow(w) {
-  if (P.apm === 'pesos') return 'repártela como la cartera de la estrategia: ' + wtext(w);
+  if (P.apm === 'pesos') { const l = wl(w); return l.length === 1 ? 'cómprala toda en el ' + FNs[l[0][0]] : 'repártela como la cartera de la estrategia: ' + wtext(w); }
   if (P.apm === 'ndxrot') return 'cómprala toda en el fondo Nasdaq; la revisión siguiente la repartirá si hace falta';
   return 'cómprala toda en el fondo Nasdaq y no la traspases nunca';
 }
@@ -156,13 +156,18 @@ if (SR && SR.rev && SR.pl.pairs.length) {
   });
 }
 if (P.ap) {
-  const fb = firstBDm(hoy);
-  if (hoy >= fb && hoy <= fb + 4 * DAY) {
-    const m = new Date(fb);
+  // Recordatorio el último día hábil del mes, para pedir la aportación el primer día hábil del siguiente
+  // (es cuando la compra el backtest). Si ese día falló la actualización, sale hasta 4 días después del
+  // primer día hábil. Con el mismo título no se repite.
+  const lb = lastBDm(hoy), f1 = firstBDm(hoy);
+  const fb = hoy >= lb ? nextBD(lb) : hoy >= f1 && hoy <= f1 + 4 * DAY ? f1 : null;
+  if (fb) {
+    const m = new Date(fb), tarde = hoy >= fb;
     avisos.push({
       title: 'Aportación de ' + MES[m.getUTCMonth()] + ' de ' + m.getUTCFullYear(),
-      body: '**Toca la aportación del mes** (' + fdl(fb) + '): ' + dcaHow(S.wV) + '.' +
+      body: (!tarde ? '**Recordatorio: el ' + fdl(fb) + ' toca la aportación del mes.** Pídela ese día: ' : hoy === fb ? '**Hoy toca la aportación del mes:** ' : '**Toca la aportación del mes** (era el ' + fdl(fb) + '): ') + dcaHow(S.wV) + '.' +
         (P.apm === 'ndxrot' ? ' Si con las aportaciones el Nasdaq se pasa de su peso, la pestaña Alertas de la página, con tu cartera, te dirá cuánto traspasar.' : '') +
+        (tarde ? '' : '\n\nEse mismo día, hacia las 14:30, se conoce la revisión de fin de mes. Si te llega un aviso de traspaso, aplícalo contando también lo que acabas de aportar: la aportación sigue a la cartera nueva.') +
         '\n\nPágina: ' + PAGINA + '#alertas\n\nCierra esta incidencia cuando la hayas hecho.',
     });
   }
