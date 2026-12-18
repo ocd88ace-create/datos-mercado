@@ -11,7 +11,7 @@ Uso: python3 scripts/actualizar.py
 import csv, datetime, json, os, subprocess, sys, time, urllib.parse
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ACTIVOS = {"NDX": "^NDX", "SPX": "^GSPC", "SX5E": "^STOXX50E", "IBEX": "^IBEX", "DAX": "^GDAXI",
+ACTIVOS = {"NDX": "^NDX", "MXWO": "^990100-USD-STRD", "SPX": "^GSPC", "SX5E": "^STOXX50E", "IBEX": "^IBEX", "DAX": "^GDAXI",
            "N225": "^N225", "URTH": "URTH", "EEM": "EEM", "GLD": "GLD", "TLT": "TLT"}
 UA = "Mozilla/5.0"
 
