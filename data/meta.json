@@ -1,25 +1,25 @@
 {
- "actualizado": "2026-12-19T13:43:55+00:00",
+ "actualizado": "2026-12-21T14:07:41+00:00",
  "activos": {
   "NDX": {
    "simbolo": "^NDX",
    "ultimo": "2026-12-18",
    "filas": 10323,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "MXWO": {
    "simbolo": "^990100-USD-STRD",
    "ultimo": "2026-12-19",
    "filas": 10439,
-   "añadidos": 2,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "SPX": {
    "simbolo": "^GSPC",
    "ultimo": "2026-12-18",
    "filas": 10321,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "SX5E": {
@@ -45,37 +45,37 @@
   },
   "N225": {
    "simbolo": "^N225",
-   "ultimo": "2026-12-18",
-   "filas": 10058,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 10059,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "URTH": {
    "simbolo": "URTH",
    "ultimo": "2026-12-18",
    "filas": 3756,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "EEM": {
    "simbolo": "EEM",
    "ultimo": "2026-12-18",
    "filas": 5960,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "GLD": {
    "simbolo": "GLD",
    "ultimo": "2026-12-18",
    "filas": 5556,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "TLT": {
    "simbolo": "TLT",
    "ultimo": "2026-12-18",
    "filas": 6138,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   }
  }
