@@ -1,81 +1,81 @@
 {
- "actualizado": "2026-12-21T14:07:41+00:00",
+ "actualizado": "2026-12-23T14:03:38+00:00",
  "activos": {
   "NDX": {
    "simbolo": "^NDX",
-   "ultimo": "2026-12-18",
-   "filas": 10323,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 10324,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "MXWO": {
    "simbolo": "^990100-USD-STRD",
-   "ultimo": "2026-12-19",
-   "filas": 10439,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 10440,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "SPX": {
    "simbolo": "^GSPC",
-   "ultimo": "2026-12-18",
-   "filas": 10321,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 10322,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "SX5E": {
    "simbolo": "^STOXX50E",
-   "ultimo": "2026-12-18",
-   "filas": 4946,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 4947,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "IBEX": {
    "simbolo": "^IBEX",
-   "ultimo": "2026-12-18",
-   "filas": 8476,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 8477,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "DAX": {
    "simbolo": "^GDAXI",
-   "ultimo": "2026-12-18",
-   "filas": 9857,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 9858,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "N225": {
    "simbolo": "^N225",
-   "ultimo": "2026-12-21",
-   "filas": 10059,
+   "ultimo": "2026-12-23",
+   "filas": 10060,
    "añadidos": 1,
    "fuente": "yahoo"
   },
   "URTH": {
    "simbolo": "URTH",
-   "ultimo": "2026-12-18",
-   "filas": 3756,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 3757,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "EEM": {
    "simbolo": "EEM",
-   "ultimo": "2026-12-18",
-   "filas": 5960,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 5961,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "GLD": {
    "simbolo": "GLD",
-   "ultimo": "2026-12-18",
-   "filas": 5556,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 5557,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "TLT": {
    "simbolo": "TLT",
-   "ultimo": "2026-12-18",
-   "filas": 6138,
-   "añadidos": 0,
+   "ultimo": "2026-12-21",
+   "filas": 6139,
+   "añadidos": 1,
    "fuente": "yahoo"
   }
  }
