@@ -218,7 +218,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <div class="fld"><div class="lt"><label for="ini">Inicio</label><button type="button" class="q" data-h="ini" aria-label="Qué significa «Inicio»" aria-describedby="hp-ini">?</button></div><input id="ini" type="date" min="1999-01-04" value="1999-01-04"></div>
     <div class="fld"><div class="lt"><label for="fin">Fin</label><button type="button" class="q" data-h="fin" aria-label="Qué significa «Fin»" aria-describedby="hp-fin">?</button></div><input id="fin" type="date" min="1999-02-01"></div>
     <div class="fld"><div class="lt"><label for="L">Sesiones que dura un traspaso</label><button type="button" class="q" data-h="L" aria-label="Qué significa «Sesiones que dura un traspaso»" aria-describedby="hp-L">?</button></div><input id="L" type="number" min="0" max="15" step="1" value="3"></div>
-    <div class="fld"><div class="lt"><label for="ter">Gastos del fondo Nasdaq (% anual)</label><button type="button" class="q" data-h="ter" aria-label="Qué significa «Gastos del fondo Nasdaq (% anual)»" aria-describedby="hp-ter">?</button></div><input id="ter" type="number" min="0" max="3" step="0.05" value="0.40"></div>
+    <div class="fld"><div class="lt"><label for="ter">Coste real del fondo Nasdaq (% anual)</label><button type="button" class="q" data-h="ter" aria-label="Qué significa «Coste real del fondo Nasdaq (% anual)»" aria-describedby="hp-ter">?</button></div><input id="ter" type="number" min="0" max="3" step="0.05" value="1.40"></div>
     <div class="fld"><div class="lt"><label for="th">Umbral de reajuste (%)</label><button type="button" class="q" data-h="th" aria-label="Qué significa «Umbral de reajuste (%)»" aria-describedby="hp-th">?</button></div><input id="th" type="number" min="0" max="30" step="1" value="5"></div>
     <div class="fld"><div class="lt"><label for="c0">Capital inicial (€)</label><button type="button" class="q" data-h="c0" aria-label="Qué significa «Capital inicial (€)»" aria-describedby="hp-c0">?</button></div><input id="c0" type="number" min="0" step="100" value="10000"></div>
    </div>
@@ -308,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 <section id="v-pruebas" data-view="pruebas">
  <div class="wrap">
   <h2>Las reglas recortan las caídas, pero no ganan al Nasdaq de forma fiable</h2>
-  <p class="sub">Pruebas hechas con los ajustes recomendados, 0,40 % de gastos del fondo Nasdaq, 3 sesiones de traspaso y umbral del 5 %. Se calcularon el 18/12/2026 con datos hasta el 17/12/2026 y no cambian al mover los ajustes.</p>
+  <p class="sub">Pruebas hechas con los ajustes recomendados, 0,40 % de gastos del fondo Nasdaq, 3 sesiones de traspaso y umbral del 5 %. Se calcularon el 18/12/2026 con datos hasta el 17/12/2026 y no cambian al mover los ajustes. Con el coste real del fondo (1,40 %), tanto la estrategia como mantener el Nasdaq ganan alrededor de un punto menos al año.</p>
   <div class="cols mt">
    <div>
     <p class="lead"><b>Hecho:</b> desde 1999 la combinada ganó un <b>13,3 %</b> al año con una caída máxima del <b>29,8 %</b>; mantener el fondo, un 10,7 % con una caída del 83,4 %. Pero casi toda la ventaja viene de esquivar la burbuja puntocom (2000-2002).</p>
@@ -369,8 +369,8 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
    <table class="stack">
     <thead><tr><th>Papel</th><th>Fondo</th><th>ISIN</th><th class="n">Gastos</th><th>Fuente</th><th>Notas</th></tr></thead>
     <tbody>
-     <tr><td>Núcleo: Nasdaq-100</td><td>MyInvestor Nasdaq 100 FI (gestora Andbank WM SGIIC)</td><td>ES0165265002</td><td class="n">0,40 %</td><td>Finect, 15/12/2026</td><td>El más barato (gestión 0,30 % + depósito 0,08 %). Entre 2022 y 2024 se separó del índice: desde junio de 2021 su valor liquidativo subió un 8,9 % anual frente al 14,0 % estimado para el índice en euros. En 2025-2026 lo sigue bien. No he encontrado la causa.</td></tr>
-     <tr><td>Núcleo: alternativa</td><td>Fondo Naranja Nasdaq 100 FI (Amundi Iberia, comercializa ING)</td><td>ES0113590006</td><td class="n">1,10 %</td><td>Finect, 16/12/2026</td><td>Sigue al índice de cerca desde septiembre de 2024 (15,4 % anual frente a 15,7 % estimado), pero cuesta 0,70 puntos más al año.</td></tr>
+     <tr><td>Núcleo: Nasdaq-100</td><td>MyInvestor Nasdaq 100 FI (gestora Andbank WM SGIIC)</td><td>ES0165265002</td><td class="n">0,40 %</td><td>Finect, 15/12/2026</td><td>Cobra poco (gestión 0,30 % + depósito 0,08 %), pero se queda más atrás de lo que cobra: de enero de 2023 a junio de 2026 ganó un 149 % y el índice en euros con dividendos, un 165 % (informes de la CNMV). Según el periodo, pierde entre un 1,3 % y un 1,8 % al año frente al índice. Por eso la página resta un 1,5 %.</td></tr>
+     <tr><td>Núcleo: alternativa</td><td>Fondo Naranja Nasdaq 100 FI (Amundi Iberia, comercializa ING)</td><td>ES0113590006</td><td class="n">1,10 %</td><td>Finect, 16/12/2026</td><td>Cobra más, pero el resultado es parecido: desde agosto de 2024 se queda alrededor de un 1,5 % al año por debajo del índice, frente al 1,3 % del de MyInvestor en las mismas fechas (cálculo propio con sus valores liquidativos hasta el 22/12/2026).</td></tr>
      <tr><td>No equivalente</td><td>Bankinter EE.UU. Nasdaq 100 FI, clase R</td><td>ES0114105036</td><td class="n">1,25 %</td><td>Finantres, 29/10/2026</td><td>Cubre el dólar: sin efecto de la divisa. No es la inversión que simula el backtest.</td></tr>
      <tr><td>Refugio: bonos euro</td><td>Vanguard Euro Government Bond Index Fund EUR Acc</td><td>IE0007472990</td><td class="n">0,12 %</td><td>Finect, 17/12/2026</td><td>Deuda pública de la zona euro de todos los plazos. Es la referencia de la serie «bonos euro» (correlación diaria 0,97 desde 2018).</td></tr>
      <tr><td>Refugio: monetario</td><td>AXA Trésor Court Terme C</td><td>FR0000447823</td><td class="n">0,06 %</td><td>Finect, 17/12/2026</td><td>Cada participación vale unos 2.700 €: comprueba la inversión mínima.</td></tr>
@@ -415,7 +415,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
      <li>Vende al valor liquidativo del día hábil siguiente a la revisión.</li>
      <li>Compra 3 sesiones después: es lo que dura el traspaso, sin rentabilidad. Mientras dura, no se hace otra revisión.</li>
      <li>Aportaciones: el primer día hábil de cada mes. Según el destino elegido, se reparten como la cartera de la estrategia, van al fondo Nasdaq y la revisión siguiente las reparte si hace falta, o van al fondo Nasdaq y no rotan nunca (con esta última opción, la caída máxima se mide sobre el valor de cada euro invertido).</li>
-     <li>Comisiones restadas cada día: Nasdaq, sus gastos más un 0,10 % estimado de retención sobre dividendos; bonos 0,12 %; monetario 0,10 %; bolsa mundial 0,10 %; oro 0,12 % más un 0,1 % por compraventa y un 21 % sobre sus ganancias.</li>
+     <li>Costes restados cada día: Nasdaq, el coste real del fondo (1,40 % si no lo cambias) más un 0,10 % estimado de retención sobre dividendos; bonos 0,12 %; monetario 0,10 %; bolsa mundial 0,10 %; oro 0,12 % más un 0,1 % por compraventa y un 21 % sobre sus ganancias.</li>
     </ul>
    </div>
    <div>
@@ -456,7 +456,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
  <div id="hp-ini"><p><b>Inicio.</b> Primer día del backtest.</p><p>Los datos empiezan en 1997, pero las medias necesitan meses previos, así que el inicio más temprano es enero de 1999.</p></div>
  <div id="hp-fin"><p><b>Fin.</b> Último día del backtest. Por defecto, el último día con datos.</p></div>
  <div id="hp-L"><p><b>Sesiones que dura un traspaso.</b> Días hábiles entre la venta del fondo de origen y la compra del de destino. Mientras tanto el dinero no rinde.</p><p>La CNMV fija unos 5 días hábiles dentro de la misma entidad y hasta unos 8 si cambian gestora o comercializadora.</p></div>
- <div id="hp-ter"><p><b>Gastos del fondo Nasdaq.</b> Gastos corrientes anuales del fondo que uses: 0,40 % el de MyInvestor, 1,10 % el de ING.</p><p>El backtest suma un 0,10 % estimado por la retención de los dividendos en EE. UU.</p></div>
+ <div id="hp-ter"><p><b>Coste real del fondo Nasdaq.</b> Lo que el fondo se queda por debajo del índice cada año: su comisión y lo que pierde al seguirlo.</p><p>El de MyInvestor cobra un 0,40 %, pero entre 2023 y 2026 se ha quedado entre un 1,3 % y un 1,8 % al año por debajo. Con el 1,40 % más el 0,10 % que la página suma por la retención de los dividendos en EE. UU., se resta un 1,5 %.</p><p>Solo cambia los resultados, no las fechas de compra y venta.</p></div>
  <div id="hp-th"><p><b>Umbral de reajuste.</b> Solo se traspasa si la cartera objetivo se aleja de la actual más de este porcentaje, y solo se vende de un fondo si le sobra más de ese porcentaje.</p><p>Evita traspasos pequeños en cada revisión.</p></div>
  <div id="hp-c0"><p><b>Capital inicial.</b> Dinero con el que empieza el backtest. Cambia los importes en euros de la simulación, no los porcentajes.</p></div>
  <div id="hp-pf-NDX"><p><b>Fondo Nasdaq-100.</b> Lo que vale hoy tu fondo indexado al Nasdaq-100 sin cubrir divisa, por ejemplo el de MyInvestor o el de ING.</p><p>Con «Mi cartera» la página compara tu reparto con el de la estrategia y calcula cuánto traspasar. Se guarda solo en este navegador.</p></div>
@@ -592,7 +592,7 @@ const LO={NDX:'Nasdaq',EGB:'bonos euro',MM:'monetario',GOLD:'oro',WORLD:'bolsa m
 const ORDER=['NDX','WORLD','GOLD','EGB','MM'];
 const RL={combo:{n:10,t:'Combinada'},mom:{n:12,t:'Momentum'},sma:{n:10,t:'Tendencia'},vol:{n:10,t:'Solo volatilidad'},bh:{n:10,t:'Mantener el Nasdaq'}};
 const RF={TREND:'bonos euro o monetario',MM:'monetario',MOMG:'el mejor de bonos, oro y monetario',MOMW:'el mejor de bonos, oro, bolsa mundial y monetario'};
-const DEF={n:10,vt:20,vn:63,ini:'1999-01-04',L:3,ter:'0.40',th:5,c0:10000,ap:0};
+const DEF={n:10,vt:20,vn:63,ini:'1999-01-04',L:3,ter:'1.40',th:5,c0:10000,ap:0};
 const TC={GOLD:0.001},TAX={GOLD:0.21};
 const PRM=['n','vt','vn','ini','fin','L','ter','th','c0','ap'];
 let D=null,R=null,feeKey=null,S=null;
@@ -622,7 +622,7 @@ function params(){
   const rule=$('rule').value,ref=$('ref').value,fq=$('fq').value,apm=$('apm').value;
   return {rule,ref,fq,apm,n:Math.round(cl(num('n',RL[rule].n),2,24)),vt:cl(num('vt',20),5,60)/100,vn:Math.round(cl(num('vn',63),10,252)),
     ini:Math.max(toMs($('ini').value)??toMs(DEF.ini),toMs(DEF.ini)),fin:toMs($('fin').value),L:Math.round(cl(num('L',3),0,15)),
-    ter:cl(num('ter',0.4),0,3)/100,th:cl(num('th',5),0,30)/100,c0:Math.max(0,num('c0',10000)),ap:Math.max(0,num('ap',0))};
+    ter:cl(num('ter',1.4),0,3)/100,th:cl(num('th',5),0,30)/100,c0:Math.max(0,num('c0',10000)),ap:Math.max(0,num('ap',0))};
 }
 function mkRule(P,kind,dflt){
   const n=dflt?RL[kind].n:P.n,vt=dflt?0.2:P.vt,vn=dflt?63:P.vn;
@@ -835,7 +835,7 @@ function renderPF(){
 function renderBT(){
   const {P,rs,rb,ms,mb}=S,t0=D.t[rs.i0],t1=D.t[rs.i1],dca=P.ap>0;
   $('b-title').textContent=ruleName(P,P.rule)+': '+pc(ms.cagr)+' al año y caída máxima del '+pc(-ms.maxdd);
-  $('b-sub').textContent='Mantener el fondo del Nasdaq en el mismo periodo: '+pc(mb.cagr)+' al año y '+pc(-mb.maxdd)+' de caída máxima. Del '+fd(t0)+' al '+fd(t1)+' ('+nf(ms.yrs,1)+' años), con refugio '+RF[P.ref]+', '+FQT[P.fq]+', '+pc(P.ter,2)+' de gastos del fondo y '+P.L+' sesiones por traspaso'+(P.ap>0?'; aportaciones de '+eur(P.ap)+' al mes, '+APM[P.apm]:'')+'.';
+  $('b-sub').textContent='Mantener el fondo del Nasdaq en el mismo periodo: '+pc(mb.cagr)+' al año y '+pc(-mb.maxdd)+' de caída máxima. Del '+fd(t0)+' al '+fd(t1)+' ('+nf(ms.yrs,1)+' años), con refugio '+RF[P.ref]+', '+FQT[P.fq]+', '+pc(P.ter,2)+' de coste del fondo y '+P.L+' sesiones por traspaso'+(P.ap>0?'; aportaciones de '+eur(P.ap)+' al mes, '+APM[P.apm]:'')+'.';
   const pair=(h,a,b,f,abs)=>{const mx=Math.max(Math.abs(a),Math.abs(b))||1;return `<div class="pair"><div class="h">${esc(h)}</div>${[['Estrategia',a,'i-acc'],['Mantener',b,'i-bh']].map(([l,v,c])=>`<div class="pr"><span>${l}</span><div class="tr"><i class="${c}" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%"></i></div><b>${esc(f(abs?Math.abs(v):v))}</b></div>`).join('')}</div>`;};
   $('b-pairs').innerHTML=(dca?pair('TIR con aportaciones',ms.irr,mb.irr,pc):pair('Rentabilidad anual',ms.cagr,mb.cagr,pc))+pair('Caída máxima',ms.maxdd,mb.maxdd,x=>pc(x),true)+pair('Volatilidad anual',ms.vol,mb.vol,pc)+pair('Peor año natural',ms.worst,mb.worst,pc);
   const fg=[[eur(rs.eq[rs.N-1]),'Valor final con la estrategia','Manteniendo: '+eur(rb.eq[rb.N-1])+(dca?' · aportado: '+eur(rs.contrib):' · invertido: '+eur(rs.contrib)),true],
@@ -993,9 +993,10 @@ let tmr=0;const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,180);};
 /* ---------- ajustes guardados en este navegador y estrategia de los avisos por correo ---------- */
 const SETK='rotacion-ajustes-v1',SAVE=['rule','ref','fq','apm',...PRM.filter(x=>x!=='fin')];
 let CFG=null;
-const savedSet=(()=>{try{return JSON.parse(localStorage.getItem(SETK)||'null');}catch(e){return null;}})();
+/* Hasta el 25/12/2026 el coste por defecto era 0,40 (solo la comisión): quien lo tuviera guardado sin tocarlo pasa al coste real. */
+const savedSet=(()=>{try{const o=JSON.parse(localStorage.getItem(SETK)||'null');if(o&&!o.cv&&+o.ter===0.4)o.ter=DEF.ter;return o;}catch(e){return null;}})();
 function applySet(o){for(const id of SAVE){const x=o[id];if(x==null||x==='')continue;const el=$(id);if(el.tagName==='SELECT'&&![...el.options].some(op=>op.value===String(x)))continue;el.value=String(x);}}
-function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(Object.fromEntries(SAVE.map(id=>[id,$(id).value]))));}catch(e){}}
+function saveSet(){try{localStorage.setItem(SETK,JSON.stringify({...Object.fromEntries(SAVE.map(id=>[id,$(id).value])),cv:2}));}catch(e){}}
 const cfgToSet=c=>({rule:c.regla,ref:c.refugio,fq:c.revision,apm:c.destino_aportacion,n:c.meses,vt:c.volatilidad_objetivo,vn:c.ventana_volatilidad,th:c.umbral,L:c.sesiones_traspaso,ter:c.gastos_nasdaq,ini:c.inicio});
 if(savedSet)applySet(savedSet);
 function renderCfg(){

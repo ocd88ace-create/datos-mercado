@@ -29,7 +29,7 @@ const { ASSETS } = E;
 // ---------- ajustes ----------
 const DEF = {
   activas: true, regla: 'combo', refugio: 'TREND', revision: 'm', meses: 10, volatilidad_objetivo: 20,
-  ventana_volatilidad: 63, umbral: 5, sesiones_traspaso: 3, gastos_nasdaq: 0.4, inicio: '1999-01-04',
+  ventana_volatilidad: 63, umbral: 5, sesiones_traspaso: 3, gastos_nasdaq: 1.4, inicio: '1999-01-04',
   aviso_aportacion: false, destino_aportacion: 'pesos',
 };
 let cfg = { ...DEF };
