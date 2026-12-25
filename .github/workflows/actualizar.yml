@@ -23,9 +23,9 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Cierres de los índices y ETF (Yahoo Finance y FRED)
         run: python3 scripts/actualizar.py
@@ -34,7 +34,9 @@ jobs:
       - name: Histórico de la rotación Nasdaq (Yahoo Finance y BCE)
         run: python3 scripts/rotacion.py
 
+      # También si el paso anterior falla: así no se pierden los cierres ya descargados.
       - name: Guardar los datos nuevos
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

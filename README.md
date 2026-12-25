@@ -33,5 +33,7 @@ Página `rotacion/index.html`: estrategia que tiene un fondo indexado al Nasdaq-
 
 `.github/workflows/actualizar.yml` ejecuta los dos scripts de lunes a sábado a las 13:15 UTC, guarda los cambios en `data/` y después lanza las alertas por correo. También se puede lanzar a mano desde la pestaña Actions («Run workflow»).
 
+Si el BCE o Yahoo no responden, la rotación no añade días y la ejecución siguiente recupera los que falten: la ejecución queda en verde, con un aviso en su resumen. Solo termina en error, y GitHub avisa por correo, cuando faltan dos días hábiles de datos o más.
+
 Son datos de mercado públicos de uso personal; Yahoo no ofrece API oficial gratuita.
 No es asesoramiento financiero.
