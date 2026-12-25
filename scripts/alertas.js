@@ -23,24 +23,26 @@ const ETIQUETA = 'alerta-rotacion';
 // ---------- motor de la página ----------
 const html = fs.readFileSync(path.join(ROOT, 'rotacion/index.html'), 'utf8');
 const motor = html.split('/*ENGINE START*/')[1].split('/*ENGINE END*/')[0];
-const E = new Function(motor + ';return {parseCSV,netReturns,makeRule,run,ASSETS,isDec};')();
-const { ASSETS } = E;
+const E = new Function(motor + ';return {parseCSV,netReturns,makeRule,run,ASSETS,isDec,isBD};')();
+const { ASSETS, isBD } = E;
 
 // ---------- ajustes ----------
+// Valores de reserva: los mismos que config/alertas-rotacion.json, por si falta el archivo o algún ajuste.
 const DEF = {
-  activas: true, regla: 'combo', refugio: 'TREND', revision: 'm', meses: 10, volatilidad_objetivo: 20,
+  activas: true, regla: 'mom', refugio: 'TREND', revision: 'm', meses: 8, volatilidad_objetivo: 20,
   ventana_volatilidad: 63, umbral: 5, sesiones_traspaso: 3, gastos_nasdaq: 1.4, inicio: '1999-01-04',
-  aviso_aportacion: false, destino_aportacion: 'pesos',
+  aviso_aportacion: true, destino_aportacion: 'pesos',
 };
 let cfg = { ...DEF };
 const fcfg = process.env.CONFIG || path.join(ROOT, 'config/alertas-rotacion.json');
 if (fs.existsSync(fcfg)) cfg = { ...DEF, ...JSON.parse(fs.readFileSync(fcfg, 'utf8')) };
+else console.log('::warning title=Faltan los ajustes de las alertas::No está ' + path.relative(ROOT, fcfg) + ': se usan los de reserva de scripts/alertas.js.');
 const okv = (v, lista, d) => (lista.includes(v) ? v : d);
 const P = {
-  rule: okv(cfg.regla, ['combo', 'mom', 'sma', 'vol', 'bh'], 'combo'),
+  rule: okv(cfg.regla, ['combo', 'mom', 'sma', 'vol', 'bh'], DEF.regla),
   ref: okv(cfg.refugio, ['TREND', 'MM', 'MOMG', 'MOMW'], 'TREND'),
   fq: okv(cfg.revision, ['m', 'w', 'ws'], 'm'),
-  n: Math.round(Math.min(24, Math.max(2, +cfg.meses || 10))),
+  n: Math.round(Math.min(24, Math.max(2, +cfg.meses || DEF.meses))),
   vt: Math.min(60, Math.max(5, +cfg.volatilidad_objetivo || 20)) / 100,
   vn: Math.round(Math.min(252, Math.max(10, +cfg.ventana_volatilidad || 63))),
   th: Math.min(30, Math.max(0, +cfg.umbral || 0)) / 100,
@@ -93,10 +95,8 @@ function dcaHow(w) {
   return 'cómprala toda en el fondo Nasdaq y no la traspases nunca';
 }
 
-// ---------- calendario: días hábiles de la zona euro (igual que la página) ----------
-const DAY = 864e5, HOL = {};
-function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), x = h + l - 7 * m + 114; return Date.UTC(y, Math.floor(x / 31) - 1, x % 31 + 1); }
-function isBD(ms) { const d = new Date(ms), w = d.getUTCDay(); if (w === 0 || w === 6) return false; const y = d.getUTCFullYear(); if (!HOL[y]) { const e = easter(y); HOL[y] = new Set([Date.UTC(y, 0, 1), e - 2 * DAY, e + DAY, Date.UTC(y, 4, 1), Date.UTC(y, 11, 25), Date.UTC(y, 11, 26)]); } return !HOL[y].has(ms); }
+// ---------- calendario: días hábiles de la zona euro (isBD es el del motor de la página) ----------
+const DAY = 864e5;
 const nextBD = (ms) => { let x = ms + DAY; while (!isBD(x)) x += DAY; return x; };
 const lastBDm = (ms) => { const d = new Date(ms); let e = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0); while (!isBD(e)) e -= DAY; return e; };
 const lastBDw = (ms) => { let e = ms + (5 - new Date(ms).getUTCDay()) * DAY; while (!isBD(e)) e -= DAY; return e; };
@@ -123,13 +123,13 @@ function senal(txt) {
   let pd = -1; for (let t = n - 2; t >= 0; t--) if (E.isDec(D, t, fq)) { pd = t; break; }
   if (fq === 'ws') { let pm = -1; for (let t = n - 2; t >= 0; t--) if (D.meIdx[t] >= 0) { pm = t; break; } const ew = full.events.filter((e) => e.wk && e.dec > pm).pop(); pd = ew ? ew.dec : pm; }
   const wV = clean(f(D.mIdx[pd], pd)), wN = clean(f(K, n - 1));
-  const N = full.N, Vt = full.eq[N - 1], rot = full.rot, cur = {};
-  ASSETS.forEach((a, k) => { let x = full.W[(N - 1) * 5 + k] * Vt; if (a === 'NDX') x -= full.hd; cur[a] = rot > 1e-9 ? Math.max(0, x) / rot : 0; });
+  const cur = full.dest;
   let pl = plan(cur, wN, P.th);
-  const aplica = rev && (fq !== 'ws' || me || (wN.NDX || 0) < (cur.NDX || 0) - P.th);
+  // con un traspaso en camino no se hace otra revisión
+  const aplica = rev && !full.pending && (fq !== 'ws' || me || (wN.NDX || 0) < (cur.NDX || 0) - P.th);
   if (rev && !aplica) pl = { ch: pl.ch, pairs: [] };
   // wA: cartera que sigue la aportación, la de la última revisión que ya tiene datos
-  return { D, n, last, rev, wV, wN, wA: aplica ? wN : wV, cur, pl };
+  return { D, n, last, rev, me, wV, wN, wA: aplica ? wN : wV, cur, pl };
 }
 const S = senal(csv);
 const hoy = process.env.HOY ? toMs(process.env.HOY) : process.env.HASTA ? nextBD(S.last) : (() => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); })();
@@ -154,6 +154,7 @@ if (SR && SR.rev && SR.pl.pairs.length) {
       '\n\nCartera de la estrategia antes de decidir: ' + wtext(clean(SR.cur)) + '. Señal nueva: ' + wtext(SR.wN) + '.\n\n' +
       'El dinero tarda unos ' + P.L + ' días hábiles en llegar al fondo de destino y mientras tanto no rinde.' +
       (SR.pl.pairs.some((p) => p[0] === 'GOLD') ? ' La venta del ETC de oro con ganancia tributa; los traspasos entre fondos, no.' : '') +
+      (P.ap && P.apm === 'pesos' && SR.me ? '\n\n**La aportación del mes** también cambia: ' + dcaHow(SR.wA) + '. Si el recordatorio decía otra cosa, vale esto.' : '') +
       '\n\nLos importes en euros para tu cartera están en la pestaña Alertas de la página: ' + PAGINA + '#alertas\n\nCierra esta incidencia cuando hayas hecho el traspaso.',
   });
 }
@@ -165,13 +166,20 @@ if (P.ap) {
   const fb = hoy >= lb ? nextBD(lb) : hoy >= f1 && hoy <= f1 + 4 * DAY ? f1 : null;
   if (fb) {
     const m = new Date(fb), tarde = hoy >= fb;
+    // cierre que decide el destino: el del último día hábil del mes anterior a la aportación
+    const cierre = lastBDm(Date.UTC(m.getUTCFullYear(), m.getUTCMonth(), 0)), falta = P.apm === 'pesos' && S.last < cierre;
     // hora de Madrid a la que suele acabar la primera actualización del día
     const hora = new Date(fb + 12.5 * 36e5).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', minute: '2-digit' });
+    const cuando = !tarde ? 'Recordatorio: el ' + fdl(fb) + ' toca la aportación del mes.' : hoy === fb ? 'Hoy toca la aportación del mes.' : 'Toca la aportación del mes (era el ' + fdl(fb) + ').';
     avisos.push({
       title: 'Aportación de ' + MES[m.getUTCMonth()] + ' de ' + m.getUTCFullYear(),
-      body: (!tarde ? '**Recordatorio: el ' + fdl(fb) + ' toca la aportación del mes.** Pídela ese día: ' : hoy === fb ? '**Hoy toca la aportación del mes:** ' : '**Toca la aportación del mes** (era el ' + fdl(fb) + '): ') + dcaHow(S.wA) + '.' +
-        (P.apm === 'ndxrot' ? ' Si con las aportaciones el Nasdaq se pasa de su peso, la pestaña Alertas de la página, con tu cartera, te dirá cuánto traspasar.' : '') +
-        (tarde || P.apm !== 'pesos' ? '' : '\n\nAntes de pedirla, mira la página: ese día, hacia las ' + hora + ', ya dirá si la revisión de fin de mes pide traspasar. Si lo pide, te llegará también un aviso, y la aportación va al fondo nuevo.') +
+      body: '**' + cuando + '** ' + (falta
+        ? '**No la pidas todavía:** el fondo lo decide el cierre del ' + fdl(cierre) + ', que aún no está en los datos.\n\n' +
+          'Mira la página ' + (tarde ? 'cuando tenga ese cierre' : 'el ' + fdl(fb) + ', hacia las ' + hora) + ':\n\n' +
+          '- Si la señal no ha cambiado, ' + dcaHow(S.wA) + '.\n' +
+          '- Si ha cambiado, la aportación va al fondo nuevo. Te llegará además un aviso «Toca traspasar».'
+        : 'Qué hacer: ' + dcaHow(S.wA) + '.' +
+          (P.apm === 'ndxrot' ? ' Si con las aportaciones el Nasdaq se pasa de su peso, la pestaña Alertas de la página, con tu cartera, te dirá cuánto traspasar.' : '')) +
         '\n\nPágina: ' + PAGINA + '#alertas\n\nCierra esta incidencia cuando la hayas hecho.',
     });
   }
