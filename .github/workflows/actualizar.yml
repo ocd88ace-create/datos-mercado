@@ -36,7 +36,14 @@ jobs:
       - name: Histórico de la rotación Nasdaq (Yahoo Finance y BCE)
         run: python3 scripts/rotacion.py
 
-      # También si el paso anterior falla: así no se pierden los cierres ya descargados.
+      # Usa los días y el cambio de divisa que deja el paso anterior. Si falla, no afecta a la rotación Nasdaq ni a sus
+      # avisos: la página de materias primas se queda con los datos que tenía y lo indica en su cabecera.
+      - name: Histórico de materias primas (Yahoo Finance)
+        if: ${{ !cancelled() }}
+        run: python3 scripts/materias.py
+        continue-on-error: true
+
+      # También si un paso anterior falla: así no se pierden los cierres ya descargados.
       - name: Guardar los datos nuevos
         if: ${{ !cancelled() }}
         run: |

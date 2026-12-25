@@ -1,6 +1,6 @@
 # datos-mercado
 
-Históricos diarios de mercado para dos páginas de seguimiento personal.
+Históricos diarios de mercado para tres páginas de seguimiento personal.
 
 ## Seguimiento de activos
 
@@ -29,11 +29,22 @@ Página `rotacion/index.html`: estrategia que tiene un fondo indexado al Nasdaq-
 - Para comprobarlo: Actions → «Actualizar datos» → «Run workflow» con «Crear además una incidencia de prueba» marcado. El correo dice qué tocaría hacer si hoy fuera el día.
 - Pruebas en local: `SECO=1 HASTA=2026-11-30 node scripts/alertas.js` escribe en pantalla lo que haría con los datos hasta esa fecha.
 
+## Rotación de materias primas
+
+Página `materias/index.html`: sirve para 30 materias primas y cestas (oro, plata, cobre, petróleo, gas, trigo, café…) con ETC y ETF reales, en euros y sin apalancar. No usa la estrategia de la rotación Nasdaq, sino seguimiento de tendencia: entra cuando el cierre de mes es el más alto de 12, sale cuando es el más bajo de 6 e invierte según la volatilidad (objetivo del 15 %). El resto va a bonos euro o monetario. Pestañas: Hoy (señal, niveles y órdenes en euros), Todas (las 30 de un vistazo y si la regla compensa en cada una), Backtest desde 2008 con costes e impuestos, Operaciones, Pruebas (otras estrategias publicadas, con los mismos datos), Productos con ISIN y Método.
+
+- Se publica en `https://ocd88ace-create.github.io/datos-mercado/materias/`. Con `?m=` se abre en una materia prima concreta; por ejemplo, `?m=PHAG` para la plata.
+- `data/materias/historico.csv`: precio de cierre en euros de cada producto (la clave es su símbolo en Londres o Milán), más `EGB`, `MM` y `EURUSD`, copiados de la rotación.
+- `data/materias/meta.json`: última actualización y último precio de cada producto. Si uno deja de cotizar más de 7 días, la página lo avisa.
+- `scripts/materias.py`: recalcula las últimas 15 sesiones y añade las nuevas con Yahoo Finance; con `--todo` reconstruye el histórico desde 2008. Hay que ejecutarlo después de `scripts/rotacion.py`.
+- No tiene alertas por correo: las de `scripts/alertas.js` son solo de la rotación Nasdaq.
+- Las cifras de la pestaña Pruebas son fijas, calculadas el 25/12/2026.
+
 ## Actualización automática
 
-`.github/workflows/actualizar.yml` ejecuta los dos scripts de lunes a sábado a las 11:40 y a las 13:15 UTC (GitHub suele empezar entre 30 y 50 minutos tarde), guarda los cambios en `data/` y después lanza las alertas por correo. También se puede lanzar a mano desde la pestaña Actions («Run workflow»).
+`.github/workflows/actualizar.yml` ejecuta los tres scripts de lunes a sábado a las 11:40 y a las 13:15 UTC (GitHub suele empezar entre 30 y 50 minutos tarde), guarda los cambios en `data/` y después lanza las alertas por correo. También se puede lanzar a mano desde la pestaña Actions («Run workflow»).
 
-Si el BCE o Yahoo no responden, la rotación no añade días y la ejecución siguiente recupera los que falten: la ejecución queda en verde, con un aviso en su resumen. Solo termina en error, y GitHub avisa por correo, cuando faltan dos días hábiles de datos o más.
+Si el BCE o Yahoo no responden, la rotación Nasdaq no añade días y la ejecución siguiente recupera los que falten: la ejecución queda en verde, con un aviso en su resumen. Solo termina en error, y GitHub avisa por correo, cuando faltan dos días hábiles de datos o más. Un fallo en las materias primas no detiene el resto ni marca la ejecución como errónea: la página indica desde cuándo no se actualiza.
 
 Son datos de mercado públicos de uso personal; Yahoo no ofrece API oficial gratuita.
 No es asesoramiento financiero.
