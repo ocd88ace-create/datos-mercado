@@ -2,21 +2,21 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Rotación de materias primas</title>
-<meta name="claude:search" content="Panel de una estrategia de tendencia para 30 materias primas (oro, plata, cobre, petróleo, gas, trigo, café, cestas) con ETC reales en euros y sin apalancar. Eliges una y dice si toca estar dentro o fuera, cuánto invertir, los niveles de entrada y salida y las órdenes en euros. Incluye backtest desde 2008 con costes e impuestos frente a mantener y al refugio, una tabla con las 30, operaciones, pruebas de otras estrategias y productos con ISIN. También: canal de Donchian, trend following, commodities.">
+<title>Materias primas: arranque A-B-C</title>
+<meta name="claude:search" content="Panel para comprar materias primas en la letra C de la estructura de arranque y mantener siempre: A es el suelo, B el rebote y C el segundo suelo, más alto que A. Sirve para 30 materias primas y cestas (oro, plata, cobre, petróleo, gas, trigo, café) con ETC reales en euros, en intervalos de día, semana y mes. Dice en qué fase está cada una, qué cierre confirma o anula la C, si compensa mantenerla siempre, y compara esperar a la C con comprar ya desde 2009. También: patrón ABCD, mínimo creciente, doble suelo, commodities, indicador Pine para TradingView.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--panel:light-dark(#fff,#0b1530);--soft:light-dark(#f2f4f9,#0c1836);--ink:light-dark(#0d1a3a,#eef1f8);--mute:light-dark(#4b5876,#a6b1c9);--line:light-dark(#dde2ec,#24325c);--grid:light-dark(#edf0f6,#16234a);--band:#0b1f4b;--acc:light-dark(#e0115f,#ff4f8b);--c-A:light-dark(#257de0,#338ced);--c-EGB:light-dark(#00b894,#169841);--c-MM:light-dark(#b9c1d1,#4d5a7a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--panel:light-dark(#fff,#0b1530);--soft:light-dark(#f2f4f9,#0c1836);--ink:light-dark(#0d1a3a,#eef1f8);--mute:light-dark(#4b5876,#a6b1c9);--line:light-dark(#dde2ec,#24325c);--grid:light-dark(#edf0f6,#16234a);--band:#0b1f4b;--acc:light-dark(#e0115f,#ff4f8b);--c-A:light-dark(#257de0,#338ced);--c-EGB:light-dark(#00b894,#169841);--on:light-dark(#fff,#0b1530)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
 h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:700;margin:0}
 h1{font-size:clamp(32px,5.2vw,50px);line-height:1.05}
-h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;text-wrap:balance}
 h3{font-size:21px;line-height:1.2;margin:40px 0 10px}
 p{margin:8px 0;max-width:72ch}
 a{color:var(--acc)}
@@ -49,14 +49,7 @@ main>section.on{display:block}
 .fig b{display:block;font:700 clamp(26px,3vw,32px)/1.1 "Red Hat Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 .fig span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .fig em{display:block;font-style:normal;font-size:14px;margin-top:4px}
-.al{margin-top:16px}
-.al .t{font-size:14px;color:var(--mute);margin-bottom:5px}
-.alloc{display:flex;gap:2px;height:30px;border-radius:6px;overflow:hidden;background:var(--grid)}
-.alloc i{display:block;height:100%}
-.al .k{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;margin-top:6px}
 .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
-.b-A{background:var(--c-A)}.b-EGB{background:var(--c-EGB)}.b-MM{background:var(--c-MM)}
-.f-A{fill:var(--c-A)}.f-EGB{fill:var(--c-EGB)}.f-MM{fill:var(--c-MM)}
 figure{margin:0}
 .chart{border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;background:var(--panel);margin-top:20px}
 .top .chart{margin-top:0}
@@ -64,15 +57,15 @@ figure{margin:0}
 .chart figcaption b{display:block;font-size:17px}
 .lg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--mute);margin-top:4px}
 .lg i{display:inline-block;width:18px;height:0;border-top:2px solid;margin-right:6px;vertical-align:middle}
-.lg i.acc{border-color:var(--acc)}.lg i.a{border-color:var(--c-A)}.lg i.ref{border-color:var(--c-EGB)}.lg i.sma{border-top-style:dashed;border-color:var(--mute)}.lg i.flip{border-top-style:dashed;border-color:var(--acc)}
+.lg i.acc{border-color:var(--acc)}.lg i.a{border-color:var(--c-A)}.lg i.ref{border-color:var(--c-EGB)}.lg i.mm{border-color:var(--mute)}
 .cw{position:relative}
 svg.c{display:block;width:100%;height:300px;overflow:visible;touch-action:pan-y}
 svg.c text{font-size:13px;fill:var(--mute)}
 svg.c text.lab{fill:var(--ink);font-weight:500}
 .gl{stroke:var(--grid)}.ax{stroke:var(--line)}
 .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.s-acc{stroke:var(--acc)}.s-a{stroke:var(--c-A)}.s-ref{stroke:var(--c-EGB)}.s-sma{stroke:var(--mute);stroke-dasharray:6 4}.s-flip{stroke:var(--acc);stroke-dasharray:6 4}
-.d-acc{fill:var(--acc)}.d-a{fill:var(--c-A)}.d-ref{fill:var(--c-EGB)}.d-sma{fill:var(--mute)}.d-flip{fill:var(--acc)}
+.s-acc{stroke:var(--acc)}.s-a{stroke:var(--c-A)}.s-ref{stroke:var(--c-EGB)}.s-mm{stroke:var(--mute);stroke-width:1.5}
+.d-acc{fill:var(--acc)}.d-a{fill:var(--c-A)}.d-ref{fill:var(--c-EGB)}.d-mm{fill:var(--mute)}
 .dot{stroke:var(--panel);stroke-width:2}
 .xh{stroke:var(--mute);stroke-width:1}
 .tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.45;box-shadow:0 4px 18px rgb(0 0 0/.14);width:max-content;max-width:250px;z-index:3}
@@ -92,18 +85,12 @@ tr.sel td{background:color-mix(in srgb,var(--acc) 7%,transparent)}
 .pr .tr{height:14px}
 .pr .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
 .pr b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
-.i-acc{background:var(--acc)}.i-a{background:var(--c-A)}.i-ref{background:var(--c-EGB)}.i-mute{background:var(--mute)}
+.i-acc{background:var(--acc)}.i-a{background:var(--c-A)}.i-ref{background:var(--c-EGB)}.i-mm{background:var(--mute)}
 .note{font-size:14px;color:var(--mute)}.cfgwarn{color:light-dark(#a3123a,#ff9fb8);font-weight:500}
 ol.steps{padding-left:22px;margin:0}ol.steps li{margin:10px 0;max-width:78ch}
 ul{padding-left:22px}li{margin:6px 0}
 details{margin:14px 0}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}
-.hb{display:grid;grid-template-columns:118px minmax(0,1fr) 58px;gap:8px;align-items:center;font-size:14px;margin:4px 0}
-.hb .tr{height:14px;background:var(--grid);border-radius:4px;overflow:hidden}
-.hb .tr i{display:block;height:100%;border-radius:0 4px 4px 0}
-.hb b{text-align:right;font-variant-numeric:tabular-nums}
-.mult{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 30px}
-.mult h4{margin:0 0 2px;font-size:16px}
 .cols{display:grid;gap:8px 40px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .lead{font-size:18px}
 .big{font:700 clamp(30px,4vw,44px)/1.05 "Red Hat Display",system-ui,sans-serif}
@@ -123,59 +110,87 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 .sgrid{display:grid;gap:10px 18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:700px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:700px){.sgrid .fld,.params .fld{align-content:end}}
-@media(min-width:1040px){.sgrid{grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,1fr)) minmax(0,2fr) minmax(0,1.1fr)}}
-.sd>summary{display:none}
+@media(min-width:1040px){.sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 details:not(.sd)>summary::before{content:"";flex:none;width:8px;height:8px;margin:0 12px 0 3px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}details[open]:not(.sd)>summary::before{transform:rotate(45deg)}
-@media(max-width:699px){.sd>summary{display:flex;gap:10px;font-size:15px;color:var(--ink)}.sd>summary::after{content:"Cambiar";margin-left:auto;color:var(--acc);font-weight:700}.sd[open]>summary::after{content:"Cerrar"}.sd[open]>summary{margin-bottom:6px}}
+.sd{margin:0}.sd>summary{gap:12px;font-size:15px;color:var(--mute)}.sd>summary::after{content:"Cambiar";color:var(--acc);font-weight:700}.sd[open]>summary::after{content:"Cerrar"}.sd[open]>summary{margin-bottom:6px}
 .status a{color:#fff}
 .acard{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:6px 18px 10px;background:var(--panel);margin-top:18px;max-width:900px}
 .acard.on{border-left-color:var(--acc)}
 .acard ul{margin:6px 0}
-.mk{stroke:var(--panel);stroke-width:1.5}.mk-out{fill:var(--acc)}.mk-in{fill:var(--c-A)}.mk-adj{fill:var(--mute)}
+.mk{fill:var(--ink);stroke:var(--panel);stroke-width:1.5}
 .lg svg{vertical-align:-1px;margin-right:6px}
-.kd{color:var(--acc)}.ku{color:var(--c-A)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.hb{grid-template-columns:96px minmax(0,1fr) 52px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 .f-mat select{font-weight:700;font-size:18px}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--panel)}
-.chip.on{border-color:var(--c-A);background:color-mix(in srgb,var(--c-A) 14%,var(--panel))}
+.p-buy{background:var(--acc);border-color:var(--acc);color:var(--on)}.p-C{border-color:var(--acc);color:var(--acc);font-weight:700}.p-B{border-color:var(--c-A);background:color-mix(in srgb,var(--c-A) 12%,var(--panel))}.p-hold,.p-nada,.p-corto{color:var(--mute)}
 .lk{border:0;background:none;padding:0;min-height:0;color:var(--acc);text-decoration:underline;font-size:inherit;font-weight:700;text-align:left}
 .ml{display:none}
-.tt td{vertical-align:middle}
+.tt td{vertical-align:middle}.tt th,.tt th.n{white-space:normal;vertical-align:bottom}.tt th.n{min-width:7em}.tt td:nth-child(8){white-space:nowrap}
 .tt .fam td{font-weight:700;font-size:17px;padding-top:22px}
 .ap{padding:14px 18px}.ap h3{margin:0 0 6px}.ap p{margin:4px 0}
-td small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:first-child{min-width:8.5em}.f-mat{max-width:26rem}.chip svg{vertical-align:-1px}
+td small,.ct th small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:first-child{min-width:8.5em}.f-mat{max-width:26rem}.chip svg{vertical-align:-1px}
 @media(max-width:600px){.ct th,.ct td{padding:7px 5px}.ct th:first-child,.ct td:first-child{padding-left:0;min-width:0}.ct th:last-child,.ct td:last-child{padding-right:0}.ct th{font-size:12px;line-height:1.25;vertical-align:bottom}.ct th.n{white-space:normal}.ct td small{font-size:12px}.f-mat{max-width:none}}
-@media(max-width:760px){.ot thead,.oc thead,.pt thead{display:none}.ot tr,.oc tr,.pt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}.ot td,.oc td,.pt td{display:block;border:0;padding:0;font-size:14px;white-space:normal;text-align:left}.ot .ml,.pt .ml{display:inline;color:var(--mute)}.ot td:nth-child(2){order:-1;font-weight:700;font-size:15px}.ot td:nth-child(1){order:-1;grid-area:1/2;color:var(--mute);text-align:right}.ot td:nth-child(n+3):nth-child(-n+5){grid-column:1/-1}.ot td:nth-child(7){text-align:right}.oc td:nth-child(1){font-weight:700}.oc td:nth-child(2){color:var(--mute)}.oc td:nth-child(3){grid-column:1/-1}.pt td:nth-child(1){font-size:15px}.pt td:nth-child(4){grid-area:1/2;text-align:right}.pt td:nth-child(2){grid-column:1/-1}.pt td:nth-child(5){text-align:right}}
-@media(max-width:760px){.tt thead{display:none}.tt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.tt td{display:block;border:0;padding:0;font-size:14px;white-space:normal;text-align:left}.tt .fam{padding:18px 0 4px}.tt .fam td{padding:0}.tt td:nth-child(1){font-size:17px}.tt td:nth-child(2){text-align:right}.tt td:nth-child(4),.tt td:nth-child(3),.tt td:nth-child(5){grid-column:1/-1}.tt .ml{display:inline;color:var(--mute)}.tt .dl{display:none}.tt tr:not(.fam) td:last-child{text-align:right}.tt tr.sel{background:color-mix(in srgb,var(--acc) 7%,transparent)}.tt tr.sel td{background:none}}
+@media(max-width:760px){.pt thead{display:none}.pt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}.pt td{display:block;border:0;padding:0;font-size:14px;white-space:normal;text-align:left}.pt .ml{display:inline;color:var(--mute)}.pt td:nth-child(1){font-size:15px}.pt td:nth-child(4){grid-area:1/2;text-align:right}.pt td:nth-child(2){grid-column:1/-1}.pt td:nth-child(5){text-align:right}}
+@media(max-width:760px){.tt thead{display:none}.tt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;padding:14px 0;border-bottom:1px solid var(--line)}.tt td{display:block;border:0;padding:0;font-size:14px;white-space:normal;text-align:left}.tt td[colspan]{grid-column:1/-1}.tt .fam{padding:18px 0 4px}.tt .ml{display:inline;color:var(--mute)}.tt td:nth-child(1){grid-column:1/-1;font-size:17px}.tt td:nth-child(5),.tt td:nth-child(6){grid-column:1/-1}.tt td:nth-child(7){grid-column:1/3;align-self:center}.tt td:nth-child(8){text-align:right}.tt td:nth-child(8) .ml{display:none}.tt .tc .ml{display:block;font-size:12px}.tt tr.sel{background:color-mix(in srgb,var(--acc) 7%,transparent)}.tt tr.sel td{background:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.top2{display:grid;gap:10px 18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:700px){.top2{grid-template-columns:minmax(0,26rem) minmax(0,20rem)}}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{border-radius:0;margin-left:-1px;padding-inline:6px}.seg button:first-child{border-radius:8px 0 0 8px;margin-left:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg button:focus-visible{position:relative;z-index:1}
+.abc{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.abc li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin:0;padding-bottom:14px;position:relative}
+.abc li:not(:last-child)::before{content:"";position:absolute;left:16px;top:34px;bottom:0;border-left:2px solid var(--line)}
+.abc p{margin:1px 0 0;font-size:15px;line-height:1.45;color:var(--mute)}.abc p b{color:var(--ink)}
+.abc .bd{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);color:var(--mute);font:700 16px/1 "Red Hat Display",system-ui,sans-serif;background:var(--panel)}
+.abc .done .bd{background:var(--acc);border-color:var(--acc);color:var(--on)}.abc .now .bd{border-color:var(--acc);color:var(--acc)}
+.abc .done::before{border-color:var(--acc)!important}
+.abc .todo .tt2{color:var(--mute);font-weight:500}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hl{stroke-width:1.5;stroke-dasharray:6 4}.h-up{stroke:var(--acc)}.h-an{stroke:var(--mute)}
+svg.c text.hlt{font-size:13px;fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lead{stroke:var(--mute);stroke-width:1}
+.pt{fill:var(--mute)}.pt.on,.pt.now{fill:var(--acc)}
+.let{fill:var(--panel);stroke:var(--mute);stroke-width:1.5}.let.on{fill:var(--acc);stroke:var(--acc)}.let.now{stroke:var(--acc);stroke-width:2}
+svg.c text.lett{font-size:12.5px;font-weight:700;fill:var(--mute)}svg.c text.lett.on{fill:var(--on)}svg.c text.lett.now{fill:var(--acc)}
+.ltr{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--mute);font-weight:700;font-size:12px;line-height:1;margin-right:6px}.ltr.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+button.chip{position:relative;min-height:0;font-size:14px;padding:3px 10px;line-height:1.4}button.chip::after{content:"";position:absolute;inset:-7px -3px}
+.cols h3:first-child{margin-top:0}.mx td{vertical-align:middle}.mx th small{display:block;font-weight:400}.mx .lk{min-height:40px}
+.code{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:420px;overflow:auto;white-space:pre}
+.sg{font-size:14px}
+@media(max-width:600px){.mx .chip{white-space:normal;padding:2px 7px;font-size:13px;line-height:1.25;border-radius:12px}.mx th,.mx td{padding-inline:3px}}
+@media(max-width:760px){.sg thead{display:none}.sg tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:14px 0;border-bottom:1px solid var(--line)}.sg td{display:block;border:0;padding:0;font-size:15px;text-align:left;white-space:normal}.sg .ml{display:block;color:var(--mute);font-size:12.5px}.sg td:nth-child(1){grid-column:1/-1;font-weight:700;font-size:16px}.sg td:nth-child(1)::before{content:"C confirmada el "}.sg td:nth-child(11),.sg td[colspan]{grid-column:1/-1}.sg td:nth-child(11) .ml{display:inline}}
+@media(max-width:600px){#x-tf th,#x-tf td{padding-inline:3px}#x-tf th:first-child,#x-tf td:first-child{padding-left:0}#x-tf th:last-child,#x-tf td:last-child{padding-right:0}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body data-v="hoy">
 <header>
  <div class="wrap">
-  <h1>Rotación de materias primas</h1>
+  <h1>Materias primas: arranque A-B-C</h1>
   <p class="status" id="status" role="status">Cargando datos…</p>
   <p class="status" id="st-fija" hidden>Copia fija: no se actualiza sola. La versión que se actualiza cada día laborable es la de GitHub Pages: <a href="https://ocd88ace-create.github.io/datos-mercado/materias/">ocd88ace-create.github.io/datos-mercado/materias</a>.</p>
   <p class="status warn" id="st-nodata" hidden>No he podido descargar los datos. Revisa la conexión o abre la versión de <a href="https://ocd88ace-create.github.io/datos-mercado/materias/">GitHub Pages</a>.</p>
   <nav class="tabs" aria-label="Secciones">
-   <a href="#hoy">Hoy</a><a href="#todas">Todas</a><a href="#backtest">Backtest</a><a href="#operaciones">Operaciones</a><a href="#pruebas">Pruebas</a><a href="#productos">Productos</a><a href="#metodo">Método</a>
+   <a href="#hoy">Hoy</a><a href="#todas">Todas</a><a href="#backtest">Backtest</a><a href="#senales">Señales</a><a href="#pruebas">Pruebas</a><a href="#productos">Productos</a><a href="#metodo">Método</a>
   </nav>
  </div>
 </header>
 <div class="strat">
  <div class="wrap">
-  <div class="fld f-mat"><div class="lt"><label for="mat">Materia prima</label></div><select id="mat"></select></div>
-  <details class="sd" id="sd" open>
-   <summary><span id="sd-t">Estrategia</span></summary>
+  <div class="top2">
+   <div class="fld f-mat"><div class="lt"><label for="mat">Materia prima</label></div><select id="mat"></select></div>
+   <div class="fld f-tf"><div class="lt"><span id="tf-l">Intervalo</span><button type="button" class="q" data-h="tf" aria-label="Qué significa «Intervalo»" aria-describedby="hp-tf">?</button></div><div class="seg" id="tf" role="group" aria-labelledby="tf-l"><button type="button" data-tf="D" aria-pressed="true">Día</button><button type="button" data-tf="W" aria-pressed="false">Semana</button><button type="button" data-tf="M" aria-pressed="false">Mes</button></div></div>
+  </div>
+  <details class="sd" id="sd">
+   <summary id="sd-t">Ajustes de la regla</summary>
    <div class="sgrid">
-    <div class="fld"><div class="lt"><label for="rule">Regla</label><button type="button" class="q" data-h="rule" aria-label="Qué significa «Regla»" aria-describedby="hp-rule">?</button></div><select id="rule"><option value="canal">Canal: máximos y mínimos (recomendada)</option><option value="mom">Momentum: sube más que el monetario</option><option value="sma">Media móvil: por encima de su media</option><option value="hold">Siempre dentro</option></select></div>
-    <div class="fld"><div class="lt"><label for="n">Meses para entrar</label><button type="button" class="q" data-h="n" aria-label="Qué significa «Meses para entrar»" aria-describedby="hp-n">?</button></div><input id="n" type="number" min="2" max="24" step="1" value="12" inputmode="numeric"></div>
-    <div class="fld"><div class="lt"><label for="m">Meses para salir</label><button type="button" class="q" data-h="m" aria-label="Qué significa «Meses para salir»" aria-describedby="hp-m">?</button></div><input id="m" type="number" min="1" max="24" step="1" value="6" inputmode="numeric"></div>
-    <div class="fld"><div class="lt"><label for="vt">Volatilidad objetivo (%)</label><button type="button" class="q" data-h="vt" aria-label="Qué significa «Volatilidad objetivo»" aria-describedby="hp-vt">?</button></div><input id="vt" type="number" min="0" max="80" step="1" value="15" inputmode="numeric"></div>
-    <div class="fld"><div class="lt"><label for="ref">Refugio cuando sale</label><button type="button" class="q" data-h="ref" aria-label="Qué significa «Refugio cuando sale»" aria-describedby="hp-ref">?</button></div><select id="ref"><option value="TREND">Bonos euro si suben; si no, monetario (recomendado)</option><option value="MM">Siempre monetario</option></select></div>
-    <div class="fld"><div class="lt"><label for="ap">Aportación al mes (€)</label><button type="button" class="q" data-h="ap" aria-label="Qué significa «Aportación al mes»" aria-describedby="hp-ap">?</button></div><input id="ap" type="number" min="0" step="50" value="0" inputmode="decimal"></div>
+    <div class="fld"><div class="lt"><label for="amp">Rebote mínimo de A a B (veces)</label><button type="button" class="q" data-h="amp" aria-label="Qué significa «Rebote mínimo de A a B»" aria-describedby="hp-amp">?</button></div><input id="amp" type="number" min="0" max="6" step="0.25" value="1.5" inputmode="decimal"></div>
+    <div class="fld"><div class="lt"><label for="ret">Retroceso mínimo de B a C (%)</label><button type="button" class="q" data-h="ret" aria-label="Qué significa «Retroceso mínimo de B a C»" aria-describedby="hp-ret">?</button></div><input id="ret" type="number" min="1" max="95" step="1" value="33" inputmode="numeric"></div>
+    <div class="fld"><div class="lt"><label for="conf">Subida que confirma la C (%)</label><button type="button" class="q" data-h="conf" aria-label="Qué significa «Subida que confirma la C»" aria-describedby="hp-conf">?</button></div><input id="conf" type="number" min="1" max="100" step="1" value="33" inputmode="numeric"></div>
+    <div class="fld"><div class="lt"><label for="look">Hasta dónde mira atrás (<span id="look-u">sesiones</span>)</label><button type="button" class="q" data-h="look" aria-label="Qué significa «Hasta dónde mira atrás»" aria-describedby="hp-look">?</button></div><input id="look" type="number" min="20" max="1000" step="1" placeholder="252" inputmode="numeric"></div>
    </div>
+   <div class="row"><button id="reset" type="button">Volver a los recomendados</button></div>
   </details>
  </div>
 </div>
@@ -184,34 +199,33 @@ td small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:f
  <div class="wrap top">
   <div>
    <p class="note" id="h-when"></p>
-   <h2 id="h-title">Calculando la señal…</h2>
+   <h2 id="h-title">Buscando la estructura…</h2>
    <p class="sub" id="h-sub"></p>
-   <div class="al"><div class="t" id="h-l1"></div><div class="alloc" id="h-a1"></div><div class="k" id="h-k1"></div></div>
-   <div class="al"><div class="t" id="h-l2"></div><div class="alloc" id="h-a2"></div><div class="k" id="h-k2"></div></div>
-   <div class="figs" id="h-figs"></div>
+   <p class="note" id="h-pv" hidden></p>
+   <ol class="abc" id="h-step"></ol>
   </div>
   <figure class="chart">
    <figcaption><b id="hc-t"></b><div class="lg" id="hc-lg"></div></figcaption>
-   <div class="cw"><svg class="c" id="ch-hoy" role="img" aria-label="Precio de la materia prima en euros en los últimos 5 años, con los niveles de entrada y salida y la cartera de la estrategia"></svg><div class="tip" hidden></div></div>
-   <p class="note">Franja inferior: cartera de la estrategia cada día; arriba la materia prima, abajo el refugio.</p>
+   <div class="cw"><svg class="c" id="ch-hoy" role="img" aria-label="Precio de la materia prima en euros con las letras A, B y C de la estructura y los niveles que la confirman o la anulan"></svg><div class="tip" hidden></div></div>
+   <p class="note">Relleno: ya hecho. Solo el borde: puede cambiar todavía.</p>
   </figure>
  </div>
  <div class="wrap">
-  <div class="acard ap" id="h-ver"></div>
+  <div class="figs" id="h-figs"></div>
+  <div class="acard ap" id="h-keep"></div>
   <h3>Qué hacer</h3>
   <ol class="steps" id="h-steps"></ol>
+  <h3>Los tres intervalos a la vez</h3>
+  <p class="note">Y qué pasaría si a B se le pidiera menos o más rebote. Si las tres columnas dicen lo mismo, la lectura es firme; si no, está en el límite. Toca un intervalo para verlo.</p>
+  <div class="scroll"><table class="ct mx" id="h-mx"></table></div>
   <h3>Mi posición</h3>
-  <p class="note">Escribe lo que tienes y la página calcula qué comprar o vender en euros. Se guarda solo en este navegador, por separado para cada materia prima.</p>
+  <p class="note">Escribe lo que tienes y la página te dice qué comprar en euros. Se guarda solo en este navegador, por separado para cada materia prima.</p>
   <div class="params">
    <div class="fld"><div class="lt"><label for="pf-A" id="pf-A-l">En la materia prima (€)</label></div><input id="pf-A" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
-   <div class="fld"><div class="lt"><label for="pf-EGB">En bonos euro (€)</label></div><input id="pf-EGB" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
    <div class="fld"><div class="lt"><label for="pf-MM">En monetario (€)</label></div><input id="pf-MM" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
    <div class="fld"><div class="lt"><label for="pf-C">Sin invertir (€)</label><button type="button" class="q" data-h="pfC" aria-label="Qué significa «Sin invertir»" aria-describedby="hp-pfC">?</button></div><input id="pf-C" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
   </div>
   <div id="pf-out" class="mt"></div>
-  <h3>Qué dicen las otras reglas</h3>
-  <p class="note">Con la volatilidad objetivo y el refugio elegidos, y los meses habituales de cada regla (la elegida, con tus ajustes).</p>
-  <div class="scroll"><table class="ct" id="h-rules"></table></div>
  </div>
 </section>
 
@@ -219,10 +233,11 @@ td small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:f
  <div class="wrap">
   <h2 id="t-title">Calculando las 30…</h2>
   <p class="sub" id="t-sub"></p>
-  <div class="row" id="t-flt" role="group" aria-label="Filtrar materias primas"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="in" aria-pressed="false">Solo dentro</button><button type="button" data-f="pre" aria-pressed="false">Metales preciosos</button><button type="button" data-f="ind" aria-pressed="false">Metales industriales</button><button type="button" data-f="ene" aria-pressed="false">Energía</button><button type="button" data-f="agr" aria-pressed="false">Agrícolas y ganado</button><button type="button" data-f="ces" aria-pressed="false">Cestas amplias</button></div>
+  <div class="row" id="t-flt" role="group" aria-label="Filtrar materias primas"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="buy" aria-pressed="false">Comprar</button><button type="button" data-f="C" aria-pressed="false">Posible C</button><button type="button" data-f="pre" aria-pressed="false">Metales preciosos</button><button type="button" data-f="ind" aria-pressed="false">Metales industriales</button><button type="button" data-f="ene" aria-pressed="false">Energía</button><button type="button" data-f="agr" aria-pressed="false">Agrícolas y ganado</button><button type="button" data-f="ces" aria-pressed="false">Cestas amplias</button></div>
   <div class="scroll mt"><table class="tt" id="t-tab"></table></div>
-  <p class="note mt">Rentabilidad anual neta: después de costes, comisiones e impuestos, vendiéndolo todo el último día. Cada una empieza cuando hay datos y señal: casi todas en agosto de 2008; vacuno, en agosto de 2009; estaño, plomo, cacao y la cesta a 3 meses, en 2010; Brent, en 2012. «Mantener» compra ese mismo día y no toca nada; «refugio» no compra nunca la materia prima.</p>
-  <p class="note"><b>Compensa:</b> ganó más que mantener y al menos 1 punto al año más que el refugio solo. <b>Protege:</b> ganó menos que mantener, pero cayó bastante menos y superó al refugio en 1 punto o más. <b>Por poco:</b> superó al refugio en menos de 1 punto. <b>No compensa:</b> el refugio solo dio lo mismo o más. Son resultados pasados: con 18 años de datos, diferencias de 1 o 2 puntos pueden ser azar.</p>
+  <p class="note mt"><b>Comprar:</b> la C se confirmó hace un mes o menos. <b>Posible C:</b> ha retrocedido lo suficiente sin perder A, pero falta confirmarla. <b>En B:</b> el rebote ya vale; falta el retroceso. <b>Rebote corto:</b> sube desde A, pero aún poco. <b>En mínimos:</b> el último cierre es el mínimo del periodo. <b>Ya pasó:</b> la última C se confirmó hace más de un mes; quien compró, mantiene.</p>
+  <p class="note"><b>Esperar a la C frente a comprar ya:</b> cuánto más o menos dinero dejó esperar, de media entre todos los meses en que se podía haber empezado. <b>Mantener:</b> comprar el primer día con datos (casi todas, enero de 2008; vacuno, estaño, plomo y cacao, 2009; cesta amplia a 3 meses, 2010; Brent, 2012) y no vender, neto de costes y de los impuestos de vender al final.</p>
+  <p class="note"><b>¿Mantener siempre?</b> Sí: guarda metal, ganó al monetario y nunca cayó más de la mitad. Con dudas: cumple solo una parte. No: es un producto de futuros y no ganó ni al monetario.</p>
  </div>
 </section>
 
@@ -233,105 +248,109 @@ td small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:f
   <div class="pairs" id="b-pairs"></div>
   <div class="figs" id="b-figs"></div>
   <figure class="chart mt">
-   <figcaption><b>Valor de la cartera (escala logarítmica)</b><div class="lg" id="lg-eq"></div></figcaption>
-   <div class="cw"><svg class="c" id="ch-eq" role="img" aria-label="Evolución del valor de la cartera con la estrategia, manteniendo la materia prima y solo con el refugio"></svg><div class="tip" hidden></div></div>
+   <figcaption><b>Valor de la inversión, antes de los impuestos de la venta final (escala logarítmica)</b><div class="lg" id="lg-eq"></div></figcaption>
+   <div class="cw"><svg class="c" id="ch-eq" role="img" aria-label="Valor de la inversión comprando en la C, comprando el primer día, con la regla anterior con salidas y solo en el monetario"></svg><div class="tip" hidden></div></div>
   </figure>
+  <h3>¿Y si hubieras empezado otro mes?</h3>
+  <p class="note" id="b-adv"></p>
   <figure class="chart">
-   <figcaption><b>Caída desde el máximo anterior</b><div class="lg"><span><i class="acc"></i>Estrategia</span><span><i class="a"></i>Mantener</span></div></figcaption>
-   <div class="cw"><svg class="c" id="ch-dd" role="img" aria-label="Caída desde el máximo de la estrategia y de mantener la materia prima"></svg><div class="tip" hidden></div></div>
+   <figcaption><b>Dinero de más o de menos por esperar a la C, según el mes de inicio</b><div class="lg"><span><span class="sw i-acc"></span>Mejor esperar a la C</span><span><span class="sw i-a"></span>Mejor comprar ya</span></div></figcaption>
+   <div class="cw"><svg class="c" id="ch-adv" role="img" aria-label="Diferencia entre esperar a la C y comprar ya, para cada mes de inicio"></svg><div class="tip" hidden></div></div>
   </figure>
-  <h3>¿Y si solo la sigues 1 o 2 años?</h3>
-  <p class="note" id="b-wn"></p>
-  <div class="scroll"><table class="ct" id="b-win"></table></div>
+  <h3>Ponerle un tope a la espera</h3>
+  <p class="note">Si en ese plazo no llega ninguna C, se compra igual. Con menos plazo, esperar se parece más a comprar ya: se pierde menos cuando el precio se escapa y también se gana menos cuando cae.</p>
+  <div class="scroll"><table class="ct" id="b-max"></table></div>
   <figure class="chart mt">
-   <figcaption><b>Rentabilidad de cada año natural</b><div class="lg"><span><span class="sw i-acc"></span>Estrategia</span><span><span class="sw i-a"></span>Mantener</span></div></figcaption>
-   <div class="cw"><svg class="c" id="ch-yr" role="img" aria-label="Rentabilidad de cada año de la estrategia y de mantener la materia prima"></svg><div class="tip" hidden></div></div>
+   <figcaption><b>Caída desde el máximo anterior</b><div class="lg"><span><i class="acc"></i>En la C y mantener</span><span><i class="a"></i>Comprar ya y mantener</span></div></figcaption>
+   <div class="cw"><svg class="c" id="ch-dd" role="img" aria-label="Caída desde el máximo comprando en la C y comprando el primer día"></svg><div class="tip" hidden></div></div>
   </figure>
-  <details><summary>Ver la tabla por años</summary><div class="scroll"><table class="ct" id="b-years"></table></div></details>
-  <details id="b-sd"><summary>Ver qué pasa con otros meses de entrada y salida</summary><p class="note">Rentabilidad anual neta y caída máxima del canal con cada combinación, en esta materia prima y con el resto de tus ajustes. Si el resultado cambia mucho de una casilla a la de al lado, no te fíes de la mejor: es azar.</p><div class="scroll"><table class="ct" id="b-sens"></table></div></details>
   <h3>Ajustes del backtest</h3>
   <div class="panel">
    <div class="params">
     <div class="fld"><div class="lt"><label for="ini">Inicio</label><button type="button" class="q" data-h="ini" aria-label="Qué significa «Inicio»" aria-describedby="hp-ini">?</button></div><input id="ini" type="date" min="2008-01-02" value="2008-01-02"></div>
     <div class="fld"><div class="lt"><label for="fin">Fin</label><button type="button" class="q" data-h="fin" aria-label="Qué significa «Fin»" aria-describedby="hp-fin">?</button></div><input id="fin" type="date" min="2009-01-02"></div>
     <div class="fld"><div class="lt"><label for="c0">Capital inicial (€)</label><button type="button" class="q" data-h="c0" aria-label="Qué significa «Capital inicial»" aria-describedby="hp-c0">?</button></div><input id="c0" type="number" min="0" step="100" value="10000" inputmode="decimal"></div>
-    <div class="fld"><div class="lt"><label for="th">Umbral de reajuste (%)</label><button type="button" class="q" data-h="th" aria-label="Qué significa «Umbral de reajuste»" aria-describedby="hp-th">?</button></div><input id="th" type="number" min="0" max="50" step="1" value="10" inputmode="decimal"></div>
+    <div class="fld"><div class="lt"><label for="ap">Aportación al mes (€)</label><button type="button" class="q" data-h="ap" aria-label="Qué significa «Aportación al mes»" aria-describedby="hp-ap">?</button></div><input id="ap" type="number" min="0" step="50" value="0" inputmode="decimal"></div>
+    <div class="fld"><div class="lt"><label for="maxw">Tope de espera (meses)</label><button type="button" class="q" data-h="maxw" aria-label="Qué significa «Tope de espera»" aria-describedby="hp-maxw">?</button></div><input id="maxw" type="number" min="0" max="240" step="1" value="0" inputmode="numeric"></div>
     <div class="fld"><div class="lt"><label for="cost">Coste por compra o venta (%)</label><button type="button" class="q" data-h="cost" aria-label="Qué significa «Coste por compra o venta»" aria-describedby="hp-cost">?</button></div><input id="cost" type="number" min="0" max="3" step="0.05" placeholder="Automático" inputmode="decimal"></div>
     <div class="fld"><div class="lt"><label for="fee">Comisión fija por orden (€)</label><button type="button" class="q" data-h="fee" aria-label="Qué significa «Comisión fija por orden»" aria-describedby="hp-fee">?</button></div><input id="fee" type="number" min="0" max="50" step="0.5" value="0" inputmode="decimal"></div>
     <div class="fld"><div class="lt"><label for="tax">Impuesto sobre las ganancias (%)</label><button type="button" class="q" data-h="tax" aria-label="Qué significa «Impuesto sobre las ganancias»" aria-describedby="hp-tax">?</button></div><input id="tax" type="number" min="0" max="30" step="1" value="21" inputmode="decimal"></div>
-    <div class="fld"><div class="lt"><label for="vn">Ventana de volatilidad (sesiones)</label><button type="button" class="q" data-h="vn" aria-label="Qué significa «Ventana de volatilidad»" aria-describedby="hp-vn">?</button></div><input id="vn" type="number" min="20" max="252" step="1" value="63" inputmode="numeric"></div>
-    <div class="fld"><div class="lt"><label for="L">Sesiones entre vender y comprar</label><button type="button" class="q" data-h="L" aria-label="Qué significa «Sesiones entre vender y comprar»" aria-describedby="hp-L">?</button></div><input id="L" type="number" min="0" max="10" step="1" value="1" inputmode="numeric"></div>
    </div>
-   <div class="row"><button id="reset" type="button">Volver a los ajustes recomendados</button><span class="note" id="p-msg" role="status"></span></div>
+   <div class="row"><button id="reset2" type="button">Volver a los ajustes recomendados</button><span class="note" id="p-msg" role="status"></span></div>
   </div>
  </div>
 </section>
 
-<section id="v-operaciones" data-view="operaciones">
+<section id="v-senales" data-view="senales">
  <div class="wrap">
   <h2 id="o-title"></h2>
   <p class="sub" id="o-sub"></p>
-  <h3>Próximas fechas</h3>
-  <p class="note">Días hábiles de la zona euro. Si tu bolsa cierra algún otro día, la operación pasa al siguiente.</p>
-  <div class="scroll"><table class="oc" id="o-cal"></table></div>
   <figure class="chart mt">
-   <figcaption><b id="oc-t"></b><div class="lg"><span><i class="a"></i>Precio en euros</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk-in" d="M0 11H12L6 1Z"/></svg>Entra</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk-out" d="M0 1H12L6 11Z"/></svg>Sale</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk-adj" d="M6 0L12 6L6 12L0 6Z"/></svg>Ajusta el peso o cambia de refugio</span></div></figcaption>
-   <div class="row" id="o-rng" role="group" aria-label="Periodo del gráfico"><button type="button" data-r="5" aria-pressed="true">5 años</button><button type="button" data-r="10" aria-pressed="false">10 años</button><button type="button" data-r="0" aria-pressed="false">Todo</button></div>
-   <div class="cw mt"><svg class="c" id="ch-op" role="img" aria-label="Precio de la materia prima con una marca en cada operación de la estrategia"></svg><div class="tip" hidden></div></div>
+   <figcaption><b id="oc-t"></b><div class="lg"><span><i class="a"></i>Precio en euros</span><span><span class="ltr">C</span>C (con A y B si hay sitio)</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk" d="M6 0L12 6L6 12L0 6Z"/></svg>Compra</span></div></figcaption>
+   <div class="row" id="o-rng" role="group" aria-label="Periodo del gráfico"><button type="button" data-r="0" aria-pressed="true">Todo</button><button type="button" data-r="10" aria-pressed="false">10 años</button><button type="button" data-r="5" aria-pressed="false">5 años</button><button type="button" data-r="2" aria-pressed="false">2 años</button></div>
+   <div class="cw mt"><svg class="c" id="ch-op" role="img" aria-label="Precio de la materia prima con una marca en cada C y en cada compra"></svg><div class="tip" hidden></div></div>
   </figure>
-  <h3>Qué habría que haber hecho en cada momento</h3>
-  <p class="note" id="o-note"></p>
-  <div class="row" id="o-flt" role="group" aria-label="Filtrar operaciones"><button type="button" data-f="all" aria-pressed="true">Todas</button><button type="button" data-f="io" aria-pressed="false">Entradas y salidas</button><button type="button" data-f="adj" aria-pressed="false">Ajustes</button></div>
+  <h3>Después de la C, frente a un día cualquiera</h3>
+  <p class="note">Variación del precio desde la compra, sin costes ni impuestos. Con tan pocos casos, la diferencia puede ser azar: la prueba buena, con todas las materias primas juntas, está en Pruebas.</p>
+  <div class="scroll"><table class="ct" id="o-sum"></table></div>
+  <h3>Todas las C</h3>
+  <p class="note">La compra es al cierre de la sesión siguiente a la confirmación. «Peor momento» es lo máximo que llegó a bajar desde el precio de compra.</p>
   <div class="row"><button id="o-copy" type="button">Copiar en CSV</button><span class="note" id="o-msg" role="status"></span></div>
-  <div class="scroll mt"><table class="ot" id="o-tab"></table></div>
+  <div class="scroll mt"><table class="sg" id="o-tab"></table></div>
   <div class="row"><button id="o-more" type="button" hidden>Ver todas</button></div>
  </div>
 </section>
 
 <section id="v-pruebas" data-view="pruebas">
  <div class="wrap">
-  <h2>Ninguna estrategia gana siempre en materias primas. Esta es la que mejor ha aguantado con productos que puedes comprar</h2>
-  <p class="sub">Pruebas calculadas el 25/12/2026, con precios de ETC reales de octubre de 2007 a diciembre de 2026 y precios al contado del Banco Mundial de 1960 a 2006. No cambian al mover los ajustes.</p>
+  <h2>Comprar en la C ha ido algo mejor que comprar un día cualquiera. Mantener siempre, solo en el oro y en la cesta de metales preciosos</h2>
+  <p class="sub">Pruebas calculadas el 25/12/2026. No cambian al mover los ajustes.</p>
   <div class="cols mt">
-   <p class="lead"><b>Hecho:</b> las estrategias con mejores resultados publicados compran y venden a la baja futuros de 20 o 30 materias primas a la vez. Desde que se publicaron rinden bastante menos: con los <a href="https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly">datos públicos de AQR</a>, el momentum pasó de un Sharpe de 0,53 (1972-2006) a 0,00 (2007-2026), y el de la curva de futuros, de 0,65 a 0,30.</p>
-   <p class="lead"><b>Hecho:</b> adaptadas a un particular (solo comprar, sin apalancar, con ETC reales, costes e impuestos), ninguna de las unas 60 variantes que probé superó de forma clara a tener oro. Las que eligen unas pocas materias primas cada mes, sin filtro de tendencia, llegaron a caer entre un 37 % y un 77 %.</p>
+   <p class="lead"><b>Lo bueno:</b> a los 24 meses de comprar en una C tenías de media entre un 6 % y un 15 % más de dinero que comprando cualquier otro día, en los intervalos de día y de semana. Pasa con ETC y con futuros, y con casi todos los ajustes que probé.</p>
+   <p class="lead"><b>Lo malo:</b> las dos mitades de la estrategia no coinciden. Donde más ha ayudado la C, en energía, mantener siempre supuso caídas de más del 80 %. Y en el oro, donde sí tiene sentido mantener, la C no ha ayudado: esperarla dejó de media un 20 % menos de dinero.</p>
   </div>
-  <p class="note">El Sharpe mide cuánto se gana por encima del monetario por cada punto de volatilidad: 0 es no ganar nada por el riesgo; 0,5 ya es bueno para un solo activo.</p>
 
-  <h3>Las estrategias publicadas, con ETC reales y para un particular</h3>
-  <p class="note">Cartera de 21 materias primas, octubre de 2007 a diciembre de 2026. Neto de costes (0,10-0,25 % por operación) y de un 21 % de impuestos. La señal de la curva es una aproximación: compara el ETC con el precio al contado.</p>
-  <div class="scroll"><table class="ct" id="x-pub"></table></div>
-  <p class="note">La regla de esta página, repartida, es la que menos cayó de todas las que invierten en materias primas. En Sharpe solo la superaron las que llevan mucho oro u otros metales preciosos (de 0,50 a 0,59) y una que une baja volatilidad y tendencia (0,50), con caídas del 20 % al 38 %. Apostar por los metales preciosos es elegir sabiendo ya cuál fue el mejor grupo.</p>
+  <h3>¿Sube más después de una C?</h3>
+  <p class="note">Cuánto dinero de más (o de menos) tendrías comprando en la C en vez de cualquier otro día, en la misma materia prima y sin contar costes. Media de todas las C: 23 ETC en euros desde 2008, 19 futuros en dólares desde 2000 y, solo en el de mes, 19 precios al contado de 1960 a 2006.</p>
+  <div class="scroll"><table class="ct" id="x-tf"></table></div>
+  <p>El intervalo de <b>semana</b> es el que mejor sale: más ventaja a 24 meses y menos suelos fallidos que el de día. En el de <b>mes</b> los datos no coinciden: un 7,9 % de más con ETC, un 3,3 % con futuros y un 1,4 % de menos con los precios de 1960 a 2006. A cambio, es el que menos falla. A 12 meses la ventaja es pequeña en los tres. En el intervalo de día, la mitad de las veces el precio pierde el suelo A en el año siguiente: una C confirmada no es una garantía.</p>
+  <p class="note">Probabilidad de que la ventaja a 24 meses sea azar: con ETC, un 5 % en día, un 11 % en semana y un 19 % en mes; con futuros, menos del 1 %, un 1 % y un 39 %. ETC y futuros comparten años y mercados, así que no son dos pruebas independientes.</p>
 
-  <h3>Por qué esta regla</h3>
-  <p>La elegí por estabilidad, no porque fuera la que más ganó. Se puede aplicar a una sola materia prima con una revisión al mes, y su resultado apenas cambia si se cambian los meses: entrando con 9 a 18 y saliendo con 3 a 9, el Sharpe medio queda entre 0,14 y 0,18 hasta 2006 y entre 0,16 y 0,22 desde 2007.</p>
-  <p>El momentum fue algo mejor hasta 2006, pero desde 2007 depende del mes exacto: 0,21 con 9 meses, 0,12 con 8 y 0,10 con 12. Salir con la mitad de meses que para entrar es la proporción clásica del canal; salir con 3 habría ido algo mejor desde 2007 y algo peor antes.</p>
-  <div class="scroll"><table class="ct" id="x-era"></table></div>
-  <p class="note">Media de aplicar cada regla por separado a cada materia prima. Debajo de cada Sharpe, en cuántas materias primas supera al de mantener. Hasta 2006: 17 materias primas, precio al contado en dólares, sin contar el coste de rolar. Desde 2007: 23 ETC reales en euros, netos de costes e impuestos. Aviso: elegí la regla viendo las dos épocas, así que sus cifras son algo optimistas.</p>
+  <h3>Funciona sobre todo en energía; en metales preciosos, apenas</h3>
+  <div class="scroll"><table class="ct" id="x-fam"></table></div>
+  <p class="note">Dinero de más o de menos a los 24 meses. Con menos de 20 casos, el número dice poco.</p>
 
-  <h3>El refugio hace buena parte del trabajo</h3>
-  <p>De media en las 23 materias primas, la regla ganó un 2,2 % al año y tener solo el refugio, sin comprar nunca la materia prima, un 1,8 % con mucha menos caída (13 % frente a 31 %). Por eso la página compara siempre tres cosas: la regla, mantener y solo el refugio. Donde la regla no gana al refugio, no merece la pena entrar.</p>
+  <h3>No es la C: es comprar después de un mínimo</h3>
+  <p>Comprar en cuanto hay rebote, sin esperar a la C, dio más o menos lo mismo, y con futuros algo más. Lo que peor funcionó fue comprar en máximos y no vender. Lo que sí aporta la C es menos sustos: perdió el suelo en un año en el 48 % de los casos con el intervalo de semana y en el 33 % con el de mes, frente al 56 % y el 50 % de comprar en el primer rebote. En el de día, 53 % y 57 %.</p>
+  <div class="scroll"><table class="ct" id="x-ctl"></table></div>
+  <p class="note">Dinero de más o de menos a los 24 meses. Arriba, con ETC; debajo, con futuros.</p>
 
-  <h3>Afinar los meses para cada materia prima no funciona</h3>
-  <p>Elegí para cada una la mejor de 77 variantes con los datos de 2007 a 2016. En esos años habría ganado un 5,7 % al año de media; en 2017-2026 dio un 1,8 %, casi lo mismo que la regla común (1,5 %) y menos que mantener (2,2 %). La página usa los mismos meses para todas.</p>
+  <h3>Lo que cuesta esperar</h3>
+  <p>Si vas a mantener siempre, lo único que cambia al esperar es el precio al que compras. Cuando el precio cae, esperar sale a cuenta; cuando se escapa, la C puede tardar años en llegar o no llegar.</p>
+  <div class="scroll"><table class="ct" id="x-wait"></table></div>
+  <p class="note">Dinero de más o de menos por esperar, de media entre todos los meses de inicio desde finales de 2008 (día), 2010 (semana) o 2011 (mes), sin costes ni impuestos.</p>
+  <p>En el oro, desde 2009, comprar ya ganó en 7 de cada 10 meses de inicio. En una época mala para el oro, 1984-2006, fue al revés: esperar dejó un 4 % más. No hay forma de saber en cuál estás. Si vas a esperar una C en oro, ponte un tope: con 12 meses como máximo, lo que costó de media baja del 20 % al 7 %.</p>
 
-  <h3>El oro no siempre fue tan bueno</h3>
-  <p>Desde 2007 el oro ha sido la mejor materia prima, y eso solo se sabe ahora. Entre 1984 y 2006 mantenerlo dio menos que las letras del Tesoro de EE. UU.: medido frente a ellas, llegó a perder un 75 %. La regla dejó esa pérdida en un 42 %. Esa es su principal ventaja: recorta las épocas malas, no gana más en las buenas.</p>
-  <div class="scroll"><table class="ct" id="x-oro"></table></div>
-  <p class="note">Precio medio mensual en dólares (Banco Mundial), por encima de las letras del Tesoro de EE. UU. y antes de impuestos: arriba el Sharpe y debajo la caída máxima.</p>
+  <h3>Mantener siempre: en qué sí y en qué no</h3>
+  <p>Salvo los metales físicos, estos productos compran futuros y los renuevan. Ese coste no se ve, pero se acumula cada año que mantienes. La regla que tenía antes esta página, que vende cuando se gira la tendencia, ganó a mantener en 13 de las 23 y, de media, un 2,2 % al año frente a un −0,4 %, con menos de la mitad de caída. En el oro y en la plata, mantener ganó algo más.</p>
+  <div class="scroll"><table class="ct" id="x-keep"></table></div>
+  <p class="note">Neto de costes y de un 21 % de impuestos, de agosto de 2008 a diciembre de 2026. El monetario dio un 0,5 % al año. «Con salidas»: entra en máximos de 12 meses, sale en mínimos de 6 y ajusta la cantidad a la volatilidad; el resto, en bonos o monetario.</p>
+  <p>El oro tampoco es una apuesta segura para siempre: entre 1984 y 2006 perdió hasta un 75 % frente a las letras del Tesoro de EE. UU.</p>
 
-  <h3>Repartir entre muchas funciona mejor que elegir una</h3>
-  <p>La misma regla repartida a partes iguales en 21 materias primas dio un 3,2 % al año con un Sharpe de 0,49 y una caída máxima del 16 %; en una sola, de media, 2,2 %, 0,17 y 31 %. A cambio exige 21 productos y unas 26 operaciones al año. Con la mitad en oro fijo y la otra mitad repartida, 6,2 % al año, Sharpe de 0,59 y caída del 20 %.</p>
+  <h3>Por qué estos ajustes</h3>
+  <p>Probé 450 combinaciones en el intervalo de día. A 24 meses, 438 ganaron a comprar cualquier día con ETC y las 450 con futuros. Me quedé en el centro de la zona estable, no en la mejor casilla. Pedir más o menos rebote apenas cambia la ganancia; cambia cuántas C salen y cuántas fallan.</p>
+  <div class="scroll"><table class="ct" id="x-amp"></table></div>
+  <p>Llegar tarde tampoco importa mucho: comprar hasta dos meses después de la confirmación dio de media lo mismo. Por eso el aviso de compra dura un mes. Confirmar la C tiene un precio: se compra de media un 4 % por encima del punto exacto de C en el intervalo de día, un 5 % en el de semana y un 10 % en el de mes.</p>
 
   <h3>Qué he comprobado</h3>
   <ul>
-   <li><b>El simulador</b> está programado dos veces por separado, en la página y en otro lenguaje: los 39 casos comparados coinciden al céntimo, también en número de operaciones e impuestos.</li>
-   <li><b>Los precios</b> se han comparado mes a mes con los de justETF en 27 productos. En 25 la correlación es de 0,94 o más y la rentabilidad anual difiere en 0,2 puntos o menos. En trigo y maíz baja a 0,88 y 0,89, y la serie de comparación tiene saltos raros. Estaño, plomo y la cesta a 3 meses no he podido contrastarlos.</li>
-   <li><b>Lo que no está comprobado:</b> que las horquillas reales de los ETC pequeños (gasolina, cerdo, vacuno, zinc, estaño, plomo) sean las supuestas. Pueden ser bastante peores.</li>
+   <li><b>La detección de A, B y C</b> está programada dos veces por separado, en la página y en otro lenguaje: las 1.313 C de 180 casos (30 productos, tres intervalos y varios ajustes) coinciden en fechas y precios, y 540 simulaciones dan el mismo dinero final. Las tablas de lo que pasa después de una C también se calcularon dos veces.</li>
+   <li><b>No mira el futuro:</b> cada letra se decide solo con los cierres que había ese día. El punto C se dibuja donde estuvo, pero la compra se hace cuando se confirma.</li>
+   <li><b>Los precios</b> se compararon mes a mes con los de justETF en 27 productos; en 25 la rentabilidad anual difiere en 0,2 puntos o menos. Trigo y maíz encajan algo peor.</li>
+   <li><b>Lo que no está comprobado:</b> las horquillas reales de los ETC pequeños (gasolina, cerdo, vacuno, zinc, estaño, plomo). Pueden ser bastante peores que las supuestas.</li>
   </ul>
  </div>
 </section>
-
 <section id="v-productos" data-view="productos">
  <div class="wrap">
   <h2>Qué comprar para cada materia prima</h2>
@@ -340,24 +359,23 @@ td small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:f
   <div class="scroll mt"><table class="pt" id="p-tab"></table></div>
   <p class="note">«Físico» guarda el metal en una cámara. «Swap» sigue un índice de futuros con un contrato con un banco, respaldado con garantías: no está apalancado, pero por dentro usa derivados. Si no quieres derivados de ningún tipo, solo te sirven los físicos: oro, plata, platino, paladio y su cesta.</p>
 
-  <h3>Refugio</h3>
+  <h3>Dónde esperar a la C</h3>
+  <p>El dinero que aún no ha comprado espera en un monetario: casi sin oscilaciones y disponible en pocos días.</p>
   <div class="scroll"><table class="stack">
-   <thead><tr><th>Papel</th><th>Producto</th><th>ISIN</th><th class="n">Gastos</th><th>Notas</th></tr></thead>
+   <thead><tr><th>Tipo</th><th>Producto</th><th>ISIN</th><th class="n">Gastos</th><th>Notas</th></tr></thead>
    <tbody>
-    <tr><td>Bonos euro (ETF)</td><td>iShares Core € Govt Bond (EUNH en Xetra)</td><td>IE00B4WXJJ64</td><td class="n">0,07 %</td><td>Reparte dividendos. Compra y venta en el mismo día y en el mismo bróker que el ETC.</td></tr>
-    <tr><td>Monetario (ETF)</td><td>Xtrackers II EUR Overnight Rate Swap (XEON)</td><td>LU0290358497</td><td class="n">0,10 %</td><td>Sigue el tipo a un día del euro.</td></tr>
-    <tr><td>Bonos euro (fondo)</td><td>Vanguard Euro Government Bond Index Fund EUR Acc</td><td>IE0007472990</td><td class="n">0,12 %</td><td>Traspasable: pasar de bonos a monetario no tributa. Tarda más en convertirse en efectivo.</td></tr>
-    <tr><td>Monetario (fondo)</td><td>AXA Trésor Court Terme C</td><td>FR0000447823</td><td class="n">0,06 %</td><td>Traspasable. Cada participación vale unos 2.700 €.</td></tr>
+    <tr><td>ETF</td><td>Xtrackers II EUR Overnight Rate Swap (XEON)</td><td>LU0290358497</td><td class="n">0,10 %</td><td>Sigue el tipo a un día del euro. Se vende el mismo día en que compras el ETC, en el mismo bróker.</td></tr>
+    <tr><td>Fondo</td><td>AXA Trésor Court Terme C</td><td>FR0000447823</td><td class="n">0,06 %</td><td>Traspasable a otros fondos sin tributar. Cada participación vale unos 2.700 € y el dinero tarda algún día en llegar.</td></tr>
    </tbody>
   </table></div>
 
   <h3>El coste que no se ve: renovar los futuros</h3>
-  <p>Salvo en los metales físicos, el ETC no guarda la materia prima: compra futuros y los renueva antes de que venzan. Si el siguiente es más caro, pierde un poco cada vez aunque el precio al contado no se mueva. En el gas natural esa diferencia fue de unos 25 puntos al año. El backtest usa el precio del ETC, así que ya lo descuenta.</p>
+  <p>Salvo en los metales físicos, el ETC no guarda la materia prima: compra futuros y los renueva antes de que venzan. Si el siguiente es más caro, pierde un poco cada vez aunque el precio al contado no se mueva. En el gas natural esa diferencia fue de unos 25 puntos al año. Cuanto más tiempo mantienes, más pesa: es la razón por la que «mantener siempre» encaja en los metales físicos y no en el resto. El backtest usa el precio del ETC, así que ya lo descuenta.</p>
   <div class="scroll"><table class="ct" id="p-roll"></table></div>
   <p class="note">Rentabilidad anual en dólares y diferencia en puntos, con medias mensuales de enero de 2008 (Brent, marzo de 2012; cacao, diciembre de 2009) a noviembre de 2026. Contado: Banco Mundial. La diferencia incluye también la comisión del ETC, los intereses de la garantía y que a veces la calidad no es la misma (en el trigo, por ejemplo), así que es aproximada.</p>
 
   <h3>Suenan a materias primas, pero son acciones</h3>
-  <p>Estos ETF compran empresas, no la materia prima. Dependen de la bolsa, de los costes y de la gestión de cada compañía, así que esta regla no está probada para ellos:</p>
+  <p>Estos ETF compran empresas, no la materia prima. Dependen de la bolsa, de los costes y de la gestión de cada compañía, así que ni la C ni el «mantener siempre» están probados para ellos:</p>
   <ul>
    <li><b>4COP</b>: empresas mineras de cobre.</li>
    <li><b>UBUD</b>: empresas mineras de oro.</li>
@@ -368,8 +386,8 @@ td small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:f
   <div class="cols mt">
    <div>
     <h3>Impuestos de los ETC</h3>
-    <p>No se pueden traspasar: cada venta con ganancia tributa en la base del ahorro. Escala de 2026: 19 % hasta 6.000 €, 21 % hasta 50.000 €, 23 % hasta 200.000 €, 27 % hasta 300.000 € y 30 % a partir de ahí (artículos 66 y 76 de la Ley del IRPF).</p>
-    <p>La Dirección General de Tributos trata la ganancia de un ETC sobre futuros del Brent como <b>rendimiento del capital mobiliario</b>, con retención del 19 % si interviene una entidad española (consulta V0267-25). De los ETC con metal físico no he encontrado consulta: hay fuentes que los tratan igual y otras como ganancia patrimonial. El refugio en ETF o fondos es ganancia patrimonial.</p>
+    <p>No se pueden traspasar: cada venta con ganancia tributa en la base del ahorro. Mientras no vendes, no pagas nada: es la ventaja fiscal de mantener. Escala de 2026: 19 % hasta 6.000 €, 21 % hasta 50.000 €, 23 % hasta 200.000 €, 27 % hasta 300.000 € y 30 % a partir de ahí (artículos 66 y 76 de la Ley del IRPF).</p>
+    <p>La Dirección General de Tributos trata la ganancia de un ETC sobre futuros del Brent como <b>rendimiento del capital mobiliario</b>, con retención del 19 % si interviene una entidad española (consulta V0267-25). De los ETC con metal físico no he encontrado consulta: hay fuentes que los tratan igual y otras como ganancia patrimonial. El monetario en ETF o fondo es ganancia patrimonial.</p>
    </div>
    <div>
     <h3>Pérdidas y declaraciones</h3>
@@ -379,83 +397,139 @@ td small{display:block;font-size:13px;color:var(--mute);font-weight:400}.ct td:f
   </div>
  </div>
 </section>
-
 <section id="v-metodo" data-view="metodo">
  <div class="wrap">
-  <h2>Cómo decide, cómo ejecuta y con qué datos</h2>
+  <h2>Qué es cada letra, cuándo compra y con qué datos</h2>
   <div class="cols mt">
    <div>
-    <h3>Cómo decide</h3>
-    <p>Una vez al mes, con el cierre del último día hábil y el precio en euros del ETC, sin cubrir el dólar.</p>
+    <h3>La estructura</h3>
+    <p>La página mira el precio de cierre de cada vela. Una vela es un día, una semana o un mes, según el intervalo que elijas.</p>
     <ul>
-     <li><b>Entra</b> si ese cierre es el más alto de los últimos 12 cierres de mes.</li>
-     <li><b>Sale</b> si es el más bajo de los últimos 6.</li>
-     <li><b>Entre medias</b> sigue como estaba.</li>
-     <li><b>Cuánto:</b> mín(100 %; 15 % ÷ volatilidad de las últimas 63 sesiones, anualizada). El 15 % es, más o menos, la volatilidad normal del oro: en oro suele invertir casi todo; en gas natural, un tercio.</li>
-     <li><b>Refugio:</b> bonos de gobierno de la zona euro si su precio supera su media de 10 meses; si no, monetario.</li>
-     <li><b>Umbral:</b> si el peso se aleja menos de 10 puntos del objetivo, no toca nada. Las entradas y las salidas se hacen siempre.</li>
+     <li><b>A, el suelo:</b> el cierre más bajo de los últimos 12 meses en el intervalo de día, de 2 años en el de semana y de 3 años en el de mes.</li>
+     <li><b>B, el rebote:</b> el cierre más alto desde A. Vale como B si sube al menos 1,5 veces lo que esa materia prima suele moverse en un mes. En el oro suele ser un 6 %; en el gas natural, un 20 %.</li>
+     <li><b>C, el segundo suelo:</b> el cierre más bajo desde B. Tiene que devolver al menos un tercio de la subida de A a B y quedarse por encima de A.</li>
+     <li><b>Confirmación:</b> un mínimo solo se reconoce cuando el precio rebota. La C se da por buena cuando recupera un tercio de lo que cayó de B a C.</li>
+     <li><b>Si vuelve a hacer un mínimo del periodo,</b> todo empieza de nuevo: ese cierre es la nueva A.</li>
     </ul>
-    <p>Es una regla de seguimiento de tendencia (canal de Donchian) con control de volatilidad. Las otras reglas: <b>momentum</b> está dentro si en 12 meses ha subido más que el monetario; <b>media móvil</b>, si el cierre supera la media de 10 cierres de mes; <b>siempre dentro</b> solo ajusta la cantidad a la volatilidad.</p>
-    <h3>Cómo ejecuta</h3>
+    <h3>Qué hace la estrategia</h3>
     <ul>
-     <li>Vende al cierre del día hábil siguiente a la revisión y compra una sesión después.</li>
-     <li>Coste de cada compra o venta: 0,10 % en metales físicos, 0,25 % en el resto y 0,05 % en el refugio. Es una estimación de horquilla y comisión.</li>
-     <li>Impuestos: 21 % sobre cada ganancia al venderla, con las pérdidas compensadas dentro de cada tipo durante 4 años. No simula la norma de los dos meses, que retrasa algunas pérdidas.</li>
-     <li>La rentabilidad «neta» supone que el último día lo vendes todo y pagas los impuestos.</li>
-     <li>Las aportaciones entran el primer día hábil de cada mes, repartidas como la cartera de la estrategia.</li>
+     <li>Mientras no hay C, el dinero espera en el monetario.</li>
+     <li>Compra todo al cierre de la sesión siguiente a la confirmación. El aviso dura un mes: 21 sesiones, 4 semanas o 1 mes.</li>
+     <li>No vende nunca. Las C posteriores sirven para dinero nuevo.</li>
+     <li>En los intervalos de semana y de mes solo cuentan las velas terminadas. La que está a medias se enseña aparte.</li>
+    </ul>
+    <h3>Cómo calcula el backtest</h3>
+    <ul>
+     <li>Empieza cuando el intervalo tiene su historia completa: a finales de 2008 en día, en 2010 en semana y en 2011 en mes.</li>
+     <li>Coste de cada compra o venta: 0,10 % en metales físicos, 0,25 % en el resto y 0,05 % en el monetario. Es una estimación de horquilla y comisión.</li>
+     <li>Impuestos: 21 % sobre las ganancias del monetario al venderlo y, el último día, sobre las de la materia prima.</li>
+     <li>«Esperar a la C frente a comprar ya» compara solo precios y monetario, sin costes ni impuestos. La media es geométrica: ganar un 100 % y perder un 50 % se compensan.</li>
     </ul>
    </div>
    <div>
     <h3>Datos</h3>
     <ul>
-     <li><b>Materias primas:</b> cierres reales de cada ETC en Londres, Milán y París (Yahoo Finance), en euros. Gastos y renovación de futuros ya están dentro del precio.</li>
-     <li><b>Bonos euro:</b> cartera sintética de bonos de 2 a 25 años valorada con la curva del BCE, menos un 0,07 % de gastos.</li>
+     <li><b>Materias primas:</b> cierres reales de cada ETC en Londres, Milán y París (Yahoo Finance), en euros. Gastos y renovación de futuros ya están dentro del precio. Al estar en euros, también cuenta el cambio del dólar, así que las letras pueden no coincidir con las de un gráfico en dólares.</li>
      <li><b>Monetario:</b> tipo a un día del euro (€STR y antes eonia), menos un 0,10 %.</li>
-     <li><b>Dólar:</b> cambio de referencia del BCE.</li>
+     <li><b>En Pruebas, además:</b> futuros en dólares desde 2000 (Yahoo Finance), precios mensuales al contado desde 1960 (Banco Mundial) y letras del Tesoro de EE. UU. (Reserva Federal).</li>
     </ul>
     <p>Un proceso automático añade cada día laborable el último cierre completo a <code>data/materias/historico.csv</code>. Si un producto deja de cotizar varios días, la página lo avisa.</p>
     <h3>Limitaciones</h3>
     <ul>
-     <li>Un backtest no predice. Con 18 años por materia prima hay pocas entradas (menos de una al año) y mucho azar.</li>
-     <li>Los datos empiezan en enero de 2008. La primera señal es de julio de ese año, con 6 meses de historia en lugar de 12.</li>
-     <li>La revisión es mensual: no protege de una caída en pocos días, como la del petróleo en marzo de 2020 o la de la plata en enero de 2026.</li>
+     <li>«Estructura de arranque» no tiene una definición única. Los porcentajes son míos: los elegí para poder medirla, y otra persona podría dibujar las letras en otro sitio.</li>
+     <li>Las letras dependen del cierre que se use. El mismo ETC de oro en la bolsa de Ámsterdam da 6 C en vez de 7: tres el mismo día, dos unos días después, una dos meses antes y otra que no llega a salir.</li>
+     <li>Hay pocas señales por materia prima: de 6 a 18 en el intervalo de día, de 2 a 10 en el de semana y de 1 a 6 en el de mes. Lo que se ve en una sola puede ser azar.</li>
+     <li>Mantener siempre es un plazo largo. A 12 meses de la C, alrededor de la mitad de las veces el precio estaba por debajo de la compra.</li>
      <li>Los precios están en euros. Si el dólar cae, pierdes aunque la materia prima no se mueva.</li>
-     <li>Con un plazo de 6 a 24 meses puedes acabar en pérdidas aunque sigas la regla; en la pestaña Backtest ves cuántas veces ha pasado con cada una.</li>
      <li>No es asesoramiento financiero regulado. Para la fiscalidad, consulta a un asesor.</li>
     </ul>
     <h3>Fuentes</h3>
     <ul>
-     <li><a href="https://econpapers.repec.org/article/eeejbfina/v_3a34_3ay_3a2010_3ai_3a10_3ap_3a2530-2548.htm">Fuertes, Miffre y Rallis (2010)</a>: momentum y curva de futuros.</li>
-     <li><a href="https://climateinstitute.edhec.edu/system/files/publications/factor_based_commodity_investing_1.pdf">Sakkas y Tessaromatis</a>: carteras por factores, 1970-2018.</li>
-     <li><a href="https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250">Moskowitz, Ooi y Pedersen (2012)</a> y <a href="https://fairmodel.econ.yale.edu/ec439/hurst.pdf">Hurst, Ooi y Pedersen</a>: seguimiento de tendencia.</li>
-     <li><a href="https://www.cxoadvisory.com/technical-trading/does-technical-trading-work-with-commodity-futures/">Marshall, Cahan y Cahan</a>: 7.846 reglas técnicas que no fueron rentables de forma fiable.</li>
-     <li><a href="https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly">AQR</a> y <a href="https://www.worldbank.org/en/research/commodity-markets">Banco Mundial</a>: series largas.</li>
+     <li><a href="https://www.kucoin.com/es/blog/pk-a-complete-guide-to-the-abcd-pattern-mastering-the-most-reliable-crypto-trading-signal">Patrón ABCD</a>: C es un mínimo más alto que A y la entrada temprana es comprar en C.</li>
+     <li><a href="https://www.cxoadvisory.com/technical-trading/does-technical-trading-work-with-commodity-futures/">Marshall, Cahan y Cahan</a>: 7.846 reglas técnicas sobre futuros de materias primas que no fueron rentables de forma fiable.</li>
+     <li><a href="https://www.worldbank.org/en/research/commodity-markets">Banco Mundial</a>: precios desde 1960.</li>
     </ul>
    </div>
   </div>
+  <h3>Verlo en TradingView</h3>
+  <p>Este indicador dibuja las mismas letras en cualquier gráfico de día, semana o mes, también de algo que no esté en esta página. Cópialo, pégalo en el editor Pine de TradingView y pulsa «Añadir al gráfico». Las letras pueden variar si el gráfico está en dólares o es de otra bolsa.</p>
+  <div class="row"><button id="tv-copy" type="button">Copiar el indicador</button><span class="note" id="tv-msg" role="status"></span></div>
+  <details><summary>Ver el código</summary><pre class="code" id="tv-src">//@version=6
+indicator("Arranque A-B-C", overlay = true, max_labels_count = 500)
+
+// A: cierre más bajo del periodo. B: rebote suficiente. C: segundo suelo, más alto que A.
+// Se compra cuando la C se confirma y no se vende. Funciona en gráficos de día, semana y mes.
+amp   = input.float(1.5, "Rebote mínimo de A a B (movimientos mensuales típicos)", minval = 0, step = 0.25)
+ret   = input.float(33.3333, "Retroceso mínimo de B a C (%)", minval = 1, maxval = 95) / 100
+conf  = input.float(33.3333, "Subida desde C que la confirma (% de lo caído)", minval = 1, maxval = 100) / 100
+velas = input.int(0, "Velas que mira hacia atrás (0 = automático: 252 días, 104 semanas o 36 meses)", minval = 0, maxval = 1000)
+
+int   n    = velas &gt; 0 ? velas : timeframe.ismonthly ? 36 : timeframe.isweekly ? 104 : 252
+float vmes = timeframe.ismonthly ? 1.0 : timeframe.isweekly ? 52.0 / 12.0 : 21.0
+float suelo = ta.lowest(close, n)[1]
+float mov   = ta.stdev(math.log(close / close[1]), n) * math.sqrt(vmes)
+
+var float pA = na
+var float pB = na
+var float pC = na
+var int   iA = na
+var int   iB = na
+var int   iC = na
+var float mA = na
+var bool  hecha = true
+bool compra = false
+
+if barstate.isconfirmed and not na(suelo) and not na(mov)
+    if close &lt;= suelo
+        pA := close
+        iA := bar_index
+        pB := na
+        pC := na
+        mA := mov
+        hecha := false
+    else if not hecha
+        if not na(pC) and pB / pA - 1 &gt;= amp * mA and pB - pC &gt;= ret * (pB - pA) and close &gt;= pC + conf * (pB - pC)
+            hecha := true
+            compra := true
+            label.new(iA, na, "A", yloc = yloc.belowbar, style = label.style_label_up, color = color.gray, textcolor = color.white, size = size.small)
+            label.new(iB, na, "B", yloc = yloc.abovebar, style = label.style_label_down, color = color.gray, textcolor = color.white, size = size.small)
+            label.new(iC, na, "C", yloc = yloc.belowbar, style = label.style_label_up, color = color.fuchsia, textcolor = color.white, size = size.small)
+        else if na(pB) or close &gt; pB
+            pB := close
+            iB := bar_index
+            pC := na
+        else if na(pC) or close &lt; pC
+            pC := close
+            iC := bar_index
+
+bool hayB = not hecha and not na(pB) and pB / pA - 1 &gt;= amp * mA
+bool hayC = hayB and not na(pC) and pB - pC &gt;= ret * (pB - pA)
+plotshape(compra, "Compra", shape.triangleup, location.belowbar, color.blue, text = "Compra", textcolor = color.blue, size = size.small)
+plot(hecha ? na : pA, "Suelo A: por debajo se anula", color.gray, style = plot.style_linebr)
+plot(hayC ? pC + conf * (pB - pC) : na, "Cierre que confirma la C", color.fuchsia, style = plot.style_linebr)
+plot(hecha or hayB ? na : pA * (1 + amp * mA), "Cierre que da B por buena", color.orange, style = plot.style_linebr)
+alertcondition(compra, "C confirmada", "C confirmada: segundo suelo más alto que A")</pre></details>
  </div>
 </section>
 </main>
 <footer>
- <div class="wrap">Simulación con datos históricos; no es asesoramiento financiero. Fuentes: Yahoo Finance, Banco Central Europeo, Banco Mundial, AQR y justETF. Datos y código en el <a href="https://github.com/ocd88ace-create/datos-mercado">repositorio de GitHub</a>.</div>
+ <div class="wrap">Simulación con datos históricos; no es asesoramiento financiero. Fuentes: Yahoo Finance, Banco Central Europeo, Banco Mundial y justETF. Datos y código en el <a href="https://github.com/ocd88ace-create/datos-mercado">repositorio de GitHub</a>.</div>
 </footer>
 <div id="help" hidden>
- <div id="hp-rule"><p><b>Regla.</b> Decide si estás dentro o fuera de la materia prima en cada revisión.</p><p><b>Canal</b> (recomendada): entra cuando el cierre de mes es el más alto de los últimos 12 y sale cuando es el más bajo de los últimos 6. <b>Momentum</b>: dentro si en 12 meses sube más que el monetario. <b>Media móvil</b>: dentro si supera su media de 10 meses. <b>Siempre dentro</b>: nunca sale; solo ajusta la cantidad a la volatilidad.</p></div>
- <div id="hp-n"><p><b>Meses para entrar.</b> Cuántos cierres de mes mira la regla para decidir la entrada (canal) o toda la señal (momentum y media).</p><p>Lo habitual son 12 en el canal y en el momentum y 10 en la media. Menos meses reacciona antes, pero entra y sale más.</p></div>
- <div id="hp-m"><p><b>Meses para salir.</b> Solo en el canal: sale cuando el cierre de mes es el más bajo de este número de meses.</p><p>Menos meses corta antes las pérdidas y también las subidas.</p></div>
- <div id="hp-vt"><p><b>Volatilidad objetivo.</b> Cuando está dentro, invierte el mínimo entre 100 % y el objetivo dividido entre la volatilidad reciente.</p><p>Con un 15 % y una materia prima que se mueve un 30 % al año, invierte la mitad. Pon 0 para no usarlo: de media rindió menos (1,4 % al año frente a 2,2 %) y la caída máxima pasó del 31 % al 52 %.</p></div>
- <div id="hp-ref"><p><b>Refugio.</b> Dónde está el dinero que no va a la materia prima.</p><p>Recomendado: bonos de gobierno de la zona euro si están por encima de su media de 10 meses; si no, monetario. «Siempre monetario» es más tranquilo y desde 2008 rindió alrededor de 1 punto menos al año.</p></div>
- <div id="hp-ap"><p><b>Aportación al mes.</b> Dinero que añades el primer día hábil de cada mes; 0 significa sin aportaciones.</p><p>Se reparte como la cartera de la estrategia. Con aportaciones, la rentabilidad es la TIR: tiene en cuenta cuándo entra cada euro.</p></div>
- <div id="hp-pfC"><p><b>Sin invertir.</b> Dinero que quieres empezar a mover con esta regla y que ahora está en la cuenta.</p><p>La página te dice cómo repartirlo según la señal vigente.</p></div>
- <div id="hp-ini"><p><b>Inicio.</b> Primer día del backtest. Los datos empiezan en enero de 2008; la primera señal del canal, a final de julio de ese año.</p></div>
- <div id="hp-fin"><p><b>Fin.</b> Último día del backtest. La señal de la pestaña Hoy usa siempre los datos más recientes.</p></div>
- <div id="hp-c0"><p><b>Capital inicial.</b> Lo que inviertes el primer día. Solo cambia los importes en euros, salvo que pongas una comisión fija por orden.</p></div>
- <div id="hp-th"><p><b>Umbral de reajuste.</b> Si el peso de la materia prima se aleja del objetivo menos de estos puntos, no se toca.</p><p>Evita operaciones pequeñas. Entre 5 y 30 el resultado apenas cambia. Entrar y salir del todo se hace siempre.</p></div>
- <div id="hp-cost"><p><b>Coste por compra o venta.</b> Horquilla y comisión, en % del importe.</p><p>Vacío usa una estimación: 0,10 % en metales físicos y 0,25 % en el resto. En los ETC pequeños puede ser mayor. El refugio paga siempre un 0,05 %.</p></div>
+ <div id="hp-tf"><p><b>Intervalo.</b> Cuánto tiempo resume cada vela: un día, una semana o un mes.</p><p>Día busca mínimos de 12 meses y da más señales. Semana busca mínimos de 2 años: es el que mejor ha funcionado. Mes busca mínimos de 3 años: da muy pocas y casi sin ventaja.</p></div>
+ <div id="hp-amp"><p><b>Rebote mínimo de A a B.</b> Cuánto tiene que subir desde el suelo para que cuente, medido en movimientos mensuales típicos de esa materia prima.</p><p>Con 1 salen más C y fallan más; con 2, menos y fallan menos. La ganancia media apenas cambia.</p></div>
+ <div id="hp-ret"><p><b>Retroceso mínimo de B a C.</b> Qué parte de la subida de A a B tiene que devolver el precio para que haya una C. El 33 % es un tercio.</p></div>
+ <div id="hp-conf"><p><b>Subida que confirma la C.</b> Qué parte de la bajada de B a C tiene que recuperar para dar la C por buena y comprar. El 33 % es un tercio.</p><p>Menos confirma antes y se equivoca más. Con 100 % espera a que supere B.</p></div>
+ <div id="hp-look"><p><b>Hasta dónde mira atrás.</b> A es el cierre más bajo de este número de velas. Vacío usa 252 días, 104 semanas o 36 meses.</p></div>
+ <div id="hp-pfC"><p><b>Sin invertir.</b> Dinero en la cuenta que quieres destinar a esta materia prima.</p></div>
+ <div id="hp-ini"><p><b>Inicio.</b> Día en que tendrías el dinero. Como pronto, cuando el intervalo tiene su historia completa: a finales de 2008 en día, en 2010 en semana y en 2011 en mes.</p></div>
+ <div id="hp-fin"><p><b>Fin.</b> Último día del backtest. La pestaña Hoy usa siempre los datos más recientes.</p></div>
+ <div id="hp-c0"><p><b>Capital inicial.</b> Solo cambia los importes en euros, salvo que pongas una comisión fija por orden.</p></div>
+ <div id="hp-ap"><p><b>Aportación al mes.</b> Dinero que añades el primer día hábil de cada mes. Espera en el monetario y se invierte entero en la siguiente C; en «Comprar ya» se invierte el mismo día.</p></div>
+ <div id="hp-maxw"><p><b>Tope de espera.</b> Si en estos meses no ha salido ninguna C, compra igual. Con 0 espera sin límite.</p></div>
+ <div id="hp-cost"><p><b>Coste por compra o venta.</b> Horquilla y comisión, en % del importe.</p><p>Vacío usa una estimación: 0,10 % en metales físicos y 0,25 % en el resto. En los ETC pequeños puede ser mayor. El monetario paga siempre un 0,05 %.</p></div>
  <div id="hp-fee"><p><b>Comisión fija por orden.</b> Los euros que cobre tu bróker por cada compra o venta, además del porcentaje.</p></div>
- <div id="hp-tax"><p><b>Impuesto sobre las ganancias.</b> Se aplica cada vez que se vende con ganancia, compensando pérdidas anteriores.</p><p>La base del ahorro va del 19 % al 30 % según el importe. Pon 0 para ver el resultado antes de impuestos.</p></div>
- <div id="hp-vn"><p><b>Ventana de volatilidad.</b> Cuántas sesiones se usan para medir cuánto se mueve la materia prima. 63 sesiones son unos 3 meses.</p></div>
- <div id="hp-L"><p><b>Sesiones entre vender y comprar.</b> Tiempo que el dinero está en efectivo entre la venta y la compra. Con ETC y ETF basta 1; si el refugio es un fondo, pon 3 o 4.</p></div>
+ <div id="hp-tax"><p><b>Impuesto sobre las ganancias.</b> Se aplica al vender el monetario y, el último día, al vender la materia prima.</p><p>La base del ahorro va del 19 % al 30 % según el importe. Pon 0 para ver el resultado antes de impuestos.</p></div>
 </div>
 <div id="pop" class="pop" role="tooltip" hidden></div>
 <script>
@@ -559,6 +633,92 @@ function metrics(D,r){
   const lots=r.flows.length>2,irr=xirr(r.flows);
   return {yrs,net:irr,cagr:Math.pow(nav[N-1]/nav[0],1/yrs)-1,dd,vol,sr:ms>0?ma/ms*Math.sqrt(12):0,uwy:mu/261,years,worst:Math.min(...ys),best:Math.max(...ys),tin:inn/N,expo:mm/N,ev:r.events.length,evy:r.events.length/yrs,rot:r.events.filter(e=>e.kind==='in'||e.kind==='out').length/yrs,taxes:r.taxAll,fees:r.fees,lots};
 }
+
+/* ---- estructura de arranque A-B-C ---- */
+// Intervalos: velas por mes, velas que mira hacia atrás (1, 2 y 3 años) y velas que dura el aviso de compra (un mes).
+const TF={D:{per:21,look:252,win:21},W:{per:52/12,look:104,win:4},M:{per:1,look:36,win:1}};
+const wkNo=ms=>Math.floor((ms/864e5+3)/7);
+// Último día con datos de cada vela: cada sesión, la última de cada semana o la última de cada mes.
+function candles(D,tf){if(tf==='M')return D.ME.slice();const o=[];for(let i=0;i<D.n;i++)if(tf==='D'||i===D.n-1||wkNo(D.t[i])!==wkNo(D.t[i+1]))o.push(i);return o;}
+// Busca las estructuras con los cierres de las m primeras velas, sin usar nunca datos posteriores a cada vela. Índices en velas.
+// A: cierre más bajo de las últimas o.look velas. B: cierre más alto desde A; vale si sube al menos o.amp movimientos mensuales típicos.
+// C: cierre más bajo desde B, sin perder A; vale si devuelve al menos o.ret de lo subido. Se confirma al recuperar o.conf de lo caído desde B.
+function abc(D,a,id,tf,o,m){
+  const T=TF[tf],L=o.look||T.look,n=m??id.length,P=new Float64Array(n),ev=[],on=new Int32Array(n).fill(-1),q=[];let f=n,h=0;
+  for(let i=0;i<n;i++){P[i]=D[a][id[i]];if(P[i]>0&&f===n)f=i;}
+  let A=-1,B=-1,C=-1,done=false,typ=NaN,act=-1,lo=Infinity;
+  for(let i=f;i<n;i++){
+    while(h<q.length&&q[h]<i-L)h++;lo=h<q.length?P[q[h]]:Infinity;                        // mínimo de los L cierres anteriores
+    if(i>=f+L){
+      if(P[i]<=lo){A=i;B=C=-1;done=false;act=-1;typ=move(P,i,L,f)*Math.sqrt(T.per);}
+      else if(A>=0&&!done){
+        const ab=P[B]-P[A];
+        if(C>=0&&P[B]/P[A]-1>=o.amp*typ&&P[B]-P[C]>=o.ret*ab&&P[i]>=P[C]+o.conf*(P[B]-P[C])){ev.push({A,B,C,i});done=true;act=i;}
+        else if(B<0||P[i]>P[B]){B=i;C=-1;}
+        else if(C<0||P[i]<P[C])C=i;
+      }
+    }
+    on[i]=act;
+    while(q.length>h&&P[q[q.length-1]]>=P[i])q.pop();q.push(i);
+  }
+  while(h<q.length&&q[h]<n-L)h++;
+  return {a,tf,id,n,f,P,L,o,ev,on,A,B,C,done,typ,lo:h<q.length?P[q[h]]:NaN,win:T.win};    // lo: por debajo de este cierre, A nueva
+}
+// Desviación típica de las variaciones (logaritmo) de las últimas L velas hasta la i.
+function move(P,i,L,f){const b=Math.max(f+1,i-L+1),c=i-b+1;let s=0,v=0;for(let k=b;k<=i;k++)s+=Math.log(P[k]/P[k-1]);const m=s/c;for(let k=b;k<=i;k++)v+=(Math.log(P[k]/P[k-1])-m)**2;return Math.sqrt(v/c);}
+// En qué punto está en su última vela y qué cierre lo cambiaría.
+function phase(s){
+  const {P,A,B,C,o,n,ev}=s,i=n-1,e=ev[ev.length-1];
+  if(n<=s.f+s.L)return {k:'corto'};
+  if(A<0)return {k:'nada',an:s.lo};
+  if(s.done)return {k:i-e.i<=s.win?'buy':'hold',e,ago:i-e.i,an:s.lo};
+  if(B<0)return {k:'A',an:s.lo};
+  const need=P[A]*(1+o.amp*s.typ),r={need,up:P[B]/P[A]-1,an:s.lo};
+  if(P[B]<need)return {k:'AB',...r};
+  const cl=P[B]-o.ret*(P[B]-P[A]);
+  if(C<0||P[C]>cl)return {k:'B',cl,...r};
+  return {k:'C',cl,cf:P[C]+o.conf*(P[B]-P[C]),back:(P[B]-P[C])/(P[B]-P[A]),...r};
+}
+// 1 en cada sesión que cierra con el aviso de compra vigente: C confirmada hace un mes o menos y sin un mínimo nuevo después.
+function buyZone(D,s){const z=new Uint8Array(D.n);let c=-1;for(let i=0;i<D.n;i++){while(c+1<s.n&&s.id[c+1]<=i)c++;if(c>=0&&s.on[c]>=0&&c-s.on[c]<=s.win)z[i]=1;}return z;}
+// Primera sesión con historia suficiente para el intervalo.
+const readyDay=(D,s)=>s.f+s.L<s.n?s.id[s.f+s.L]+1:D.n;
+// Compra y no vende. mode: 'C' espera en el monetario y compra la sesión siguiente a un cierre con aviso; 'ya' compra al entrar el dinero; 'mm' nunca.
+// o: i0, i1, c0, dca (el primer día de cada mes), cost, costR, fee, tax, ter (gasto anual del monetario), maxw (meses de espera como máximo; 0 = sin límite)
+function hold(D,a,z,mode,o){
+  const {i0,i1}=o,N=i1-i0+1,eq=new Float64Array(N),nav=new Float64Array(N),buys=[],flows=[],tb=taxBook(o.tax||0),P=D[a],R=D.R[a],Rm=D.R.MM,dca=o.dca||0,fee=o.fee||0;
+  let h=0,b=0,m=0,bm=0,units=0,fees=0,contrib=0,w0=-1,wd=0;
+  const inA=x=>{const f=Math.min(fee,x),y=(x-f)*(1-o.cost);h+=y;b+=x;fees+=x-y;},inM=x=>{const f=Math.min(fee,x),y=(x-f)*(1-o.costR);m+=y;bm+=x;fees+=x-y;};
+  const outM=()=>{const f=Math.min(fee,m),y=(m-f)*(1-o.costR),tx=o.tax?tb.add(1,y-bm):0;fees+=m-y;m=bm=0;return y-tx;};
+  for(let i=i0;i<=i1;i++){
+    if(i>i0){h*=1+R[i];m*=(1+Rm[i])*(1-(o.ter||0)*D.ndays[i]/365);}
+    tb.roll(+D.date[i].slice(0,4));
+    let x=i===i0?(o.c0>0?o.c0:dca):dca>0&&D.mIdx[i]!==D.mIdx[i-1]?dca:0;
+    if(x>0){const V=h+m;units+=units>0?x/(V/units):x;contrib+=x;flows.push([D.t[i],-x]);}
+    const go=mode==='ya'?x>0:mode==='C'&&(m>1e-9||x>0)&&(z[i-1]===1||(o.maxw>0&&w0>=0&&D.t[i]-w0>=o.maxw*30.4375*864e5));
+    if(go){const y=x+(m>1e-9?outM():0);inA(y);buys.push({i,x:y,p:P[i],late:mode==='C'&&z[i-1]!==1});w0=-1;}
+    else if(x>0){inM(x);if(w0<0)w0=D.t[i];}
+    const V=h+m;eq[i-i0]=V;nav[i-i0]=V/units;if(m>1e-9)wd++;
+  }
+  const V=h+m;let fin=0;const lt=tb.tot();if(m>1e-9)fin+=outM();if(h>1e-9){const y=(h-Math.min(fee,h))*(1-o.cost);fin+=y-(o.tax?tb.add(0,y-b):0);}
+  flows.push([D.t[i1],fin]);
+  return {mode,i0,i1,N,eq,nav,buys,flows,fin,contrib,val:V,taxAll:tb.tot(),taxPaid:lt,fees,wd,cost0:b};
+}
+// Rentabilidad neta (TIR, vendiendo todo al final), caída máxima y peor año natural.
+function stats(D,r){
+  let pk=-Infinity,dd=0,uw=0,mu=0,p=r.nav[0];const Y=[];
+  for(let k=0;k<r.N;k++){const v=r.nav[k],i=r.i0+k;if(v>=pk)pk=v;dd=Math.min(dd,v/pk-1);uw=v<pk?uw+1:0;mu=Math.max(mu,uw);if(k===r.N-1||D.date[i+1].slice(0,4)!==D.date[i].slice(0,4)){Y.push([+D.date[i].slice(0,4),v/p-1]);p=v;}}
+  return {yrs:(D.t[r.i1]-D.t[r.i0])/864e5/365.25,net:xirr(r.flows),dd,uwy:mu/261,years:Y,worst:Math.min(...Y.map(y=>y[1]))};
+}
+// Esperar a la C frente a comprar ya, empezando el primer día de cada mes: v = cuánto más (o menos) tendrías por esperar, para siempre, porque después ambos mantienen lo mismo.
+// Sin impuestos ni costes. Si no llega a haber C, compara el valor el último día.
+function waits(D,a,z,i0,i1,maxw){
+  const P=D[a],M=D.MM,out=[],nx=new Int32Array(i1+2).fill(-1);for(let i=i1;i>=1;i--)nx[i]=z[i-1]?i:nx[i+1];
+  for(let i=i0;i<i1;i++){if(i>i0&&D.mIdx[i]===D.mIdx[i-1])continue;let b=nx[i],lim=false;
+    if(maxw>0){const j=lowerB(D.t,D.t[i]+maxw*30.4375*864e5);if(j<=i1&&(b<0||j<b)){b=j;lim=true;}}
+    const e=b<0?i1:b;out.push({i,b,lim,v:P[i]/P[e]*M[e]/M[i]-1,d:(D.t[e]-D.t[i])/864e5});}
+  return out;
+}
 /*ENGINE END*/
 
 const $=id=>document.getElementById(id);
@@ -612,373 +772,399 @@ const PROD=[
   ['HOGS','WisdomTree Lean Hogs (HOGS)','JE00BN7KB771','OD7J',.49,4,'S','Muy pequeño'],['CATL','WisdomTree Live Cattle (CATL)','GB00B15KY096','OD7K',.49,3,'S','Muy pequeño'],['AIGA','WisdomTree Agriculture (AIGA)','GB00B15KYH63','OD7U',.49,562,'S','Cereales, soja, café, azúcar y algodón'],
   ['AIGC','WisdomTree Broad Commodities (AIGC)','GB00B15KY989','OD7V',.49,107,'S','Índice Bloomberg'],['AIGC','Invesco Bloomberg Commodity UCITS ETF','IE00BD6FTQ80','CMOD',.19,3341,'S','Mismo índice, más barato'],['AIGC','iShares Diversified Commodity Swap UCITS ETF','IE00BDFL4P12','SXRS',.19,2103,'S','Mismo índice, más barato'],
   ['COMF','L&G Longer Dated All Commodities UCITS ETF (COMF)','IE00B4WPHX27','ETL2',.30,834,'S','Futuros a 3 meses: pierde menos al renovar'],['COMO','Amundi Bloomberg Equal-weight Commodity ex-Agriculture (COMO)','LU1829218749','LYTR',.30,1577,'S','Energía y metales a partes iguales']];
-const RL={canal:{n:12,m:6,t:'Canal'},mom:{n:12,m:6,t:'Momentum'},sma:{n:10,m:6,t:'Media móvil'},hold:{n:12,m:6,t:'Siempre dentro'}};
-const RFN={EGB:'bonos euro',MM:'monetario'};
-const DEF={n:12,m:6,vt:15,ap:0,ini:'2008-01-02',c0:10000,th:10,cost:'',fee:0,tax:21,vn:63,L:1};
-const PRM=['n','m','vt','ap','ini','fin','c0','th','cost','fee','tax','vn','L'];
-let D=null,S=null,META=null;
-
-$('mat').innerHTML=FAM.map(([f,t])=>`<optgroup label="${t}">${KEYS.filter(a=>MAT[a][0]===f).map(a=>`<option value="${a}">${esc(tit(a))}</option>`).join('')}</optgroup>`).join('');
-
-function params(){
-  const num=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)?v:d;},cl=(x,a,b)=>Math.min(b,Math.max(a,x)),rule=$('rule').value;
-  return {a:$('mat').value,rule,n:Math.round(cl(num('n',RL[rule].n),2,24)),m:Math.round(cl(num('m',RL[rule].m),1,24)),vt:cl(num('vt',15),0,80)/100,vn:Math.round(cl(num('vn',63),20,252)),ref:$('ref').value,
-    ap:Math.max(0,num('ap',0)),ini:toMs($('ini').value)??toMs(DEF.ini),fin:toMs($('fin').value),c0:Math.max(0,num('c0',10000)),th:cl(num('th',10),0,50)/100,
-    cost:$('cost').value===''?null:cl(num('cost',0),0,3)/100,fee:cl(num('fee',0),0,50),tax:cl(num('tax',21),0,30)/100,L:Math.round(cl(num('L',1),0,10))};
-}
-const TER={EGB:.0007,MM:.001};
-const runOpt=(P,a,x)=>({start:P.ini,end:P.fin,c0:P.c0,dca:P.ap,th:P.th,L:P.L,cost:P.cost??(PHYS.has(a)?.001:.0025),costR:.0005,fee:P.fee,tax:P.tax,ter:TER,...x});
-const HOLD={rule:'hold',vt:0,ref:'MM'},onlyRef=P=>({rule:'none',vt:0,ref:P.ref});
-// Estrategia y sus dos comparaciones: mantener la materia prima y tener solo el refugio, desde el mismo día.
-function trio(P,a,x){
-  const sg=targets(D,a,P),o=runOpt(P,a,x),rs=run(D,a,sg.T,o);if(!rs)return null;
-  const o2={...o,start:D.t[rs.i0]},rb=run(D,a,targets(D,a,HOLD).T,o2),rr=run(D,a,targets(D,a,onlyRef(P)).T,o2);
-  return rb&&rr?{sg,rs,rb,rr,ms:metrics(D,rs),mb:metrics(D,rb),mr:metrics(D,rr)}:null;
-}
-const ruleName=(P,k=P.rule)=>{const v=P.vt?' con volatilidad objetivo del '+pc(P.vt,0):'',n=k===P.rule?P.n:RL[k].n,m=k===P.rule?P.m:RL[k].m;
-  return k==='canal'?`Canal ${n}/${m}${v}`:k==='mom'?`Momentum de ${n} meses${v}`:k==='sma'?`Media de ${n} meses${v}`:'Siempre dentro'+v;};
-const HALF='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5 .8a4.2 4.2 0 0 1 0 8.4z" fill="currentColor"/></svg>';
-const ruleShort=(P,k)=>{const n=k===P.rule?P.n:RL[k].n,m=k===P.rule?P.m:RL[k].m;return k==='canal'?`Canal ${n}/${m}`:k==='mom'?`Momentum de ${n} meses`:k==='sma'?`Media de ${n} meses`:'Siempre dentro';};
-const verdict=(s,b,r)=>{const dR=s.net-r.net,dH=s.net-b.net;if(Math.abs(dH)<1e-9&&Math.abs(s.dd-b.dd)<1e-9)return {k:'ig',t:'Igual que mantener',i:'='};
-  if(dR<=0)return {k:'no',t:'No compensa',i:'✕'};if(dR<.01)return {k:'po',t:'Por poco',i:'≈'};if(dH>0)return {k:'si',t:'Compensa',i:'✓'};return s.dd-b.dd>.05?{k:'pr',t:'Protege',i:HALF}:{k:'no',t:'No compensa',i:'✕'};};
-// Cartera {w, r} en palabras: «81 % en oro y 19 % en bonos euro»
-const cart=(a,w,r)=>w>=.995?'100 % en '+nom(a):w<=.005?'100 % en '+RFN[r]:pc(w,0)+' en '+nom(a)+' y '+pc(1-w,0)+' en '+RFN[r];
-function allocBar(el,key,a,w,e,m){const p=[['A',w,tit(a)],['EGB',e,'Bonos euro'],['MM',m,'Monetario']].filter(x=>x[1]>.0005);el.innerHTML=p.map(([c,v])=>`<i class="b-${c}" style="width:${(v*100).toFixed(2)}%"></i>`).join('');key.innerHTML=p.filter(x=>x[1]>=.005).map(([c,v,t])=>`<span><span class="sw b-${c}"></span>${pc(v,0)} ${esc(t)}</span>`).join('');}
-const bar1=(el,key,a,t)=>allocBar(el,key,a,t.w,t.r==='EGB'?1-t.w:0,t.r==='MM'?1-t.w:0);
-
-/* ---------- gráficos ---------- */
-const charts={},drawn={};
-const ro=new ResizeObserver(es=>{for(const e of es){const id=e.target.id,w=Math.round(e.contentRect.width);if(w&&drawn[id]!==w&&charts[id])charts[id]();}});
-function setChart(id,fn){charts[id]=()=>{const el=$(id);drawn[id]=el.clientWidth;if(el.clientWidth)fn(el);};ro.observe($(id));charts[id]();}
-function niceTicks(lo,hi,n){const span=hi-lo||1,raw=span/Math.max(2,n),p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw*0.999);const out=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+st*1e-9;v+=st)out.push(+v.toFixed(10));return out;}
-function logTicks(lo,hi){for(const ms of [[1],[1,2,5],[1,1.5,2,3,5,7]]){const out=[];for(let k=Math.floor(Math.log10(lo));k<=Math.ceil(Math.log10(hi));k++)for(const x of ms){const v=x*10**k;if(v>=lo*0.999&&v<=hi*1.001)out.push(v);}if(out.length>=3||ms.length===6)return out.length>8?out.filter((_,i)=>i%2===0):out;}}
-function yearTicks(t0,t1,pw,nar){const y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear(),max=Math.max(2,Math.floor(pw/(nar?46:58))),st=[1,2,5,10,20].find(s=>(y1-y0+1)/s<=max)||20,out=[];for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st){const ms=Date.UTC(y,0,1);if(ms>=t0&&ms<=t1)out.push([ms,y]);}return out;}
-function lineChart(svg,o){
-  const W=svg.clientWidth,nar=W<560,sH=o.W?(nar?24:30):0,H=o.h||(nar?260:340);
-  const m={l:nar?50:60,r:o.endLab&&!nar?150:10,t:12,b:(sH?sH+8:0)+26},pw=W-m.l-m.r,ph=H-m.t-m.b,t=D.t,a=o.a,b=o.b;
-  const val=(s,i)=>s.v[i-(s.base||0)];
-  let lo=Infinity,hi=-Infinity;const upd=y=>{if(y===y){if(y<lo)lo=y;if(y>hi)hi=y;}};
-  for(const s of o.s){if(s.v)for(let i=a;i<=b;i++)upd(val(s,i));if(s.pts)for(const [i,y] of s.pts)if(i>=a&&i<=b)upd(y);}
-  if(o.top0)hi=0;
-  const tf=o.log?Math.log:(x=>x);let y0=tf(lo),y1=tf(hi);if(y1-y0<1e-9){y0-=1;y1+=1;}const pd=(y1-y0)*0.05;y0-=pd;if(!o.top0)y1+=pd;
-  const X=ms=>m.l+(ms-t[a])/(t[b]-t[a])*pw,Y=y=>m.t+(1-(tf(y)-y0)/(y1-y0))*ph;
-  const st=Math.max(1,Math.floor((b-a)/(pw*1.5))),idx=[];for(let i=a;i<b;i+=st)idx.push(i);idx.push(b);
-  let g='';
-  const yt=o.log?logTicks(Math.exp(y0),Math.exp(y1)):niceTicks(y0,y1,ph/48);
-  for(const v of yt){const y=Y(v);if(y<m.t-1||y>m.t+ph+1)continue;g+=`<line class="gl" x1="${m.l}" x2="${m.l+pw}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/><text x="${m.l-6}" y="${(y+4).toFixed(1)}" text-anchor="end">${esc(o.yf(v))}</text>`;}
-  for(const [ms,y] of yearTicks(t[a],t[b],pw,nar)){const x=X(ms);g+=`<line class="ax" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${m.t+ph}" y2="${m.t+ph+4}"/><text x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle">${y}</text>`;}
-  g+=`<line class="ax" x1="${m.l}" x2="${m.l+pw}" y1="${m.t+ph}" y2="${m.t+ph}"/>`;
-  if(o.W){const ys=m.t+ph+6,cum=new Float64Array(idx.length);
-    ['A','EGB','MM'].forEach((as,k)=>{let any=false,top='',bot=[];
-      idx.forEach((i,j)=>{const r=i-o.wb;const w=r>=0&&r<o.wN?o.W[r*3+k]:0;if(w>0.002)any=true;const x=X(t[i]).toFixed(1);top+=(j?'L':'M')+x+' '+(ys+cum[j]*sH).toFixed(1);bot.push(x+' '+(ys+(cum[j]+w)*sH).toFixed(1));cum[j]+=w;});
-      if(any)g+=`<path class="f-${as}" d="${top}L${bot.reverse().join('L')}Z"/>`;});
-    g+=`<text x="${m.l-6}" y="${(ys+sH/2+4).toFixed(1)}" text-anchor="end">Cartera</text>`;}
-  const labs=[];
-  for(const s of o.s){let d='';
-    if(s.v){idx.forEach((i,j)=>{const y=val(s,i);d+=(j?'L':'M')+X(t[i]).toFixed(1)+' '+Y(y).toFixed(1);});if(o.endLab&&!nar)labs.push([Y(val(s,b)),s.lab+' '+(s.ef||s.f)(val(s,b))]);}
-    if(s.pts){const ps=s.pts.filter(([i])=>i>=a&&i<=b);ps.forEach(([i,y],j)=>{d+=(j?'L':'M')+X(t[i]).toFixed(1)+' '+Y(y).toFixed(1);});}
-    g+=`<path class="ln ${s.c}" d="${d}"/>`;}
-  const mks=[],r1=v=>v.toFixed(1);
-  if(o.mk)for(const [i,y,k,tx] of o.mk){if(i<a||i>b)continue;const x=X(t[i]),yy=Y(y);mks.push([x,tx]);
-    g+=`<path class="mk mk-${k}" d="${k==='out'?`M${r1(x-6)} ${r1(yy-14)}L${r1(x+6)} ${r1(yy-14)}L${r1(x)} ${r1(yy-3)}Z`:k==='in'?`M${r1(x-6)} ${r1(yy+14)}L${r1(x+6)} ${r1(yy+14)}L${r1(x)} ${r1(yy+3)}Z`:`M${r1(x)} ${r1(yy-4.5)}L${r1(x+4.5)} ${r1(yy)}L${r1(x)} ${r1(yy+4.5)}L${r1(x-4.5)} ${r1(yy)}Z`}"/>`;}
-  if(labs.length){labs.sort((p,q)=>p[0]-q[0]);for(let k=1;k<labs.length;k++)if(labs[k][0]-labs[k-1][0]<17)labs[k][0]=labs[k-1][0]+17;for(const [y,tx] of labs)g+=`<text class="lab" x="${m.l+pw+6}" y="${(y+4).toFixed(1)}">${esc(tx)}</text>`;}
-  g+=`<g class="hov" style="display:none"><line class="xh" y1="${m.t}" y2="${m.t+ph+(sH?sH+6:0)}"/>${o.s.map(s=>`<circle class="dot ${s.c.replace('s-','d-')}" r="4.5"/>`).join('')}</g><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph+(sH?sH+6:0)}" fill="transparent"/>`;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;
-  const hov=svg.querySelector('.hov'),tip=svg.parentNode.querySelector('.tip'),dots=[...hov.querySelectorAll('circle')],xl=hov.querySelector('line');
-  const show=ev=>{const r=svg.getBoundingClientRect(),ms=t[a]+(ev.clientX-r.left-m.l)/pw*(t[b]-t[a]);let i=Math.max(a,Math.min(b,lowerB(t,ms)));if(i>a&&ms-t[i-1]<t[i]-ms)i--;
-    const x=X(t[i]);xl.setAttribute('x1',x);xl.setAttribute('x2',x);hov.style.display='';
-    let h=`<b>${fd(t[i])}</b>`;
-    o.s.forEach((s,k)=>{let y=null;if(s.v)y=val(s,i);else if(s.pts)for(const [pi,py] of s.pts)if(pi>=i){y=py;break;}
-      if(y==null||!(y===y)){dots[k].style.display='none';return;}dots[k].style.display='';dots[k].setAttribute('cx',x);dots[k].setAttribute('cy',Y(y));h+=`<span>${esc(s.name)}: ${esc(s.f(y))}</span>`;});
-    if(o.W){const q=i-o.wb;if(q>=0&&q<o.wN){const p=[[o.W[q*3],nom(o.mat)],[o.W[q*3+1],RFN.EGB],[o.W[q*3+2],RFN.MM]].filter(z=>z[0]>=.005);if(p.length)h+=`<span>Cartera: ${esc(joinY(p.map(z=>pc(z[0],0)+' en '+z[1])))}</span>`;}}
-    if(mks.length){let bt=null,bd=8;for(const [mx,tx] of mks){const dd=Math.abs(mx-x);if(dd<bd){bd=dd;bt=tx;}}if(bt)h+=`<span><b>${esc(bt)}</b></span>`;}
-    tip.innerHTML=h;tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=(x+14+tw>W?Math.max(0,x-14-tw):x+14)+'px';tip.style.top=m.t+'px';};
-  const hide=()=>{hov.style.display='none';tip.hidden=true;};
-  svg.onpointermove=show;svg.onpointerdown=show;svg.onpointerleave=hide;
-}
-function yearBars(svg,rows){
-  const W=svg.clientWidth,nar=W<560,H=nar?240:290,m={l:nar?46:54,r:8,t:12,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b;
-  let lo=0,hi=0;for(const [,s,b] of rows){lo=Math.min(lo,s,b);hi=Math.max(hi,s,b);}
-  const tk=niceTicks(lo,hi,ph/45);lo=Math.min(lo,tk[0]);hi=Math.max(hi,tk[tk.length-1]);
-  const Y=v=>m.t+(hi-v)/(hi-lo)*ph,bw=pw/rows.length,gp=Math.max(2,bw*0.22),w=Math.min(24,Math.max(1,(bw-gp-2)/2)),every=[1,2,5,10].find(s=>rows.length/s<=pw/(nar?40:48))||10;
-  let g='';for(const v of tk){const y=Y(v).toFixed(1);g+=`<line class="gl" x1="${m.l}" x2="${m.l+pw}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${(+y+4).toFixed(1)}" text-anchor="end">${esc(pc(v,0))}</text>`;}
-  rows.forEach(([yr,s,b],j)=>{const x0=m.l+j*bw+(bw-2*w-2)/2;
-    for(const [v,cls,dx] of [[s,'d-acc',0],[b,'d-a',w+2]]){const y=Y(Math.max(v,0)),hh=Math.max(1,Math.abs(Y(v)-Y(0)));g+=`<rect class="${cls}" x="${(x0+dx).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="${Math.min(2,w/2).toFixed(1)}"/>`;}
-    if(yr%every===0)g+=`<text x="${(x0+w+1).toFixed(1)}" y="${H-6}" text-anchor="middle">${yr}</text>`;});
-  g+=`<line class="ax" x1="${m.l}" x2="${m.l+pw}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/>`;
-  rows.forEach((r,j)=>{g+=`<rect data-j="${j}" x="${(m.l+j*bw).toFixed(1)}" y="${m.t}" width="${bw.toFixed(1)}" height="${ph}" fill="transparent"/>`;});
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;
-  const tip=svg.parentNode.querySelector('.tip');
-  svg.onpointermove=svg.onpointerdown=ev=>{const j=+(ev.target.dataset.j??-1);if(j<0)return;const [yr,s,b]=rows[j];tip.innerHTML=`<b>${yr}</b><span>Estrategia: ${esc(pc(s))}</span><span>Mantener: ${esc(pc(b))}</span>`;tip.hidden=false;const x=m.l+(j+0.5)*bw,tw=tip.offsetWidth;tip.style.left=(x+12+tw>W?Math.max(0,x-12-tw):x+12)+'px';tip.style.top=m.t+'px';};
-  svg.onpointerleave=()=>{tip.hidden=true;};
-}
-
+/* ---------- cifras fijas de la pestaña Pruebas (25/12/2026) ---------- */
+// Coste de renovar futuros: rentabilidad anual del contado y del ETC en dólares, y diferencia en puntos
+const ROLL={PHAU:[8.0,7.6,-.4],PHAG:[6.0,5.4,-.6],PHPT:[-.6,-1.1,-.5],COPA:[3.3,1.5,-1.9],ALUM:[1.3,-3.3,-4.5],NICK:[-3.0,-4.9,-1.9],ZINC:[2.5,.9,-1.6],CRUD:[-.4,-6.1,-5.7],BRNT:[-1.8,2.0,3.8],NGAS:[-5.2,-29.9,-24.7],CORN:[.1,-5.7,-5.8],WEAT:[-1.5,-12.5,-11.1],SOYB:[-.2,2.5,2.7],COFF:[4.5,-1.0,-5.5],COCO:[2.5,3.7,1.1],SUGA:[2.2,-1.9,-4.1],COTN:[1.1,-.3,-1.4]};
+const FX={
+  // intervalo, datos, nº de C, % de dinero de más a 12, 24 y 60 meses, % que sube a 24 meses (C, cualquier día), % que pierde A en un año
+  tf:[['Día','ETC',261,2.6,5.7,7.3,50,45,53],['Día','Futuros',261,3.4,11.3,3.1,68,58,50],['Semana','ETC',120,3.5,8.9,6.8,56,44,48],['Semana','Futuros',120,5.5,14.7,3.6,70,58,34],['Mes','ETC',66,2.0,7.9,13.5,56,45,33],['Mes','Futuros',69,-.4,3.3,-.2,62,57,22],['Mes','Contado',110,1.2,-1.4,9.3,58,54,15]],
+  // grupo, datos y [% de dinero de más a 24 meses, nº de casos] en día, semana y mes
+  fam:[['Metales preciosos','ETC',[-3.9,35],[-.3,17],[11.2,8]],['Metales preciosos','Futuros',[2.6,54],[5.0,23],[-10.8,11]],['Solo oro','ETC',[-3.9,7],[10.1,2],[-6.2,1]],['Solo oro','Futuros',[-5.9,10],[-13.2,5],[-18.5,2]],['Metales industriales','ETC',[6.2,58],[5.9,28],[7.0,15]],['Metales industriales','Futuros',[11.6,19],[2.9,8],[-8.4,4]],['Energía','ETC',[21.8,45],[32.8,21],[46.1,10]],['Energía','Futuros',[23.3,63],[25.0,28],[8.0,16]],['Agrícolas y ganado','ETC',[2.5,105],[4.2,44],[-5.4,24]],['Agrícolas y ganado','Futuros',[9.3,111],[16.0,50],[8.8,27]]],
+  ctl:[['Al confirmarse la C (la regla)',[5.7,11.3],[8.9,14.7],[7.9,3.3],1],['En cuanto el rebote llega a B, sin esperar la C',[5.0,12.2],[7.0,22.0],[11.2,25.6]],['Al superar B, después de la C',[4.1,9.4],[9.3,19.1],[4.8,4.2]],['En pleno mínimo, sin esperar nada',[2.0,5.2],[6.4,12.8],[13.2,20.3]],['En un máximo del mismo periodo',[-1.4,-4.8],[-5.6,-9.7],[-8.0,-11.7]]],
+  wait:[['Oro',-19.8,-15.8,-37.2,-7.3],['Plata',-1.6,4.0,-6.6,-5.4],['Platino',2.1,6.7,7.8,.2],['Paladio',-7.6,-11.0,21.3,-5.9],['Cobre',-2.0,-6.0,-8.3,-3.0],['Petróleo Brent',-1.2,10.9,11.9,-2.1],['Gas natural',36.9,52.6,130.7,24.3],['Trigo',10.0,19.7,27.2,6.4],['Café',.2,-13.4,-5.7,-1.4],['Cacao',-14.5,-26.6,-31.8,-9.5],['Cesta amplia (Bloomberg)',-3.6,-1.3,1.2,-3.2],['Media de las 23',1.1,3.2,2.2,-.3,1]],
+  keep:[['Oro',8.4,-37,7.9,-19],['Cesta de metales preciosos',6.4,-44,5.2,-26],['Plata',5.5,-68,5.0,-32],['Paladio',5.8,-73,6.3,-33],['Platino',.1,-62,1.2,-34],['Cobre',2.0,-63,2.4,-28],['Petróleo Brent (desde 2012)',3.0,-83,.7,-28],['Petróleo WTI',-6.1,-96,.3,-24],['Gas natural',-29.5,-99.9,.8,-25],['Trigo',-10.4,-90,.3,-28],['Maíz',-4.4,-79,1.0,-35],['Café',1.2,-85,3.4,-30],['Cacao (desde 2010)',5.0,-77,3.7,-31],['Media de las 23',-.4,-70,2.2,-31,1]],
+  amp:[['1 movimiento mensual típico',332,4.8,13.3,62],['1,5 (la regla)',261,5.7,11.3,53,1],['2',210,7.8,12.0,44]]};
 /* ---------- calendario: días hábiles de la zona euro ---------- */
 const DAY=864e5,HOL={};
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return Date.UTC(y,Math.floor(x/31)-1,x%31+1);}
 function isBD(ms){const d=new Date(ms),w=d.getUTCDay();if(w===0||w===6)return false;const y=d.getUTCFullYear();if(!HOL[y]){const e=easter(y);HOL[y]=new Set([Date.UTC(y,0,1),e-2*DAY,e+DAY,Date.UTC(y,4,1),Date.UTC(y,11,25),Date.UTC(y,11,26)]);}return !HOL[y].has(ms);}
 const nextBD=ms=>{let x=ms+DAY;while(!isBD(x))x+=DAY;return x;};
 const lastBDm=ms=>{const d=new Date(ms);let e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0);while(!isBD(e))e-=DAY;return e;};
-const nextRev=ms=>{const e=lastBDm(ms);if(e>ms)return e;const d=new Date(ms);return lastBDm(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1));};
-const nextDCA=ms=>{const d=new Date(ms);for(let k=0;k<3;k++){let x=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1);while(!isBD(x))x+=DAY;if(x>=ms)return x;}return ms;};
 const todayMs=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());};
-const fds=ms=>new Date(ms).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-
-/* ---------- señal de hoy ---------- */
-// Niveles del cierre de mes que cambiarían la señal: {out, in} como variación desde el último precio. null si la regla no tiene.
-function levels(a,sg,K){const l=sg.lv[K];if(!l)return null;const c=mClose(D,a,K);return {out:l.lo/c-1,in:l.hi/c-1,hi:l.hi,lo:l.lo,c};}
-function sigNow(a,P,sg){const K=D.ME.length-1,last=D.t[D.n-1],rev=lastBDm(last)===last;return {K,last,rev,vig:sg.T[K-1]||null,hoy:sg.T[K]||null,lv:P.rule==='hold'?null:levels(a,sg,K)};}
-const inT=t=>t&&t.s>0;
-function hoyState(){
-  const {P,full,sg}=S,H=sigNow(P.a,P,sg),q=(full.N-1)*3,w=full.W[q],we=full.W[q+1],wm=full.W[q+2],r=we>=wm?'EGB':'MM';
-  return {...H,w,wr:we+wm,r,mv:H.hoy?decide(w,we+wm,r,H.hoy,P.th):null,nx:nextRev(H.last)};
+/* ---------- ajustes ---------- */
+// Intervalos: nombre, adjetivo, vela, lo que mira hacia atrás, plural de la vela y aviso
+const TN={D:{t:'Día',i:'de día',v:'sesión',vs:'sesiones',at:'12 meses',en:'a diario'},W:{t:'Semana',i:'de semana',v:'semana',vs:'semanas',at:'2 años',en:'cada semana'},M:{t:'Mes',i:'de mes',v:'mes',vs:'meses',at:'3 años',en:'cada mes'}};
+const TFS=['D','W','M'],DEF={amp:1.5,ret:33,conf:33,look:'',ini:'2008-01-02',c0:10000,ap:0,maxw:0,cost:'',fee:0,tax:21},PRM=['amp','ret','conf','look','ini','fin','c0','ap','maxw','cost','fee','tax'],TER=.001,COSTR=.0005;
+const OLD={rule:'canal',n:12,m:6,vt:.15,vn:63,ref:'TREND'}; // la regla anterior de esta página, con salidas, para comparar
+let D=null,S=null,META=null,TFV='D';
+$('mat').innerHTML=FAM.map(([f,t])=>`<optgroup label="${t}">${KEYS.filter(a=>MAT[a][0]===f).map(a=>`<option value="${a}">${esc(tit(a))}</option>`).join('')}</optgroup>`).join('');
+const third=x=>Math.abs(x-33)<.5?1/3:Math.abs(x-67)<.5?2/3:x/100; // 33 % y 67 % son un tercio y dos tercios
+function params(){
+  const num=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)?v:d;},cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+  return {a:$('mat').value,tf:TFV,amp:cl(num('amp',DEF.amp),0,6),ret:third(cl(num('ret',DEF.ret),1,95)),conf:third(cl(num('conf',DEF.conf),1,100)),look:$('look').value===''?0:Math.round(cl(num('look',0),20,1000)),
+    ini:toMs($('ini').value)??toMs(DEF.ini),fin:toMs($('fin').value),c0:Math.max(0,num('c0',DEF.c0)),ap:Math.max(0,num('ap',0)),maxw:Math.round(cl(num('maxw',0),0,240)),
+    cost:$('cost').value===''?null:cl(num('cost',0),0,3)/100,fee:cl(num('fee',0),0,50),tax:cl(num('tax',21),0,30)/100};
 }
+const ruleO=P=>({amp:P.amp,ret:P.ret,conf:P.conf,look:P.look}),isDef=P=>P.amp===DEF.amp&&P.ret===1/3&&P.conf===1/3&&!P.look;
+const backTx=(P,tf=P.tf)=>P.look?P.look+' '+TN[tf].vs:TN[tf].at;
+/* ---------- velas ---------- */
+let CD={};
+// Velas de cada intervalo y cuántas están cerradas: la última semana o el último mes no cuentan hasta que acaban.
+function cand(tf){if(!CD[tf]){const id=candles(D,tf),l=D.t[D.n-1],nx=nextBD(l),open=tf==='W'?wkNo(nx)===wkNo(l):tf==='M'&&new Date(nx).getUTCMonth()===new Date(l).getUTCMonth();CD[tf]={id,nc:id.length-(open?1:0),open};}return CD[tf];}
+const lastBDw=ms=>{let e=(wkNo(ms)*7+1)*DAY;while(!isBD(e))e-=DAY;return e;}; // último día hábil de esa semana
+const endOf=(tf,ms)=>tf==='W'?lastBDw(ms):lastBDm(ms);
+// Estructura con las velas cerradas (s) y, si hay una a medias, cómo quedaría si se cerrase hoy (pv).
+function read(a,tf,P,amp){const {id,nc,open}=cand(tf),o={...ruleO(P),amp:amp??P.amp},s=abc(D,a,id,tf,o,nc),r={s,ph:phase(s)};if(open){r.sv=abc(D,a,id,tf,o);r.pv=phase(r.sv);}return r;}
+const day=(s,c)=>s.id[c];                                   // vela → sesión
+const buyDay=(s,e)=>{const i=s.id[e.i]+1;return i<D.n?i:-1;}; // se compra al cierre de la sesión siguiente
+/* ---------- textos de cada fase ---------- */
+const PHT={corto:'Sin datos',nada:'Sin suelo',A:'En mínimos',AB:'Rebote corto',B:'En B',C:'Posible C',buy:'Comprar',hold:'Ya pasó'};
+const chip=k=>`<span class="chip p-${k}">${PHT[k]}</span>`;
 const priceNow=a=>META?.productos?.[a]?.precio??D[a][D.n-1];
-const moveText=(a,d,r0)=>d.kind==='in'?'entrar en '+nom(a)+' con el '+pc(d.w,0):d.kind==='out'?'salir '+del(a)+' y pasar todo a '+RFN[d.r]:d.kind==='up'?'subir '+art(a)+' al '+pc(d.w,0):d.kind==='down'?'bajar '+art(a)+' al '+pc(d.w,0):'cambiar el refugio de '+RFN[r0]+' a '+RFN[d.r];
+const months=d=>d/30.4375,wait=d=>{const m=months(d);return d<45?Math.round(d)+(Math.round(d)===1?' día':' días'):m<24?nf(m,0)+' meses':nf(m/12,1)+' años';};
+const pdd=x=>pc(x,Math.abs(x)>.99&&Math.abs(x)<1?1:0); // una caída del 99,9 % no es del 100 %
+const med=x=>{const y=x.slice().sort((p,q)=>p-q);return y.length?(y[(y.length-1)>>1]+y[y.length>>1])/2:NaN;};
+const gmean=L=>Math.exp(L.reduce((s,q)=>s+Math.log(1+q.v),0)/L.length)-1;
+const main=a=>PROD.find(p=>p[0]===a),tick=a=>(main(a)[1].match(/\((\w+)/)||[])[1]||a;
+/* ---------- ¿mantener siempre? ---------- */
+// Desde el primer día con datos, neto de costes y de impuestos si se vendiera al final, frente al monetario.
+// Sí: guarda metal, ganó al monetario y nunca cayó más de la mitad. No: renueva futuros y no ganó al monetario. Con dudas: el resto.
+let KEEP={};
+function keep(a,P){
+  const key=[a,P.cost,P.fee,P.tax].join('|');if(KEEP[key])return KEEP[key];
+  const o={i0:Math.max(1,D.first[a]),i1:D.n-1,c0:10000,dca:0,cost:costOf(P,a),costR:COSTR,fee:P.fee,tax:P.tax,ter:TER,maxw:0},h=stats(D,hold(D,a,null,'ya',o)),m=stats(D,hold(D,a,null,'mm',o)),up=h.net>m.net,ph=PHYS.has(a);
+  const k=ph&&up&&h.dd>-.5?'si':ph||up?'du':'no';return KEEP[key]={h,m,up,i0:o.i0,k,t:{si:'Sí',du:'Con dudas',no:'No'}[k],i:{si:'✓',du:'≈',no:'✕'}[k]};
+}
+const costOf=(P,a)=>P.cost??(PHYS.has(a)?.001:.0025);
+/* ---------- cálculo ---------- */
+function compute(P){
+  const a=P.a,R=read(a,P.tf,P),s=R.s,z=buyZone(D,s),r0=readyDay(D,s),i1=P.fin==null?D.n-1:Math.max(0,upperB(D.t,P.fin)-1),i0=Math.max(r0,lowerB(D.t,P.ini),1);
+  if(i1-i0<250)return {P,R,s,z,bad:true};
+  const o={i0,i1,c0:P.c0,dca:P.ap,cost:costOf(P,a),costR:COSTR,fee:P.fee,tax:P.tax,ter:TER,maxw:P.maxw};
+  if(!(P.c0>0||P.ap>0))return {P,R,s,z,bad:true,zero:true};
+  const C=hold(D,a,z,'C',o),Y=hold(D,a,z,'ya',o),M=hold(D,a,z,'mm',o),X=run(D,a,targets(D,a,OLD).T,{start:D.t[i0],end:D.t[i1],c0:P.c0,dca:P.ap,th:.1,L:1,cost:o.cost,costR:COSTR,fee:P.fee,tax:P.tax,ter:{EGB:.0007,MM:TER}});
+  return {P,R,s,z,i0,i1,C,Y,M,X,sC:stats(D,C),sY:stats(D,Y),sM:stats(D,M),sX:X&&stats(D,X),W:waits(D,a,z,i0,i1,P.maxw)};
+}
+// Rentabilidad después de cada C y después de cualquier día, a 6, 12, 24 y 60 meses (126 sesiones por medio año).
+const HZ=[[126,'6 meses'],[252,'12 meses'],[504,'24 meses'],[1260,'5 años']];
+function after(a,s){
+  const P=D[a],n=D.n,r0=readyDay(D,s);
+  const ev=s.ev.map(e=>{const b=buyDay(s,e),r={e,b,A:day(s,e.A),B:day(s,e.B),C:day(s,e.C),i:day(s,e.i)};if(b<0)return r;r.h=HZ.map(([h])=>b+h<n?P[b+h]/P[b]-1:null);r.now=P[n-1]/P[b]-1;let w=0,wi=b,l=-1;for(let j=b;j<n;j++){const x=P[j]/P[b]-1;if(x<w){w=x;wi=j;}if(l<0&&P[j]<P[r.A])l=j;}r.w=w;r.wi=wi;r.lost=l;return r;});
+  const base=HZ.map(([h])=>{const L=[];for(let i=r0;i+h<n;i++)L.push(P[i+h]/P[i]-1);return L.length?{m:med(L),up:L.filter(x=>x>0).length/L.length}:null;});
+  const sig=HZ.map((_,k)=>{const L=ev.filter(r=>r.h&&r.h[k]!=null).map(r=>r.h[k]);return {n:L.length,m:med(L),up:L.filter(x=>x>0).length};});
+  return {ev,base,sig};
+}
+/* ---------- gráficos ---------- */
+const charts={},drawn={};
+const ro=new ResizeObserver(es=>{for(const e of es){const id=e.target.id,w=Math.round(e.contentRect.width);if(w&&drawn[id]!==w&&charts[id])charts[id]();}});
+function setChart(id,fn){charts[id]=()=>{const el=$(id);drawn[id]=el.clientWidth;if(el.clientWidth)fn(el);};ro.observe($(id));charts[id]();}
+function niceTicks(lo,hi,n){const span=hi-lo||1,raw=span/Math.max(2,n),p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw*0.999);const out=[];for(let v=Math.ceil(lo/st-1e-9)*st;v<=hi+st*1e-9;v+=st)out.push(+v.toFixed(10));return out;}
+function logTicks(lo,hi){for(const ms of [[1],[1,2,5],[1,1.5,2,3,5,7]]){const out=[];for(let k=Math.floor(Math.log10(lo));k<=Math.ceil(Math.log10(hi));k++)for(const x of ms){const v=x*10**k;if(v>=lo*0.999&&v<=hi*1.001)out.push(v);}if(out.length>=3)return out.length>8?out.filter((_,i)=>i%2===0):out;}return niceTicks(lo,hi,5);}
+// Marcas del eje de fechas: años o, si el gráfico abarca menos de dos y medio, meses.
+function dateTicks(t0,t1,pw,nar){
+  const out=[],yrs=(t1-t0)/(365.25*DAY),max=Math.max(2,Math.floor(pw/(nar?52:64)));
+  if(yrs<2.5){const st=[1,2,3,6].find(s=>yrs*12/s<=max)||6,d=new Date(t0);for(let k=0;k<40;k++){const ms=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+k,1),m=new Date(ms).getUTCMonth();if(ms>=t0&&ms<=t1&&m%st===0)out.push([ms,m===0?new Date(ms).getUTCFullYear():new Date(ms).toLocaleDateString('es-ES',{month:'short',timeZone:'UTC'})]);}return out;}
+  const y0=new Date(t0).getUTCFullYear(),y1=new Date(t1).getUTCFullYear(),st=[1,2,5,10].find(s=>(y1-y0+1)/s<=max)||10;for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st){const ms=Date.UTC(y,0,1);if(ms>=t0&&ms<=t1)out.push([ms,y]);}return out;
+}
+const RL=10; // radio de las letras A, B y C
+// o: a, b (sesiones), s [{v,base|pts,c,name,f,lab}], abc [{A,B,C,i,on}] estructuras, hl [[precio,clase,texto]] niveles, snap (sesiones que se pueden señalar), log, top0, endLab, yf
+function lineChart(svg,o){
+  const W=svg.clientWidth,nar=W<560,H=o.h||(nar?280:350),m={l:nar?46:58,r:o.endLab&&!nar?170:12,t:o.abc?26:12,b:o.abc?34:26},pw=W-m.l-m.r,ph=H-m.t-m.b,t=D.t,a=o.a,b=o.b;
+  const val=(s,i)=>s.v[i-(s.base||0)];
+  let lo=Infinity,hi=-Infinity;const upd=y=>{if(y===y){if(y<lo)lo=y;if(y>hi)hi=y;}};
+  for(const s of o.s){if(s.v)for(let i=a;i<=b;i++)upd(val(s,i));if(s.pts)for(const [i,y] of s.pts)if(i>=a&&i<=b)upd(y);}
+  for(const [y] of o.hl||[])upd(y);
+  if(o.top0)hi=0;
+  const tf=o.log?Math.log:(x=>x);let y0=tf(lo),y1=tf(hi);if(y1-y0<1e-9){y0-=1;y1+=1;}const pd=(y1-y0)*0.05;y0-=pd;if(!o.top0)y1+=pd;
+  const X=ms=>m.l+(ms-t[a])/(t[b]-t[a])*pw,Y=y=>m.t+(1-(tf(y)-y0)/(y1-y0))*ph,r1=v=>v.toFixed(1);
+  const st=Math.max(1,Math.floor((b-a)/(pw*1.5))),idx=[];for(let i=a;i<b;i+=st)idx.push(i);idx.push(b);
+  let g='';
+  const tk=o.log?logTicks(Math.exp(y0),Math.exp(y1)):niceTicks(y0,y1,ph/48),dec=[0,1,2].find(k=>tk.every(v=>Math.abs(v*10**k-Math.round(v*10**k))<1e-6))??2;
+  for(const v of tk){const y=Y(v);if(y<m.t-1||y>m.t+ph+1)continue;g+=`<line class="gl" x1="${m.l}" x2="${m.l+pw}" y1="${r1(y)}" y2="${r1(y)}"/><text x="${m.l-6}" y="${r1(y+4)}" text-anchor="end">${esc(o.yf(v,dec))}</text>`;}
+  for(const [ms,y] of dateTicks(t[a],t[b],pw,nar)){const x=X(ms);if(x>m.l+pw-8&&!o.endLab)continue;g+=`<line class="ax" x1="${r1(x)}" x2="${r1(x)}" y1="${H-26}" y2="${H-22}"/><text x="${r1(x)}" y="${H-6}" text-anchor="middle">${y}</text>`;}
+  g+=`<line class="ax" x1="${m.l}" x2="${m.l+pw}" y1="${H-26}" y2="${H-26}"/>`;
+  const labs=[];
+  for(const s of o.s){let d='';
+    if(s.v){idx.forEach((i,j)=>{const y=val(s,i);d+=(j?'L':'M')+r1(X(t[i]))+' '+r1(Y(y));});if(o.endLab&&!nar)labs.push([Y(val(s,b)),s.lab+' '+s.f(val(s,b))]);}
+    if(s.pts)s.pts.filter(([i])=>i>=a&&i<=b).forEach(([i,y],j)=>{d+=(j?'L':'M')+r1(X(t[i]))+' '+r1(Y(y));});
+    g+=`<path class="ln ${s.c}" d="${d}"/>`;}
+  for(const [y,c] of o.hl||[]){const yy=r1(Y(y));g+=`<line class="hl ${c}" x1="${m.l}" x2="${m.l+pw}" y1="${yy}" y2="${yy}"/>`;}
+  // letras: A y C debajo del punto, B encima; si no caben juntas, se separan y una línea fina las une a su punto
+  const mks=[],used=[],busy=[];
+  for(const e of o.abc||[]){
+    const pt=k=>e[k]>=0&&e[k]>=a&&e[k]<=b?[X(t[e[k]]),Y(o.p(e[k]))]:null,q={A:pt('A'),B:pt('B'),C:pt('C')},wide=q.A&&q.C?q.C[0]-q.A[0]>=26:!!q.A&&(e.on||!q.C);
+    const put=(k,x,y)=>{const [px,py]=q[k];x=Math.min(m.l+pw-RL,Math.max(m.l+RL,x));if(Math.abs(x-px)>2)g+=`<line class="lead" x1="${r1(px)}" y1="${r1(py)}" x2="${r1(x)}" y2="${r1(y)}"/>`;const cl=e.on?(e.tent&&e.tent[k]?' now':' on'):'';g+=`<circle class="pt${cl}" cx="${r1(px)}" cy="${r1(py)}" r="3"/><circle class="let${cl}" cx="${r1(x)}" cy="${r1(y)}" r="${RL}"/><text class="lett${cl}" x="${r1(x)}" y="${r1(y+4.5)}" text-anchor="middle">${k}</text>`;busy.push([x-RL,y-RL,x+RL,y+RL]);mks.push([px,k+(k==='A'?', suelo':k==='B'?', rebote':', segundo suelo')+(cl===' now'?' (por confirmar)':'')]);};
+    if(wide||e.on){let dx=0;if(q.A&&q.C&&q.C[0]-q.A[0]<24&&Math.abs(q.C[1]-q.A[1])<22)dx=(24-(q.C[0]-q.A[0]))/2;if(q.A)put('A',q.A[0]-dx,Math.min(H-26-RL,q.A[1]+17));if(q.B)put('B',q.B[0],Math.max(RL+1,q.B[1]-17));if(q.C)put('C',q.C[0]+dx,Math.min(H-26-RL,q.C[1]+17));}
+    else if(q.C){const y=Math.min(H-26-RL,q.C[1]+17);if(used.some(([ux,uy])=>Math.hypot(ux-q.C[0],uy-y)<2*RL+1))g+=`<circle class="pt" cx="${r1(q.C[0])}" cy="${r1(q.C[1])}" r="3"/>`;else{used.push([q.C[0],y]);put('C',q.C[0],y);}} // si otra C ya ocupa el sitio, solo el punto
+    if(e.buy>=a&&e.buy<=b){const x=X(t[e.buy]),y=Y(o.p(e.buy));g+=`<path class="mk" d="M${r1(x)} ${r1(y-6)}L${r1(x+6)} ${r1(y)}L${r1(x)} ${r1(y+6)}L${r1(x-6)} ${r1(y)}Z"/>`;mks.push([x,'Compra']);}
+  }
+  for(const [i,y,tx] of o.buys||[]){if(i<a||i>b)continue;const x=X(t[i]),yy=Y(y);g+=`<path class="mk" d="M${r1(x)} ${r1(yy-6)}L${r1(x+6)} ${r1(yy)}L${r1(x)} ${r1(yy+6)}L${r1(x-6)} ${r1(yy)}Z"/>`;mks.push([x,tx]);}
+  // texto de cada nivel: junto a su línea, en el hueco que menos tape la serie, las letras y los otros textos
+  if(o.hl){const L=[];for(const s of o.s){let q=null;const add=(i,y)=>{if(!(y===y)){q=null;return;}const p=[X(t[i]),Y(y)];if(q)L.push([q[0],Math.min(q[1],p[1]),p[0],Math.max(q[1],p[1])]);q=p;};if(s.v)idx.forEach(i=>add(i,val(s,i)));if(s.pts)s.pts.filter(([i])=>i>=a&&i<=b).forEach(([i,y])=>add(i,y));}
+    for(const [y,,tx] of o.hl){const yy=Y(y),w=tx.length*6.9+6,cost=(x0,y0)=>{const f=z=>z[0]<x0+w&&z[2]>x0-3&&z[1]<y0+5&&z[3]>y0-14;return L.filter(f).length+40*busy.filter(f).length+15*o.hl.filter(h=>h[2]!==tx&&Y(h[0])>y0-14&&Y(h[0])<y0+5).length;};let bx=0,by=0,best=Infinity;for(const dy of [-5,16])for(let x=m.l+6;x+w<m.l+pw&&best>0;x+=12){const k=cost(x,yy+dy);if(k<best){best=k;bx=x;by=yy+dy;}}if(best===Infinity){bx=m.l+6;by=yy-5;}busy.push([bx-3,by-14,bx+w,by+5]);g+=`<text class="hlt" x="${r1(bx)}" y="${r1(by)}">${esc(tx)}</text>`;}}
+  if(labs.length){labs.sort((p,q)=>p[0]-q[0]);for(let k=1;k<labs.length;k++)if(labs[k][0]-labs[k-1][0]<17)labs[k][0]=labs[k-1][0]+17;const ov=labs[labs.length-1][0]-(m.t+ph);if(ov>0)for(const l of labs)l[0]-=ov;for(const [y,tx] of labs)g+=`<text class="lab" x="${m.l+pw+6}" y="${r1(y+4)}">${esc(tx)}</text>`;}
+  g+=`<g class="hov" style="display:none"><line class="xh" y1="${m.t}" y2="${H-26}"/>${o.s.map(s=>`<circle class="dot ${s.c.replace('s-','d-')}" r="4.5"/>`).join('')}</g><rect x="${m.l}" y="0" width="${pw}" height="${H-26}" fill="transparent"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;
+  const hov=svg.querySelector('.hov'),tip=svg.parentNode.querySelector('.tip'),dots=[...hov.querySelectorAll('circle')],xl=hov.querySelector('line'),near=(L,ms)=>{let j=lowerB(L.map(i=>t[i]),ms);if(j>=L.length)j=L.length-1;if(j>0&&ms-t[L[j-1]]<t[L[j]]-ms)j--;return L[j];},sn=o.snap&&o.snap.filter(i=>i>=a&&i<=b);
+  const show=ev=>{const r=svg.getBoundingClientRect(),ms=t[a]+(ev.clientX-r.left-m.l)/pw*(t[b]-t[a]);let i;if(sn&&sn.length)i=near(sn,ms);else{i=Math.max(a,Math.min(b,lowerB(t,ms)));if(i>a&&ms-t[i-1]<t[i]-ms)i--;}
+    const x=X(t[i]);xl.setAttribute('x1',x);xl.setAttribute('x2',x);hov.style.display='';
+    let h=`<b>${fd(t[i])}</b>`;
+    o.s.forEach((s,k)=>{let y=null;if(s.v)y=val(s,i);else for(const [pi,py] of s.pts)if(pi===i){y=py;break;}
+      if(y==null||!(y===y)){dots[k].style.display='none';return;}dots[k].style.display='';dots[k].setAttribute('cx',x);dots[k].setAttribute('cy',Y(y));h+=`<span>${esc(s.name)}: ${esc(s.f(y))}</span>`;});
+    let bt=null,bd=9;for(const [mx,tx] of mks){const dd=Math.abs(mx-x);if(dd<bd){bd=dd;bt=tx;}}if(bt)h+=`<span><b>${esc(bt)}</b></span>`;
+    tip.innerHTML=h;tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=(x+14+tw>W?Math.max(0,x-14-tw):x+14)+'px';tip.style.top=m.t+'px';};
+  const hide=()=>{hov.style.display='none';tip.hidden=true;};
+  svg.onpointermove=show;svg.onpointerdown=show;svg.onpointerleave=hide;
+}
+// Ventaja de esperar a la C según el mes en que empiezas. Escala logarítmica: +100 % (el doble) y −50 % (la mitad) quedan a la misma distancia del cero.
+function advBars(svg,L){
+  const W=svg.clientWidth,nar=W<560,H=nar?250:300,m={l:nar?50:60,r:8,t:12,b:26},pw=W-m.l-m.r,ph=H-m.t-m.b,f=v=>Math.log(1+v);
+  let lo=Math.min(f(-.1),...L.map(q=>f(q.v))),hi=Math.max(f(.1),...L.map(q=>f(q.v)));const pd=(hi-lo)*.04;lo-=pd;hi+=pd;
+  const Y=v=>m.t+(hi-f(v))/(hi-lo)*ph,t0=D.t[L[0].i],t1=D.t[L[L.length-1].i],X=ms=>m.l+(ms-t0)/(t1-t0)*(pw-pw/L.length)+pw/L.length/2,w=Math.max(1,pw/L.length-(L.length>90?.6:2)),r1=v=>v.toFixed(1);
+  let g='',lastY=-1e9;const tk=[0,-.1,.1,-.25,.25,-.5,.5,1,-.75,3,-.9,9,-.99,99,999].filter(v=>f(v)>=lo&&f(v)<=hi),used=[];for(const v of tk){const y=Y(v);if(used.some(u=>Math.abs(u-y)<26))continue;used.push(y);g+=`<line class="${v?'gl':'ax'}" x1="${m.l}" x2="${m.l+pw}" y1="${r1(y)}" y2="${r1(y)}"/><text x="${m.l-6}" y="${r1(y+4)}" text-anchor="end">${esc(v?spc(v,0):'0 %')}</text>`;}
+  for(const [ms,y] of dateTicks(t0,t1,pw,nar))g+=`<text x="${r1(X(ms))}" y="${H-6}" text-anchor="middle">${y}</text>`;
+  L.forEach((q,j)=>{const x=X(D.t[q.i])-w/2,y=Y(Math.max(q.v,0)),h=Math.max(1,Math.abs(Y(q.v)-Y(0)));g+=`<rect class="${q.v>=0?'d-acc':'d-a'}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}"/>`;});
+  L.forEach((q,j)=>{g+=`<rect data-j="${j}" x="${r1(X(D.t[q.i])-pw/L.length/2)}" y="${m.t}" width="${r1(pw/L.length+.5)}" height="${ph}" fill="transparent"/>`;});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.innerHTML=g;
+  const tip=svg.parentNode.querySelector('.tip');
+  svg.onpointermove=svg.onpointerdown=ev=>{const j=+(ev.target.dataset.j??-1);if(j<0)return;const q=L[j],a=S.P.a;tip.innerHTML=`<b>Empezando en ${esc(fmy(D.t[q.i]))}</b><span>${q.b<0?'La C no ha llegado todavía':(q.lim?'Compra por plazo el ':'Compra el ')+fd(D.t[q.b])+', tras '+esc(wait(q.d))}</span><span>Precio: ${esc(eu2(D[a][q.i]))} al empezar y ${esc(eu2(D[a][q.b<0?S.i1:q.b]))} ${q.b<0?'al final':'al comprar'}</span><span><b>${q.v>=0?'Esperar dejó un '+esc(pc(q.v))+' más':'Esperar dejó un '+esc(pc(-q.v))+' menos'}</b></span>`;tip.hidden=false;const x=X(D.t[q.i]),tw=tip.offsetWidth;tip.style.left=(x+12+tw>W?Math.max(0,x-12-tw):x+12)+'px';tip.style.top=m.t+'px';};
+  svg.onpointerleave=()=>{tip.hidden=true;};
+}
+/* ---------- hoy ---------- */
+const lvl=x=>nf(x,x<1?3:2)+' €',pctTo=(x,p)=>spc(x/p-1);
+// Letras de la última estructura, en sesiones, para el gráfico y los pasos
+const lastS=s=>s.done?s.ev[s.ev.length-1]:{A:s.A,B:s.B,C:s.C,i:-1};
+function headline(a,P,R,k){
+  const {s,ph}=R,N=tit(a),px=priceNow(a),d=c=>fdm(D.t[day(s,c)]),dy=c=>fd(D.t[day(s,c)]),p=c=>lvl(s.P[c]),bk=backTx(P);
+  switch(ph.k){
+    case 'buy':{const e=ph.e,until=s.win-ph.ago;return [k.k==='no'?N+': C confirmada, pero mantenerla siempre no ha compensado':'Comprar '+nom(a)+': C confirmada',
+      `Hizo C el ${dy(e.C)} en ${p(e.C)} y se confirmó con el cierre del ${dy(e.i)}. ${until>0?`El aviso vale ${until===1?{D:'una sesión',W:'una semana',M:'un mes'}[P.tf]:until+' '+TN[P.tf].vs} más, salvo que antes pierda el suelo.`:'Es el último día del aviso.'}`];}
+    case 'C':return [N+': posible C, falta confirmarla',`Compra si ${{D:'cierra',W:'la semana cierra',M:'el mes cierra'}[P.tf]} en ${lvl(ph.cf)} o más. Hoy está en ${eu2(px)}. Se anula si cierra en ${lvl(ph.an)} o menos.`];
+    case 'B':return [N+': ya hay B, falta el retroceso',`Desde el suelo ha subido un ${pc(ph.up)}. La C empieza a contar si retrocede hasta ${lvl(ph.cl)} o menos sin perder A (${lvl(ph.an)}). No compres todavía.`];
+    case 'AB':return [N+': rebota desde el suelo, pero aún es poco para ser B',`Ha subido un ${pc(ph.up)} desde A y la regla pide un ${pc(ph.need/s.P[s.A]-1)}: un cierre en ${lvl(ph.need)} o más. No compres todavía.`];
+    case 'A':return [N+': marcando mínimos, aún sin suelo claro',`El último cierre ${P.tf==='D'?'':P.tf==='W'?'de semana ':'de mes '}es el más bajo de ${bk}. No compres todavía: falta el rebote (B) y el segundo suelo (C).`];
+    case 'hold':{const e=ph.e,b=buyDay(s,e),x=px/D[a][b]-1;return [N+': la última C ya pasó',`Se confirmó el ${dy(e.i)}; quien compró entonces ${x>=0?'gana un '+pc(x):'pierde un '+pc(-x)}. Si la tienes, mantén. Para dinero nuevo, espera a otra: antes tendría que hacer un mínimo de ${bk}, en ${lvl(ph.an)} o menos.`];}
+    case 'nada':return [N+': ninguna estructura en este intervalo',`Desde que hay datos no ha hecho un mínimo de ${bk}. Tendría que cerrar en ${lvl(ph.an)} o menos para empezar una.`];
+    default:return [N+': faltan datos en este intervalo',`Hacen falta ${bk} de historia antes de la primera señal.`];
+  }
+}
+function stepper(a,P,R){
+  const {s,ph}=R,L=lastS(s),k=ph.k,dn=k==='buy'||k==='hold',Pr=s.P,at=c=>`<b>${esc(lvl(Pr[c]))}</b> · ${esc(fd(D.t[day(s,c)]))}`;
+  if(k==='corto'||k==='nada')return '';
+  const up=L.B>=0?Pr[L.B]/Pr[L.A]-1:0,back=L.C>=0&&L.B>=0?(Pr[L.B]-Pr[L.C])/(Pr[L.B]-Pr[L.A]):0;
+  const st=[['A','Suelo','done',at(L.A)+`<br>El cierre más bajo de ${esc(backTx(P))}.`],
+    ['B','Rebote',dn||k==='B'||k==='C'?'done':k==='AB'?'now':'todo',L.B>=0?at(L.B)+`<br>Sube un ${esc(pc(up))} desde A.${k==='AB'?` Falta llegar al ${esc(pc(ph.need/Pr[s.A]-1))}.`:''}`:`Tiene que subir hasta ${esc(lvl(Pr[s.A]*(1+s.o.amp*s.typ)))} o más.`],
+    ['C','Segundo suelo, más alto',dn?'done':k==='C'?'now':'todo',dn||k==='C'?at(L.C)+`<br>Devuelve el ${esc(pc(back,0))} de la subida y no pierde A.`:k==='B'?`Tiene que bajar hasta ${esc(lvl(ph.cl))} o menos, sin perder A.`:'Llega después de B, sin perder A.'],
+    ['✓','Compra',k==='buy'?'now':k==='hold'?'done':'todo',dn?(()=>{const b=buyDay(s,L);return `C confirmada el ${esc(fd(D.t[day(s,L.i)]))}.<br>${b<0?'Se compra al cierre de la próxima sesión.':'Compra: <b>'+esc(eu2(D[a][b]))+'</b> · '+esc(fd(D.t[b]))}`;})():k==='C'?`Cuando cierre en <b>${esc(lvl(ph.cf))}</b> o más.`:'Cuando recupere un tercio de lo que cayó de B a C.'.replace('un tercio',Math.abs(P.conf-1/3)<1e-9?'un tercio':'un '+pc(P.conf,0))]];
+  return st.map(([l,t,c,x])=>`<li class="${c}"><span class="bd" aria-hidden="true">${l}</span><div><b class="tt2">${l==='✓'?'':l+'. '}${t}</b>${c==='done'?'<span class="vh"> (hecho)</span>':c==='now'?'<span class="vh"> (en marcha)</span>':'<span class="vh"> (falta)</span>'}<p>${x}</p></div></li>`).join('');
+}
+function nextLook(P){
+  const l=D.t[D.n-1];if(P.tf==='D')return 'La página se actualiza cada día laborable con el cierre del día anterior, hacia las 13:30 en invierno y las 14:30 en verano. Con el intervalo de día, mírala a diario mientras haya una estructura en marcha.';
+  let e=endOf(P.tf,l);if(e<=l)e=endOf(P.tf,nextBD(l));return `Con el intervalo ${TN[P.tf].i} solo cuenta el último cierre ${P.tf==='W'?'de la semana':'del mes'}. El próximo es el del ${fdl(e)} y aparece aquí el ${fdm(nextBD(e))}, hacia las 13:30 en invierno y las 14:30 en verano.`;
+}
 function renderHoy(){
-  const {P,full,sg,ms,mb,mr,rs}=S,a=P.a,H=hoyState();S.hoy=H;
-  const {K,last,rev,vig,hoy,lv,mv,nx}=H,n=D.n,px=priceNow(a),ref=PROD.find(p=>p[0]===a);
-  $('h-when').textContent=tit(a)+' · '+ruleName(P)+' · refugio: '+(P.ref==='TREND'?'bonos euro o monetario':'monetario')+' · revisión a fin de mes.';
-  if(!hoy||!vig){$('h-title').textContent='Aún no hay señal para '+art(a);$('h-sub').textContent='Faltan meses de historia para esta regla.';return;}
-  const hoyTx=mv?'la estrategia tendría que '+moveText(a,mv,H.r):'no habría que mover nada';
-  if(!rev){
-    $('h-title').textContent=(inT(vig)?'Dentro: '+cart(a,vig.w,vig.r):'Fuera '+del(a)+': todo en '+RFN[vig.r])+' hasta el '+fdm(nx);
-    $('h-sub').textContent='Si se revisara hoy, '+hoyTx+'. La próxima revisión es con el cierre del '+fdl(nx)+'.';
-    $('h-l1').textContent='Señal vigente, decidida con el cierre del '+fd(D.t[D.ME[K-1]]);bar1($('h-a1'),$('h-k1'),a,vig);
-    $('h-l2').textContent='Si se revisara hoy (datos del '+fd(last)+')';bar1($('h-a2'),$('h-k2'),a,hoy);
-  }else{
-    $('h-title').textContent=mv?'Toca '+moveText(a,mv,H.r):'En esta revisión no hay que mover nada';
-    $('h-sub').textContent='Decidido con el cierre del '+fdl(last)+'. '+(mv?'Opera el primer día hábil siguiente.':'La próxima revisión será con el cierre del '+fdl(nx)+'.');
-    $('h-l1').textContent='Cartera de la estrategia antes de decidir';allocBar($('h-a1'),$('h-k1'),a,H.w,H.r==='EGB'?1-H.w:0,H.r==='MM'?1-H.w:0);
-    $('h-l2').textContent='Señal nueva (cierre del '+fd(last)+')';bar1($('h-a2'),$('h-k2'),a,hoy);
+  const {P,R}=S,a=P.a,{s,ph}=R,k=keep(a,P),px=priceNow(a),[h,sub]=headline(a,P,R,k),last=D.t[D.n-1],F=S.F=after(a,s);
+  $('h-when').textContent=tit(a)+' · intervalo '+TN[P.tf].i+' · '+(cand(P.tf).open?'última vela cerrada, la del '+fd(D.t[s.id[s.n-1]]):'cierre del '+fd(last));
+  $('h-title').textContent=h;$('h-sub').textContent=sub;$('h-step').innerHTML=stepper(a,P,R);
+  // vela a medias
+  const pv=$('h-pv');pv.hidden=!R.pv;if(R.pv){const e=endOf(P.tf,last),same=R.pv.k===ph.k&&R.sv.A===s.A&&R.sv.B===s.B&&R.sv.C===s.C;pv.innerHTML=`Con ${P.tf==='W'?'la semana':'el mes'} a medias (datos del ${esc(fd(last))}) ${same?'no cambiaría nada':'sería: '+chip(R.pv.k)}. ${same?'':'No cuenta hasta el cierre del '+esc(fdm(e))+'.'}`;}
+  // cifras
+  const fg=[],add=(v,l,e,hot)=>fg.push([v,l,e,hot]);
+  if(ph.k==='C')add(pctTo(ph.cf,px),'para confirmar la C','Un cierre en '+lvl(ph.cf)+' o más.',true);
+  if(ph.k==='AB'||ph.k==='A')add(pctTo(ph.need??s.P[s.A]*(1+P.amp*s.typ),px),'para que el rebote valga como B','Un cierre en '+lvl(ph.need??s.P[s.A]*(1+P.amp*s.typ))+' o más.',true);
+  if(ph.k==='B')add(pctTo(ph.cl,px),'para que empiece a contar la C','Un cierre en '+lvl(ph.cl)+' o menos, sin perder A.',true);
+  if(ph.k==='buy'){const e=ph.e;add(pctTo(px,s.P[e.i]),'desde que se confirmó la C','Entonces cerró en '+lvl(s.P[e.i])+'; hoy está en '+eu2(px)+'.',true);}
+  if(ph.k==='hold'){const b=buyDay(s,ph.e);add(pctTo(px,D[a][b]),'desde la compra de la última C',fd(D.t[b])+' a '+lvl(D[a][b])+'; hoy, '+eu2(px)+'.',true);}
+  if(ph.an>0)add(pctTo(ph.an,px),ph.k==='hold'||ph.k==='nada'?'para que empiece otra estructura':'para perder el suelo','Un cierre en '+lvl(ph.an)+' o menos'+(ph.k==='hold'||ph.k==='nada'?' sería un suelo nuevo.':': esta estructura se anula y empieza otra.'));
+  const g=F.sig[2],b2=F.base[2];if(g&&g.n)add(g.up+' de '+g.n,'veces subió a los 24 meses de la C','Comprando cualquier día subió el '+pc(b2.up,0)+' de las veces.');
+  if(S.WA&&S.WA.length){const w=gmean(S.WA);add(spc(w),'de media por esperar a la C en vez de comprar ya','Esperar salió mejor en el '+pc(S.WA.filter(q=>q.v>0).length/S.WA.length,0)+' de los meses de inicio desde '+new Date(D.t[S.WA[0].i]).getUTCFullYear()+'.');}
+  $('h-figs').innerHTML=fg.map(([v,l,e,hot])=>`<div class="fig${hot?' hot':''}"><b>${esc(v)}</b><span>${esc(l)}</span><em>${esc(e)}</em></div>`).join('');
+  // ¿tiene sentido mantenerla siempre?
+  const phy=PHYS.has(a),rl=ROLL[a],y0=fmy(D.t[k.i0]),core=`Desde ${y0}, comprar y no vender dio un <b>${esc(pc(k.h.net))}</b> neto al año, con una caída máxima del ${esc(pdd(-k.h.dd))}. El monetario, un <b>${esc(pc(k.m.net))}</b>.`;
+  $('h-keep').className='acard ap'+(k.k==='no'?' on':'');
+  $('h-keep').innerHTML=`<h3>¿Tiene sentido mantener ${esc(art(a))} siempre? <span class="chip">${k.i} ${k.t}</span></h3><p>${core}</p><p>${phy?'El ETC guarda metal, así que no paga por renovar futuros.'+(a==='PHAU'?' Aun así, no siempre fue buena idea: entre 1984 y 2006 el oro perdió hasta un 75 % frente a las letras del Tesoro de EE. UU.':k.k==='du'?(k.up?' Pero llegó a caer más de la mitad: hace falta aguantar eso sin vender.':' Pero en estos años no ha ganado al monetario.'):''):'El ETC no guarda la materia prima: compra futuros y los renueva cada poco.'+(rl&&rl[2]<-1?` Esa renovación, con la comisión, le costó unos ${esc(nf(-rl[2]))} puntos al año frente al precio al contado.`:rl&&rl[2]>1?` En este caso la renovación ha sumado unos ${esc(nf(rl[2]))} puntos al año, y no hay garantía de que siga así.`:'')+(k.k==='no'?' Aunque aciertes con la C, no vender nunca juega en tu contra.':' Mantener muchos años depende de que ese coste no empeore.')}</p>`;
+  // qué hacer
+  const st=[],pr=main(a);
+  if(ph.k==='buy'){
+    if(k.k==='no')st.push('La C está confirmada, pero la segunda mitad de la estrategia no encaja aquí: mantenerla siempre ha dado menos que el monetario. Lo prudente es no entrar o hacerlo con una parte pequeña que puedas ver caer mucho.');
+    else st.push('Compra con el dinero que hayas reservado para '+art(a)+'. Si está en el monetario, véndelo antes. Usa una orden limitada.');
+    st.push('Después, mantener: esta estrategia no vende nunca. Si algún día pierde el suelo ('+lvl(s.P[ph.e.A])+'), la C habrá fallado: no obliga a vender, pero es el momento de revisar si la idea sigue teniendo sentido.');
+  }else if(ph.k==='hold'){
+    st.push('Si compraste en esa C, no hagas nada: mantener.');
+    st.push('Si no la tienes, espera a otra estructura con el dinero en el monetario. En '+art(a)+' la espera puede ser larga: '+(F.ev.length<2?'solo ha habido una en todo el periodo.':'ha habido '+F.ev.length+' en '+nf((last-D.t[readyDay(D,s)])/DAY/365.25,0)+' años.')+' Mira en Backtest cuánto ha costado esperar.');
+  }else if(ph.k!=='corto'){
+    st.push('No compres todavía. Mientras tanto, el dinero en el monetario.');
+    if(ph.k==='AB'&&P.amp>1){const q=read(a,P.tf,P,1).ph;if(q.k==='C'||q.k==='buy')st.push('Está en el límite. Pidiendo a B menos rebote (×1 en vez de ×'+nf(P.amp,P.amp%1?1:0)+') ya sería una '+(q.k==='C'?'posible C, que se confirmaría con un cierre en '+lvl(q.cf)+' o más.':'C confirmada, con el cierre del '+fd(D.t[day(R.s,q.e.i)])+'.')+' Con ×1 salen más C, ganan más o menos lo mismo y fallan más.');}
+    if(ph.k==='C')st.push('Compra cuando la C se confirme: un cierre en '+lvl(ph.cf)+' o más. Si hace un mínimo más bajo sin perder A, la C se mueve ahí y el nivel de confirmación baja.');
+    else st.push('Orden de los pasos: '+(ph.k==='A'?'rebote hasta B, retroceso hasta C sin perder A y confirmación.':ph.k==='AB'?'que el rebote llegue a B, que retroceda sin perder A y que se confirme la C.':'que retroceda sin perder A y que se confirme la C.'));
+    st.push('Si ya la tienes de antes, no vendas: la estrategia solo decide cuándo entra dinero nuevo.');
   }
-  // cifras clave
-  const figs=[],eq=x=>'unos '+eu2(px*(1+x))+' en el ETC '+(ref[1].match(/\((\w+)/)||[])[1],now=eu2(px);
-  if(lv){const x=inT(vig)?lv.out:lv.in;
-    if(inT(vig))figs.push([spc(x),x<0?'hasta su nivel de salida':'ya está en su nivel de salida',x<0?'Sale si a fin de mes cierra un '+pc(-x)+' por debajo de hoy, o más: '+eq(x)+' (hoy, '+now+').':'Con el cierre de hoy saldría. Se decide con el último cierre del mes.',true]);
-    else figs.push([spc(x),x>0?'hasta su nivel de entrada':'ya está en su nivel de entrada',x>0?'Entra si a fin de mes cierra al menos un '+pc(x)+' por encima de hoy: '+eq(x)+' (hoy, '+now+').':'Con el cierre de hoy entraría. Se decide con el último cierre del mes.',true]);}
-  const v=rvol(D,a,n-1,P.vn);
-  if(P.vt)figs.push([pc(v),'Volatilidad de las últimas '+P.vn+' sesiones, anualizada','Con un objetivo del '+pc(P.vt,0)+', cuando está dentro invierte el '+pc(Math.min(1,P.vt/v),0)+'.']);
-  if(P.ref==='TREND'){let s=0;for(let k=K-9;k<K;k++)s+=mClose(D,'EGB',k);const x=mClose(D,'EGB',K)/(s/9)-1;figs.push([spc(x),'Bonos euro sobre su nivel de salida (media de 10 meses)',x>0?'El refugio hoy serían los bonos euro.':'El refugio hoy sería el monetario.']);}
-  const j=lowerB(D.t,D.t[n-1]-365*DAY);
-  if(j>=D.first[a]){const e=D[a][n-1]/D[a][j]-1,u=(1+e)*D.EURUSD[n-1]/D.EURUSD[j]-1;figs.push([spc(e),'En 12 meses, en euros','En dólares, '+spc(u)+'. El cambio de moneda te ha '+(e>=u?'sumado ':'restado ')+nf(Math.abs(e-u)*100)+' puntos.']);}
-  $('h-figs').innerHTML=figs.map(([v2,l,e,hot])=>`<div class="fig${hot?' hot':''}"><b>${esc(v2)}</b><span>${esc(l)}</span><em>${esc(e)}</em></div>`).join('');
-  // ¿compensa?
-  const vd=verdict(ms,mb,mr),VT={ig:'Sin salir nunca y sin control de volatilidad, la regla es lo mismo que mantener.',si:'La regla ganó más que mantener y que el refugio.',pr:'La regla ganó menos que mantener, a cambio de una caída bastante menor.',po:'La regla apenas mejoró a no comprar nunca la materia prima y tener solo el refugio.',no:mr.net>=ms.net?'Tener solo el refugio, sin comprar nunca la materia prima, dio lo mismo o más con menos sobresaltos.':'La regla ganó menos que mantener y casi no redujo la caída.'};
-  $('h-ver').className='acard ap'+(vd.k==='no'||vd.k==='po'?' on':'');
-  $('h-ver').innerHTML=`<h3>¿Compensa la regla en ${esc(art(a))}? <span class="chip">${vd.i} ${vd.t}</span></h3><p>${esc(VT[vd.k])}</p><p>Desde ${esc(fmy(D.t[rs.i0]))}, neto al año: regla <b>${esc(pc(ms.net))}</b> con una caída máxima del ${esc(pc(-ms.dd,0))}; mantener <b>${esc(pc(mb.net))}</b> con el ${esc(pc(-mb.dd,0))}; solo refugio <b>${esc(pc(mr.net))}</b> con el ${esc(pc(-mr.dd,0))}.</p>`;
-  // pasos
-  const steps=[];
-  const le=full.events[full.events.length-1],pend=!rev&&le&&le.i===D.ME[K-1]?le:null;
-  if(!rev){
-    if(pend)steps.push('La última revisión (cierre del '+fd(D.t[pend.i])+') pidió '+moveText(a,{kind:pend.kind,w:pend.to.w,r:pend.to.r},pend.from.r)+'. Si la sigues y aún no lo has hecho, es lo que toca; si ya está, espera a la próxima.');
-    steps.push((pend?'La próxima revisión es':'No hagas nada hasta la próxima revisión,')+' con el cierre del '+fdl(nx)+'. La estrategia solo decide con el último cierre de cada mes.');
-    steps.push('El resultado aparece aquí el día hábil siguiente, el '+fdm(nextBD(nx))+', hacia las 13:30 en invierno y las 14:30 en verano (hora peninsular). Esa misma tarde puedes operar.');
-    steps.push('Si aún no tienes nada y quieres empezar, copia la señal vigente: '+cart(a,vig.w,vig.r)+'. Es lo que hace el backtest el primer día.');
-  }else{
-    steps.push(mv?'En tu bróker toca '+moveText(a,mv,H.r)+'. Los importes en euros salen abajo, en «Mi posición».':'No hace falta mover nada en esta revisión.');
-    if(mv)steps.push('Primero vende y, cuando tengas el dinero, compra. Usa órdenes limitadas: en los ETC pequeños la horquilla puede ser grande.');
-    if(mv&&(mv.kind==='out'||mv.kind==='down'))steps.push('La venta tributa si hay ganancia: un ETC no se puede traspasar.');
-    steps.push('No toques nada más hasta la revisión del '+fdl(nx)+'.');
-  }
-  if(P.ap>0)steps.push('Aportación de '+eur(P.ap)+' el primer día hábil de cada mes (la próxima, el '+fdl(nextDCA(todayMs()))+'), repartida así: '+cart(a,full.cur.w,full.cur.r)+'.');
-  const ev=full.events.filter(e=>e.kind==='in'||e.kind==='out').pop();
-  if(ev)steps.push('Última '+(ev.kind==='in'?'entrada':'salida')+' de la estrategia: decidida con el cierre del '+fd(D.t[ev.i])+'.');
-  $('h-steps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('')+`<li>Qué comprar: ${PROD.filter(p=>p[0]===a).map(p=>esc(p[1]+(p[3]?', '+p[3]+' en Xetra':'')+' ('+nf(p[4],2)+' %)')).join('; ')}. <a href="#productos">Ver productos, refugio e impuestos</a>.</li>`;
+  st.push(nextLook(P));
+  if(P.ap>0)st.push('Tu aportación de '+eur(P.ap)+' al mes va al monetario y se invierte entera en la siguiente C.');
+  $('h-steps').innerHTML=st.map(x=>`<li>${esc(x)}</li>`).join('')+`<li>Qué comprar: ${PROD.filter(p=>p[0]===a).map(p=>esc(p[1]+(p[3]?', '+p[3]+' en Xetra':'')+' ('+nf(p[4],2)+' %)')).join('; ')}. <a href="#productos">Ver productos, monetario e impuestos</a>.</li>`;
   $('pf-A-l').textContent='En '+nom(a)+' (€)';renderPF();
-  // las otras reglas
-  const rows=['canal','mom','sma','hold'].map(k=>{const p=k===P.rule?P:{...P,rule:k,n:RL[k].n,m:RL[k].m},g=k===P.rule?sg:targets(D,a,p),x=t=>t?(inT(t)?cart(a,t.w,t.r):'Fuera: '+RFN[t.r]):'—';return `<tr${k===P.rule?' class="sel"':''}><td>${esc(ruleShort(P,k))}</td><td>${esc(x(g.T[K-1]))}</td><td>${esc(x(g.T[K]))}</td></tr>`;});
-  $('h-rules').innerHTML=`<thead><tr><th>Regla</th><th>${rev?'Señal anterior':'Señal vigente'}</th><th>${rev?'Señal nueva':'Si se revisara hoy'}</th></tr></thead><tbody>${rows.join('')}</tbody>`;
-  $('hc-t').textContent=tit(a)+': precio en euros de '+ref[1].replace(/ \(.*/,'')+', últimos 5 años';
+  // tres intervalos y tres exigencias
+  const amps=[...new Set([1,1.5,2,P.amp])].sort((x,y)=>x-y);
+  $('h-mx').innerHTML='<thead><tr><th>Intervalo</th>'+amps.map(x=>`<th>Rebote ×${esc(nf(x,x%1?1:0))}${x===P.amp?'<small>'+(x===DEF.amp?'la regla':'tu ajuste')+'</small>':x<P.amp?'<small>más sensible</small>':'<small>más exigente</small>'}</th>`).join('')+'</tr></thead><tbody>'+TFS.map(tf=>{const p={...P,tf,look:tf===P.tf?P.look:0};return `<tr${tf===P.tf?' class="sel"':''}><td><button type="button" class="lk" data-tf="${tf}">${TN[tf].t}</button></td>${amps.map(x=>`<td>${chip(read(a,tf,p,x).ph.k)}</td>`).join('')}</tr>`;}).join('')+'</tbody>';
+  $('hc-t').textContent=tit(a)+' en euros'+(P.tf==='D'?', cierre de cada sesión':P.tf==='W'?', cierre de cada semana':', cierre de cada mes');
   setChart('ch-hoy',drawHoy);
 }
+// Serie de cierres del intervalo elegido y sesiones que se pueden señalar en el gráfico
+function serie(a,s){const {id}=cand(s.tf);return s.tf==='D'?{v:D[a]}:{pts:id.filter(i=>D[a][i]>0).map(i=>[i,D[a][i]]),snap:id};}
+const evD=(s,e,on)=>({A:day(s,e.A),B:e.B>=0?day(s,e.B):-1,C:e.C>=0?day(s,e.C):-1,buy:e.i>=0?buyDay(s,e):-1,on});
 function drawHoy(svg){
-  const {P,full,sg}=S,a=P.a,n=D.n,b=n-1,i0=Math.max(D.first[a],lowerB(D.t,D.t[b]-5*365.25*DAY)),K=D.ME.length-1,f=x=>eu2(x);
-  const s=[{v:D[a],c:'s-a',name:tit(a),f}],lg=['<span><i class="a"></i>Precio</span>'];
-  if(P.rule!=='hold'){const hi=[],lo=[];for(let k=1;k<=K;k++){const l=sg.lv[k];if(!l)continue;const x0=Math.max(i0,D.ME[k-1]+1),x1=D.ME[k];if(x1<i0)continue;hi.push([x0,l.hi],[x1,l.hi]);lo.push([x0,l.lo],[x1,l.lo]);}
-    if(P.rule==='canal'){s.push({pts:hi,c:'s-sma',name:'Nivel de entrada',f},{pts:lo,c:'s-flip',name:'Nivel de salida',f});lg.push(`<span><i class="sma"></i>Nivel de entrada (máximo de ${P.n} cierres de mes)</span>`,`<span><i class="flip"></i>Nivel de salida (mínimo de ${P.m})</span>`);}
-    else{s.push({pts:hi,c:'s-flip',name:'Nivel que decide',f});lg.push('<span><i class="flip"></i>Dentro si el cierre de mes lo supera</span>');}}
-  for(const [c,t] of [['A',tit(a)],['EGB','Bonos euro'],['MM','Monetario']])lg.push(`<span><span class="sw b-${c}"></span>${esc(t)}</span>`);
-  $('hc-lg').innerHTML=lg.join('');
-  lineChart(svg,{a:i0,b,s,W:full.W,wb:full.i0,wN:full.N,mat:a,yf:x=>nf(x,x<20?1:0)});
+  const {P,R}=S,a=P.a,{s,ph}=R,b=D.n-1,L=lastS(s),yrs={D:1,W:3,M:8}[P.tf],q=serie(a,s),dn=ph.k==='buy'||ph.k==='hold';
+  let i0=Math.max(D.first[a],lowerB(D.t,D.t[b]-yrs*365.25*DAY));if(L.A>=0){const x=day(s,L.A),span=D.t[b]-D.t[x];i0=Math.max(D.first[a],Math.min(i0,lowerB(D.t,D.t[x]-Math.max(.12*span,40*DAY))));}
+  const A2=s.ev.filter(e=>!(s.done&&e===L)&&day(s,e.A)>=i0).map(e=>evD(s,e,false));if(L.A>=0)A2.push(evD(s,L,true));
+  // lo que aún puede cambiar se dibuja con el borde: B mientras el rebote es corto y C mientras no se confirma
+  if(!dn&&A2.length){const e=A2[A2.length-1];if(ph.k!=='C')e.C=-1;e.tent={B:ph.k==='AB',C:ph.k==='C'};}
+  const hl=[];if(ph.k==='C')hl.push([ph.cf,'h-up','Confirma la C: '+lvl(ph.cf)]);if(ph.k==='AB'||ph.k==='A')hl.push([ph.need??s.P[s.A]*(1+P.amp*s.typ),'h-up','Nivel para B: '+lvl(ph.need??s.P[s.A]*(1+P.amp*s.typ))]);if(ph.k==='B')hl.push([ph.cl,'h-up','La C cuenta desde: '+lvl(ph.cl)]);
+  if(!dn&&ph.an>0)hl.push([ph.an,'h-an','Se anula: '+lvl(ph.an)]);
+  $('hc-lg').innerHTML='<span><i class="a"></i>Precio</span><span><span class="ltr on">A</span>Estructura actual</span>'+(A2.some(x=>!x.on)?'<span><span class="ltr">C</span>Anteriores</span>':'')+(A2.some(x=>x.buy>=0)?'<span><svg width="12" height="12" aria-hidden="true"><path class="mk" d="M6 0L12 6L6 12L0 6Z"/></svg>Compra</span>':'');
+  lineChart(svg,{a:i0,b,s:[{...q,c:'s-a',name:tit(a),f:eu2}],snap:q.snap,abc:A2,p:i=>D[a][i],hl,yf:nf});
 }
 /* ---------- mi posición ---------- */
-const PFI=['A','EGB','MM','C'],PFK='materias-cartera-v1';
+const PFI=['A','MM','C'],PFK='materias-cartera-v1';
 let PF={};try{PF=JSON.parse(localStorage.getItem(PFK)||'{}')||{};}catch(e){}
-function loadPF(a){const p=PF[a]||{};for(const k of PFI)$('pf-'+k).value=p[k]||'';}
-function savePF(){const p={};for(const k of PFI)if($('pf-'+k).value)p[k]=$('pf-'+k).value;const a=S?.P.a||$('mat').value;if(Object.keys(p).length)PF[a]=p;else delete PF[a];try{localStorage.setItem(PFK,JSON.stringify(PF));}catch(e){}}
-// Órdenes en euros para pasar de lo que hay a la señal t. El dinero sin invertir se reparte aunque no toque revisar.
-function orders(v,t,th){
-  const V=v.A+v.EGB+v.MM+v.C;if(!(V>0))return null;
-  const I=V-v.C,r=v.EGB>=v.MM?'EGB':'MM',d=I>0?decide(v.A/I,(v.EGB+v.MM)/I,r,t,th):{kind:'in',w:t.w,r:t.r},h=[v.A,v.EGB,v.MM],g=[0,0,0],j=x=>x==='EGB'?1:2;
-  if(d){g[0]=d.kind==='ref'?v.A+v.C*t.w:d.w*V;g[j(d.r)]=V-g[0];}else{g[0]=v.A+v.C*t.w;g[1]=v.EGB;g[2]=v.MM;g[j(I>v.A+1e-9?r:t.r)]+=v.C*(1-t.w);}
-  const sell=[],buy=[];h.forEach((x,k)=>{const z=g[k]-x;if(z<-.5)sell.push([k,-z,g[k]<.5]);else if(z>.5)buy.push([k,z]);});
-  return {V,d,sell,buy};
-}
+function loadPF(a){const p={...PF[a]};if(p.EGB){p.MM=String((+p.MM||0)+(+p.EGB||0));delete p.EGB;}for(const k of PFI)$('pf-'+k).value=p[k]||'';}
+function savePF(){const p={};for(const k of PFI)if($('pf-'+k).value)p[k]=$('pf-'+k).value;const a=$('mat').value;if(Object.keys(p).length)PF[a]=p;else delete PF[a];try{localStorage.setItem(PFK,JSON.stringify(PF));}catch(e){}}
 function renderPF(){
-  if(!S||!S.hoy)return;
-  const out=$('pf-out'),v={},{P,hoy:H}=S,a=P.a;for(const k of PFI){const x=parseFloat($('pf-'+k).value);v[k]=isFinite(x)&&x>0?x:0;}
-  const V=v.A+v.EGB+v.MM+v.C;if(!(V>0)||!H.hoy){out.innerHTML='<p class="note">Sin importes no puedo calcular las órdenes en euros.</p>';return;}
-  const PN=[tit(a),'bonos euro','monetario'],block=(title,t)=>{const o=orders(v,t,P.th);let h=`<p><b>${esc(title)}:</b> ${esc(cart(a,t.w,t.r))}. `;
-    if(!o.sell.length&&!o.buy.length)return h+(o.d?'Ya lo tienes así.':`Tu reparto se aleja menos que el umbral de ${esc(nf(P.th*100,0))} puntos: no hace falta mover nada.`)+'</p>';
-    return h+'</p><ul>'+o.sell.map(([k,x,all])=>`<li>Vende ${esc(eur(x))} de ${esc(k?PN[k]:nom(a))}${all?' (todo)':''}.</li>`).join('')+o.buy.map(([k,x])=>`<li>Compra ${esc(eur(x))} de ${esc(k?PN[k]:nom(a))}.</li>`).join('')+'</ul>';};
-  const p=[[v.A,'en '+nom(a)],[v.EGB,'en bonos euro'],[v.MM,'en monetario'],[v.C,'sin invertir']].filter(x=>x[0]>0);
-  out.innerHTML=`<p>Tienes <b>${esc(eur(V))}</b>: ${esc(joinY(p.map(x=>pc(x[0]/V,0)+' '+x[1])))}.</p>`+(H.rev?block('Señal nueva, decidida con el cierre del '+fd(H.last),H.hoy):block('Señal vigente ('+fd(D.t[D.ME[H.K-1]])+')',H.vig)+block('Orientativo, si se revisara hoy ('+fd(H.last)+')',H.hoy));
+  if(!S)return;const out=$('pf-out'),{P,R}=S,a=P.a,{s,ph}=R,v={},k=keep(a,P),px=priceNow(a);for(const q of PFI){const x=parseFloat($('pf-'+q).value);v[q]=isFinite(x)&&x>0?x:0;}
+  const free=v.MM+v.C;if(!(v.A+free>0)){out.innerHTML='<p class="note">Sin importes no puedo calcular las órdenes en euros.</p>';return;}
+  const L=[];
+  if(v.A>0)L.push(`No vendas ${eur(v.A)} de ${nom(a)}: la estrategia mantiene siempre.`);
+  if(free>0){
+    if(ph.k==='buy'){
+      if(v.MM>0)L.push(`Vende ${eur(v.MM)} de monetario.`);
+      L.push(`Compra ${eur(free)} de ${nom(a)}${free>=px?`: unas ${nf(Math.floor(free/px),0)} participaciones de ${tick(a)} a ${eu2(px)}`:''}.`+(k.k==='no'?' Antes, lee el aviso de arriba: mantenerla siempre no ha compensado.':''));
+      const e=ph.e,x=s.P[e.A]/px-1;L.push(`Si después perdiera el suelo A (${lvl(s.P[e.A])}), esos ${eur(free)} valdrían unos ${eur(free*(1+x))} (${spc(x,0)}).`);
+    }else{if(v.C>0)L.push(`Pon ${eur(v.C)} en el monetario mientras esperas a la C.`);if(v.MM>0)L.push(`Deja ${eur(v.MM)} en el monetario.`);}
+  }
+  const T=v.A+(ph.k==='buy'?free:0);if(T>0)L.push(`Mantener siempre es aguantar esto: la peor caída desde ${new Date(D.t[k.i0]).getUTCFullYear()} fue del ${pdd(-k.h.dd)}. Con ${eur(T)}, ${eur(-T*k.h.dd)} menos sobre el papel.`);
+  out.innerHTML='<ul>'+L.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
 }
-
 /* ---------- todas ---------- */
 let ALL={key:null,rows:{},job:0},tF='all';
-const allKey=P=>JSON.stringify({...P,a:0,ap:0,c0:0});
+const allKey=P=>JSON.stringify([P.tf,ruleO(P),P.cost,P.fee,P.tax]);
 function needAll(){
   if(!S)return;const key=allKey(S.P);if(ALL.key===key){drawAll();return;}
-  const job=++ALL.job,P={...S.P,ap:0,c0:10000};ALL.key=key;ALL.rows={};let q=0;drawAll();
-  const step=()=>{if(job!==ALL.job)return;const t0=performance.now();while(q<KEYS.length&&performance.now()-t0<60){const a=KEYS[q++],T=D[a]?trio(P,a):null;ALL.rows[a]=T?{ms:T.ms,mb:T.mb,mr:T.mr,H:sigNow(a,P,T.sg)}:{no:true};}drawAll();if(q<KEYS.length)setTimeout(step,0);};
+  const job=++ALL.job,P=S.P;ALL.key=key;ALL.rows={};let q=0;drawAll();
+  const step=()=>{if(job!==ALL.job)return;const t0=performance.now();while(q<KEYS.length&&performance.now()-t0<50){const a=KEYS[q++];if(!D[a]){ALL.rows[a]={no:true};continue;}
+      const r={k:keep(a,P),t:{}};for(const tf of TFS){const x=read(a,tf,{...P,tf,look:tf===P.tf?P.look:0});r.t[tf]=x.ph;if(tf===P.tf){const e=x.s.ev[x.s.ev.length-1],b=e?buyDay(x.s,e):-1,z=buyZone(D,x.s),r0=readyDay(D,x.s);r.last=e?{d:D.t[day(x.s,e.i)],now:b>=0?D[a][D.n-1]/D[a][b]-1:null}:null;r.n=x.s.ev.length;const w=r0<D.n-250?waits(D,a,z,r0,D.n-1,0):[];r.w=w.length?gmean(w):null;}}
+      ALL.rows[a]=r;}drawAll();if(q<KEYS.length)setTimeout(step,0);};
   setTimeout(step,0);
 }
 function drawAll(){
-  if(!S)return;const R=ALL.rows,done=KEYS.filter(a=>R[a]),ok=done.filter(a=>!R[a].no),full=done.length===KEYS.length,sigT=a=>{const H=R[a].H;return H.rev?H.hoy:H.vig;};
-  if(full){const nin=ok.filter(a=>inT(sigT(a))).length,V=ok.map(a=>verdict(R[a].ms,R[a].mb,R[a].mr).k),c=k=>V.filter(x=>x===k).length,av=k=>ok.reduce((s,a)=>s+R[a][k].net,0)/ok.length;
-    $('t-title').textContent='Hoy la regla está dentro de '+nin+' de '+ok.length;
-    $('t-sub').textContent='En el pasado compensó en '+c('si')+' y protegió en '+c('pr')+'; en '+c('po')+' ganó por poco al refugio y en '+c('no')+' no compensó. De media: regla, '+pc(av('ms'))+' al año; mantener, '+pc(av('mb'))+'; solo refugio, '+pc(av('mr'))+'.';}
+  if(!S)return;const R=ALL.rows,P=S.P,done=KEYS.filter(a=>R[a]),ok=done.filter(a=>!R[a].no),full=done.length===KEYS.length,has=(a,k)=>TFS.some(tf=>R[a].t[tf].k===k);
+  if(full){const nm=k=>ok.flatMap(a=>{const T=TFS.filter(tf=>R[a].t[tf].k===k);return T.length?[nom(a)+' ('+joinY(T.map(tf=>TN[tf].t.toLowerCase()))+')']:[];}),by=nm('buy'),pc2=nm('C'),yes=ok.filter(a=>R[a].k.k==='si');
+    $('t-title').textContent=by.length?'Hoy hay '+(by.length===1?'una C confirmada':by.length+' C confirmadas')+': '+joinY(by):'Hoy no hay ninguna C recién confirmada';
+    $('t-sub').textContent=(pc2.length?'Con una posible C por confirmar: '+joinY(pc2)+'. ':'Tampoco hay ninguna por confirmar. ')+'Mantener siempre solo tiene un sí en '+joinY(yes.map(nom))+'.';}
   else{$('t-title').textContent='Calculando… '+done.length+' de '+KEYS.length;$('t-sub').textContent='';}
-  let h='<thead><tr><th>Materia prima</th><th>Señal</th><th>Qué la cambiaría a fin de mes</th><th class="n">Regla</th><th class="n">Mantener</th><th class="n">Refugio</th><th class="n">Caída máx.: regla / mantener</th><th>¿Compensa?</th></tr></thead><tbody>';
-  for(const [f,ft] of FAM){const L=KEYS.filter(a=>MAT[a][0]===f&&(tF==='all'||tF===f||(tF==='in'&&R[a]&&!R[a].no&&inT(sigT(a)))));if(!L.length)continue;
-    if(tF==='all'||tF==='in')h+=`<tr class="fam"><td colspan="8">${esc(ft)}</td></tr>`;
-    for(const a of L){const r=R[a],nm=`<button type="button" class="lk" data-a="${a}">${esc(tit(a))}</button>`;if(!r){h+=`<tr><td>${nm}</td><td colspan="7" class="note">…</td></tr>`;continue;}if(r.no){h+=`<tr><td>${nm}</td><td colspan="7" class="note">Sin datos suficientes en el periodo elegido.</td></tr>`;continue;}
-      const t=sigT(a),l=r.H.lv,i=inT(t),x=l?(i?l.out:l.in):0,vd=verdict(r.ms,r.mb,r.mr),ch=!l?'Nunca sale':i?(x<0?'Sale si cae un '+pc(-x):'Hoy saldría'):(x>0?'Entra si sube un '+pc(x):'Hoy entraría');
-      h+=`<tr${a===S.P.a?' class="sel"':''}><td>${nm}</td><td><span class="chip${i?' on':''}">${i?'Dentro, '+pc(t.w,0):'Fuera'}</span></td><td>${esc(ch)}</td><td class="n"><span class="ml">Regla </span><b>${esc(pc(r.ms.net))}</b><span class="ml"> · mantener ${esc(pc(r.mb.net))} · refugio ${esc(pc(r.mr.net))}</span></td><td class="n dl">${esc(pc(r.mb.net))}</td><td class="n dl">${esc(pc(r.mr.net))}</td><td class="n"><span class="ml">Caída </span>${esc(pc(r.ms.dd,0))} / ${esc(pc(r.mb.dd,0))}</td><td><span class="chip">${vd.i} ${vd.t}</span></td></tr>`;}}
-  $('t-tab').innerHTML=h+'</tbody>';
+  let h=`<thead><tr><th>Materia prima</th><th>Día</th><th>Semana</th><th>Mes</th><th>Última C (${esc(TN[P.tf].t.toLowerCase())}) y desde entonces</th><th class="n">Esperar a la C frente a comprar ya</th><th class="n">Mantener: neto al año y caída</th><th>¿Mantener siempre?</th></tr></thead><tbody>`;
+  for(const [f,ft] of FAM){const L=KEYS.filter(a=>MAT[a][0]===f&&(tF==='all'||tF===f||((tF==='buy'||tF==='C')&&R[a]&&!R[a].no&&has(a,tF))));if(!L.length)continue;
+    if(['all','buy','C'].includes(tF))h+=`<tr class="fam"><td colspan="8">${esc(ft)}</td></tr>`;
+    for(const a of L){const r=R[a],nmb=`<button type="button" class="lk" data-a="${a}">${esc(tit(a))}</button>`;if(!r){h+=`<tr><td>${nmb}</td><td colspan="7" class="note">…</td></tr>`;continue;}if(r.no){h+=`<tr><td>${nmb}</td><td colspan="7" class="note">Sin datos.</td></tr>`;continue;}
+      h+=`<tr${a===P.a?' class="sel"':''}><td>${nmb}</td>${TFS.map(tf=>`<td class="tc"><span class="ml">${TN[tf].t} </span><button type="button" class="chip p-${r.t[tf].k}" data-a="${a}" data-tf="${tf}" aria-label="${esc(tit(a))}, ${TN[tf].t.toLowerCase()}: ${PHT[r.t[tf].k]}">${PHT[r.t[tf].k]}</button></td>`).join('')}<td><span class="ml">Última C: </span>${r.last?esc(fd(r.last.d))+(r.last.now!=null?', '+esc(spc(r.last.now,0)):''):'ninguna'}</td><td class="n"><span class="ml">Esperar: </span>${r.w==null?'—':esc(spc(r.w))}</td><td class="n"><span class="ml">Mantener: </span>${esc(pc(r.k.h.net))} / ${esc(pdd(r.k.h.dd))}</td><td><span class="ml">¿Siempre? </span><span class="chip">${r.k.i} ${r.k.t}</span></td></tr>`;}}
+  $('t-tab').innerHTML=h+'</tbody>';if(full&&(tF==='buy'||tF==='C')&&!ok.some(a=>has(a,tF)))$('t-tab').innerHTML='<tbody><tr><td>Hoy no hay ninguna.</td></tr></tbody>';
   for(const b of $('t-flt').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.f===tF));
 }
 
 /* ---------- backtest ---------- */
-function windows(r,mths){const M=[],out=[];for(let i=r.i0;i<=r.i1;i++)if(D.meIdx[i]>=0&&(i<D.n-1||lastBDm(D.t[i])===D.t[i]))M.push(i);for(let j=0;j+mths<M.length;j++)out.push(r.nav[M[j+mths]-r.i0]/r.nav[M[j]-r.i0]-1);return out.sort((x,y)=>x-y);}
 function renderBT(){
-  const {P,rs,rb,rr,ms,mb,mr}=S,a=P.a,t0=D.t[rs.i0],t1=D.t[rs.i1],dca=P.ap>0,R3=[['Estrategia',ms,rs,'i-acc'],['Mantener',mb,rb,'i-a'],['Solo refugio',mr,rr,'i-ref']];
-  $('b-title').textContent=tit(a)+': '+pc(ms.net)+' neto al año y caída máxima del '+pc(-ms.dd,0);
-  $('b-sub').textContent='Mantener '+art(a)+': '+pc(mb.net)+' y '+pc(-mb.dd,0)+'. Solo el refugio: '+pc(mr.net)+' y '+pc(-mr.dd,0)+'. Del '+fd(t0)+' al '+fd(t1)+' ('+nf(ms.yrs,1)+' años), '+ruleName(P)[0].toLowerCase()+ruleName(P).slice(1)+', con costes e impuestos ya restados'+(dca?' y aportaciones de '+eur(P.ap)+' al mes':'')+'.';
-  const pair=(h,k,f,abs)=>{const mx=Math.max(...R3.map(x=>Math.abs(x[1][k])))||1;return `<div class="pair"><div class="h">${esc(h)}</div>${R3.map(([l,m,,c])=>`<div class="pr"><span>${l}</span><div class="tr"><i class="${c}" style="width:${(Math.abs(m[k])/mx*100).toFixed(1)}%"></i></div><b>${esc(f(abs?Math.abs(m[k]):m[k]))}</b></div>`).join('')}</div>`;};
-  $('b-pairs').innerHTML=pair(dca?'TIR neta con aportaciones':'Rentabilidad anual neta','net',pc)+pair('Caída máxima','dd',pc,true)+pair('Volatilidad anual','vol',pc)+pair('Peor año natural','worst',pc);
-  const io=rs.events.filter(e=>e.kind==='in'||e.kind==='out').length;
-  const fg=[[eur(rs.fin),'Lo que tendrías tras vender todo y pagar impuestos','Manteniendo: '+eur(rb.fin)+' · solo refugio: '+eur(rr.fin)+(dca?' · aportado: ':' · invertido: ')+eur(rs.contrib),true],
-    [pc(ms.expo,0),'Peso medio '+del(a)+' en la cartera','Dentro el '+pc(ms.tin,0)+' de los días'],
-    [nf(ms.evy,1)+' al año','Operaciones',rs.events.length+' en total, '+io+' de ellas entradas o salidas'],
-    [nf(ms.uwy,1)+' años','Mayor tiempo sin recuperar el máximo','Manteniendo: '+nf(mb.uwy,1)+' años'],
-    [eur(rs.taxAll),'Impuestos pagados','Incluye la venta final. Costes de operar: '+eur(rs.fees)]];
+  const {P,C,Y,M,X,sC,sY,sM,sX,W,i0,i1}=S,a=P.a,t0=D.t[i0],t1=D.t[i1],dca=P.ap>0,b0=C.buys[0],px=D[a],wd=b0?(D.t[b0.i]-t0)/DAY:(t1-t0)/DAY;
+  const R4=[['En la C',sC,C,'i-acc'],['Comprar ya',sY,Y,'i-a'],['Con salidas',sX,X,'i-ref'],['Monetario',sM,M,'i-mm']].filter(r=>r[1]);
+  $('b-title').textContent=tit(a)+': comprando en la C tendrías '+eur(C.fin)+'; comprando el primer día, '+eur(Y.fin);
+  $('b-sub').textContent=(dca?eur(C.contrib)+' aportados ('+eur(P.c0||P.ap)+' al empezar y '+eur(P.ap)+' cada mes)':eur(C.contrib))+' del '+fd(t0)+' al '+fd(t1)+', intervalo '+TN[P.tf].i+', con costes y con los impuestos de venderlo todo el último día. '+(b0?(b0.i===i0?'Había una C reciente y compró el primer día.':(b0.late?'No llegó ninguna C en el plazo y compró':'Esperó '+wait(wd)+' en el monetario y compró')+' el '+fd(D.t[b0.i])+'.')+(dca?' En total, '+C.buys.length+(C.buys.length===1?' compra.':' compras.'):''):'No llegó ninguna C: el dinero sigue en el monetario.');
+  const pair=(h,k,f,abs)=>{const mx=Math.max(...R4.map(x=>Math.abs(x[1][k])))||1;return `<div class="pair"><div class="h">${esc(h)}</div>${R4.map(([l,m,,c])=>`<div class="pr"><span>${l}</span><div class="tr"><i class="${c}" style="width:${(Math.abs(m[k])/mx*100).toFixed(1)}%"></i></div><b>${esc(f(abs?Math.abs(m[k]):m[k]))}</b></div>`).join('')}</div>`;};
+  $('b-pairs').innerHTML=pair(dca?'TIR neta con aportaciones':'Rentabilidad anual neta','net',pc)+pair('Caída máxima','dd',pc,true)+pair('Peor año natural','worst',pc);
+  const g=W.length?gmean(W):NaN,wn=W.filter(q=>q.v>0).length/W.length,no=W.filter(q=>q.b<0).length/W.length;
+  const fg=[[b0?eu2(b0.p):'—','Precio de la primera compra en la C',b0?spc(b0.p/px[i0]-1)+' frente al primer día ('+eu2(px[i0])+')':'Aún no ha comprado.',true],
+    [wait(wd),b0?'Tiempo en el monetario hasta comprar':'Lleva en el monetario',pc(C.wd/C.N,0)+' de los días con dinero esperando.'],
+    [spc(g),'Esperar a la C, de media','Empezando en cualquiera de los '+W.length+' meses del periodo. Mejor que comprar ya en el '+pc(wn,0)+'.'],
+    [pc(no,0),'de los meses de inicio sigue sin C','Quien empezó entonces no ha llegado a comprar.']];
   $('b-figs').innerHTML=fg.map(([v,l,e,hot])=>`<div class="fig${hot?' hot':''}"><b>${esc(v)}</b><span>${esc(l)}</span><em>${esc(e)}</em></div>`).join('');
-  $('lg-eq').innerHTML=`<span><i class="acc"></i>Estrategia</span><span><i class="a"></i>Mantener ${esc(art(a))}</span><span><i class="ref"></i>Solo refugio</span><span><span class="sw b-A"></span>${esc(tit(a))}</span><span><span class="sw b-EGB"></span>Bonos euro</span><span><span class="sw b-MM"></span>Monetario</span>`;
-  setChart('ch-eq',svg=>lineChart(svg,{a:rs.i0,b:rs.i1,log:true,s:[{v:rr.eq,base:rs.i0,c:'s-ref',name:'Solo refugio',lab:'Refugio',f:eur},{v:rb.eq,base:rs.i0,c:'s-a',name:'Mantener',lab:'Mantener',f:eur},{v:rs.eq,base:rs.i0,c:'s-acc',name:'Estrategia',lab:'Estrategia',f:eur}],W:rs.W,wb:rs.i0,wN:rs.N,mat:a,yf:x=>cmp.format(x)+' €',endLab:true}));
-  const ddOf=r=>{const o=new Float64Array(r.N);let pk=-Infinity;for(let i=0;i<r.N;i++){pk=Math.max(pk,r.nav[i]);o[i]=r.nav[i]/pk-1;}return o;},d1=ddOf(rs),d2=ddOf(rb);
-  setChart('ch-dd',svg=>lineChart(svg,{a:rs.i0,b:rs.i1,top0:true,s:[{v:d2,base:rs.i0,c:'s-a',name:'Mantener',f:pc},{v:d1,base:rs.i0,c:'s-acc',name:'Estrategia',f:pc}],yf:x=>pc(x,0)}));
-  const Y=ms.years.map(([y,v],k)=>[y,v,mb.years[k][1],mr.years[k][1]]);
-  setChart('ch-yr',svg=>yearBars(svg,Y));
-  $('b-years').innerHTML='<thead><tr><th>Año</th><th class="n">Estrategia</th><th class="n">Mantener</th><th class="n">Solo refugio</th></tr></thead><tbody>'+Y.slice().reverse().map(r=>`<tr><td>${r[0]}${r[0]===Y[0][0]||r[0]===Y[Y.length-1][0]?' <span class="note">(parcial)</span>':''}</td>${r.slice(1).map(v=>`<td class="n">${esc(pc(v))}</td>`).join('')}</tr>`).join('')+'</tbody>';
-  // plazos de 12 y 24 meses
-  const W3=[12,24].map(k=>R3.map(([l,,r])=>[l,windows(r,k)])),neg=w=>w.filter(x=>x<0).length/w.length,med=w=>w[Math.floor(w.length/2)];
-  if(W3[1][0][1].length){
-    $('b-wn').textContent='Todos los periodos de 12 y 24 meses que empiezan a fin de mes ('+W3[0][0][1].length+' y '+W3[1][0][1].length+'). Se solapan, así que no son casos independientes.';
-    const V=[['acaba en pérdidas',w=>pc(neg(w),0)],['mediana',w=>spc(med(w))],['peor',w=>spc(w[0])]];
-    $('b-win').innerHTML='<thead><tr><th>Plazo</th>'+R3.map(x=>`<th class="n">${x[0]}</th>`).join('')+'</tr></thead><tbody>'+W3.map((w,k)=>V.map(([t,f])=>`<tr><td>${[12,24][k]} meses: ${t}</td>${w.map(x=>`<td class="n">${esc(f(x[1]))}</td>`).join('')}</tr>`).join('')).join('')+'</tbody>';
-  }else{$('b-wn').textContent='El periodo elegido es demasiado corto para medirlo.';$('b-win').innerHTML='';}
-  if($('b-sd').open)renderSens();
-}
-function renderSens(){
-  if(!S)return;const {P}=S,ns=[6,9,12,15,18],mm=[3,6,9,12],start=D.t[S.rs.i0],G=ns.map(n=>mm.map(m=>{if(m>n)return null;const r=run(D,P.a,targets(D,P.a,{...P,rule:'canal',n,m}).T,runOpt(P,P.a,{start}));return r&&metrics(D,r);})),L=G.flat().filter(Boolean).map(x=>x.net),lo=Math.min(...L),hi=Math.max(...L);
-  $('b-sens').innerHTML='<thead><tr><th>Entrar</th>'+mm.map(m=>`<th class="n">Salir ${m} meses</th>`).join('')+'</tr></thead><tbody>'+ns.map((n,i)=>`<tr><td>${n} meses</td>${mm.map((m,j)=>{const x=G[i][j];return x?`<td class="n" style="background:color-mix(in srgb,var(--c-A) ${Math.round(4+34*(x.net-lo)/(hi-lo||1))}%,transparent)"><b>${esc(pc(x.net))}</b><small>${esc(pc(x.dd,0))}</small></td>`:'<td></td>';}).join('')}</tr>`).join('')+'</tbody>';
+  $('lg-eq').innerHTML=`<span><i class="acc"></i>En la C y mantener</span><span><i class="a"></i>Comprar ya y mantener</span><span><i class="ref"></i>Con salidas (regla anterior)</span><span><i class="mm"></i>Monetario</span><span><svg width="12" height="12" aria-hidden="true"><path class="mk" d="M6 0L12 6L6 12L0 6Z"/></svg>Compra en la C</span>`;
+  const ser=[{v:M.eq,base:i0,c:'s-mm',name:'Monetario',lab:'Monetario',f:eur},X&&{v:X.eq,base:X.i0,c:'s-ref',name:'Con salidas',lab:'Con salidas',f:eur},{v:Y.eq,base:i0,c:'s-a',name:'Comprar ya',lab:'Comprar ya',f:eur},{v:C.eq,base:i0,c:'s-acc',name:'En la C',lab:'En la C',f:eur}].filter(Boolean);
+  setChart('ch-eq',svg=>lineChart(svg,{a:i0,b:i1,log:true,s:ser,buys:C.buys.map(b=>[b.i,C.eq[b.i-i0],(b.late?'Compra por plazo: ':'Compra en la C: ')+eu2(b.p)]),yf:x=>cmp.format(x)+' €',endLab:true}));
+  const ddOf=r=>{const o=new Float64Array(r.N);let pk=-Infinity;for(let i=0;i<r.N;i++){pk=Math.max(pk,r.nav[i]);o[i]=r.nav[i]/pk-1;}return o;},d1=ddOf(C),d2=ddOf(Y);
+  setChart('ch-dd',svg=>lineChart(svg,{a:i0,b:i1,top0:true,s:[{v:d2,base:i0,c:'s-a',name:'Comprar ya',f:pc},{v:d1,base:i0,c:'s-acc',name:'En la C',f:pc}],yf:x=>pc(x,0)}));
+  if(W.length)setChart('ch-adv',svg=>advBars(svg,W));
+  $('b-adv').textContent='Cada barra es un mes en el que podrías haber empezado. Hacia arriba, esperar a la C dejó más dinero que comprar ese mismo mes; hacia abajo, menos. Esa diferencia ya no cambia, porque después las dos opciones tienen lo mismo.'+(P.maxw?' Con un plazo máximo de espera de '+P.maxw+' meses.':'');
+  $('b-max').innerHTML='<thead><tr><th>Plazo máximo de espera</th><th class="n">De media</th><th class="n">Mejor que comprar ya</th><th class="n">El peor mes de inicio</th><th class="n">Espera habitual</th></tr></thead><tbody>'+[0,24,12,6].map(m=>{const L=waits(D,a,S.z,i0,i1,m);return `<tr${m===P.maxw?' class="sel"':''}><td>${m?m+' meses':'Sin límite'}</td><td class="n">${esc(spc(gmean(L)))}</td><td class="n">${esc(pc(L.filter(q=>q.v>0).length/L.length,0))}</td><td class="n">${esc(spc(Math.min(...L.map(q=>q.v)),0))}</td><td class="n">${esc(wait(med(L.map(q=>q.d))))}</td></tr>`;}).join('')+'</tbody>';
 }
 
-/* ---------- operaciones ---------- */
-const KT={in:'Entra',out:'Sale',up:'Sube el peso',down:'Baja el peso',ref:'Cambia de refugio'},AN=(a,x)=>x==='EGB'?'bonos euro':x==='MM'?'monetario':nom(a);
-const KS={in:'<span class="ku" aria-hidden="true">▲</span> ',out:'<span class="kd" aria-hidden="true">▼</span> ',up:'<span aria-hidden="true">◆</span> ',down:'<span aria-hidden="true">◆</span> ',ref:'<span aria-hidden="true">◆</span> '};
-const evText=e=>'Revisión del '+fd(D.t[e.i])+': '+KT[e.kind].toLowerCase()+(e.kind==='ref'?', de '+RFN[e.from.r]+' a '+RFN[e.to.r]:', del '+pc(e.from.w,0)+' al '+pc(e.to.w,0));
-function drawOp(){
-  const {P,rs}=S,rg=S.oR,b=rs.i1,i0=rg?Math.max(rs.i0,lowerB(D.t,D.t[b]-rg*365.25*DAY)):rs.i0,v=D[P.a];
-  const mk=rs.events.filter(e=>e.i>=i0).map(e=>[e.i,v[e.i],e.kind==='in'||e.kind==='out'?e.kind:'adj',evText(e)]);
+/* ---------- señales ---------- */
+function drawSig(){
+  const {P,R}=S,a=P.a,s=R.s,rg=S.oR,b=D.n-1,i0=rg?Math.max(D.first[a],lowerB(D.t,D.t[b]-rg*365.25*DAY)):D.first[a],q=serie(a,s);
   for(const x of $('o-rng').querySelectorAll('button'))x.setAttribute('aria-pressed',String(+x.dataset.r===rg));
-  setChart('ch-op',svg=>lineChart(svg,{a:i0,b,log:true,s:[{v,c:'s-a',name:tit(P.a),f:eu2}],mk,W:rs.W,wb:rs.i0,wN:rs.N,mat:P.a,yf:x=>nf(x,x<10?1:0)+' €'}));
+  setChart('ch-op',svg=>lineChart(svg,{a:i0,b,log:true,s:[{...q,c:'s-a',name:tit(a),f:eu2}],snap:q.snap,abc:s.ev.map(e=>evD(s,e,false)),p:i=>D[a][i],yf:(x,d)=>nf(x,d)+' €'}));
 }
-function renderOps(){
-  const {P,rs,ms}=S,a=P.a,E=rs.events,io=E.filter(e=>e.kind==='in'||e.kind==='out').length,H=S.hoy;
-  $('o-title').textContent=tit(a)+': '+E.length+' operaciones en '+nf(ms.yrs,1)+' años';
-  $('o-sub').textContent=io+' son entradas o salidas. Las otras '+(E.length-io)+' ajustan el peso cuando se aleja más de '+nf(P.th*100,0)+' puntos del objetivo o cambian de refugio.';
-  $('oc-t').textContent=tit(a)+' en euros y momento de cada operación (escala logarítmica)';drawOp();
-  const cal=[];let r=H.last;for(let k=0;k<3;k++){r=nextRev(r);cal.push([r,'Revisión','Con el cierre de ese día. La página dirá el '+fdl(nextBD(r))+', a primera hora de la tarde, si toca comprar o vender.']);}
-  if(P.ap>0){let d=nextDCA(todayMs());for(let k=0;k<3;k++){cal.push([d,'Aportación',eur(P.ap)+': '+cart(a,S.full.cur.w,S.full.cur.r)+(k?', si no cambia la señal':'')+'.']);d=nextDCA(d+DAY);}}
-  cal.sort((x,y)=>x[0]-y[0]);$('o-cal').innerHTML='<thead><tr><th>Fecha</th><th>Qué toca</th><th>Detalle</th></tr></thead><tbody>'+cal.map(c=>`<tr><td>${esc(fds(c[0]))}</td><td>${c[1]}</td><td>${esc(c[2])}</td></tr>`).join('')+'</tbody>';
-  $('o-note').textContent='Simulación del backtest del '+fd(D.t[rs.i0])+' al '+fd(D.t[rs.i1])+', con '+eur(P.c0)+' iniciales'+(P.ap>0?' y '+eur(P.ap)+' al mes':'')+'. Vende al cierre del día hábil siguiente a la revisión y compra '+(P.L===1?'una sesión después':P.L+' sesiones después')+'.';
-  S.opsCsv=['revision;tipo;peso_antes;peso_despues;refugio;vende;compra;fecha_venta;fecha_compra;ganancia_eur;impuestos_eur'].concat(E.map(e=>[isoD(D.t[e.i]),KT[e.kind],(e.from.w*100).toFixed(1).replace('.',','),(e.to.w*100).toFixed(1).replace('.',','),RFN[e.to.r],e.sells.map(x=>Math.round(x[1])+' EUR '+AN(a,x[0])).join(' | '),e.buys.map(x=>Math.round(x[1])+' EUR '+AN(a,x[0])).join(' | '),e.sellI!=null?isoD(D.t[e.sellI]):'',e.buyI!=null?isoD(D.t[e.buyI]):'',Math.round(e.gain),Math.round(e.tax)].join(';'))).join('\n');
-  renderOpList();
-}
-function renderOpList(){
-  const {P,rs}=S,a=P.a,isIO=e=>e.kind==='in'||e.kind==='out',L=rs.events.filter(e=>S.oF==='all'||(S.oF==='io')===isIO(e)).reverse(),lim=S.oAll?L.length:20,ls=x=>joinY(x.map(([k,v])=>eur(v)+' de '+AN(a,k)));
-  $('o-tab').innerHTML=L.length?`<thead><tr><th>Revisión</th><th>Qué hace</th><th class="n">Peso ${esc(del(a))}</th><th>Vende</th><th>Compra</th><th class="n">Ganancia al vender</th><th class="n">Impuestos</th></tr></thead><tbody>`+L.slice(0,lim).map(e=>`<tr><td>${fd(D.t[e.i])}</td><td>${KS[e.kind]}${KT[e.kind]}${e.kind==='ref'?' a '+RFN[e.to.r]:''}</td><td class="n"><span class="ml">Peso ${esc(del(a))}: </span>${esc(pc(e.from.w,0))} → ${esc(pc(e.to.w,0))}</td><td><span class="ml">Vende </span>${e.sells.length?esc(ls(e.sells))+` <span class="note">(${fd(D.t[e.sellI])})</span>`:'pendiente'}</td><td><span class="ml">Compra </span>${e.buys.length?esc(ls(e.buys))+` <span class="note">(${fd(D.t[e.buyI])})</span>`:'pendiente'}</td><td class="n"><span class="ml">Ganancia </span>${esc(eur(e.gain))}</td><td class="n"><span class="ml">Impuestos </span>${esc(eur(e.tax))}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td>No hay operaciones de este tipo en el periodo.</td></tr></tbody>';
+function renderSig(){
+  const {P,R,F}=S,a=P.a,s=R.s,E=F.ev,yrs=(D.t[D.n-1]-D.t[Math.min(D.n-1,readyDay(D,s))])/DAY/365.25,g=F.sig[2],b=F.base[2],lost=E.filter(r=>r.lost>=0).length;
+  $('o-title').textContent=tit(a)+': '+(E.length===1?'una C':E.length+' C')+' en '+nf(yrs,0)+' años, intervalo '+TN[P.tf].i;
+  $('o-sub').textContent=E.length?(g.n?'A los 24 meses había subido en '+g.up+' de '+g.n+'. Comprando cualquier día, el '+pc(b.up,0)+' de las veces. ':'')+(lost?'En '+lost+' de '+E.length+' el precio acabó perdiendo el suelo A después de comprar.':'En ninguna perdió después el suelo A.'):'No ha habido ninguna en este intervalo.';
+  $('oc-t').textContent=tit(a)+' en euros, con cada C (escala logarítmica)';drawSig();
+  $('o-sum').innerHTML='<thead><tr><th>Plazo desde la compra</th><th class="n">Tras la C: mediana</th><th class="n">Sube</th><th class="n">Cualquier día: mediana</th><th class="n">Sube</th></tr></thead><tbody>'+HZ.map(([,t],k)=>{const x=F.sig[k],y=F.base[k];return `<tr><td>${t}</td><td class="n">${x.n?esc(spc(x.m)):'—'}</td><td class="n">${x.n?x.up+' de '+x.n:'—'}</td><td class="n">${y?esc(spc(y.m)):'—'}</td><td class="n">${y?esc(pc(y.up,0)):'—'}</td></tr>`;}).join('')+'</tbody>';
+  const L=E.slice().reverse(),lim=S.oAll?L.length:12,c=(l,x)=>`<td class="n"><span class="ml">${l} </span>${x}</td>`,v=x=>x==null?'<span class="note">aún no</span>':esc(spc(x,0));
+  $('o-tab').innerHTML=L.length?'<thead><tr><th>C confirmada</th><th>A, suelo</th><th>B, rebote</th><th>C, segundo suelo</th><th class="n">Compra</th><th class="n">6 meses</th><th class="n">12 meses</th><th class="n">24 meses</th><th class="n">Hasta hoy</th><th class="n">Peor momento</th><th>¿Perdió A?</th></tr></thead><tbody>'+L.slice(0,lim).map(r=>{const p=i=>esc(eu2(D[a][i])),d=i=>esc(fd(D.t[i]));return `<tr><td>${d(r.i)}</td><td><span class="ml">A </span>${p(r.A)}<small>${d(r.A)}</small></td><td><span class="ml">B </span>${p(r.B)}<small>${d(r.B)}</small></td><td><span class="ml">C </span>${p(r.C)}<small>${d(r.C)}</small></td>${r.b<0?'<td class="n" colspan="7"><span class="ml">Compra </span>en la próxima sesión</td>':c('Compra',p(r.b))+c('6 m',v(r.h[0]))+c('12 m',v(r.h[1]))+c('24 m',v(r.h[2]))+c('Hoy',v(r.now))+c('Peor',v(r.w))+`<td><span class="ml">¿Perdió A? </span>${r.lost>=0?'Sí, el '+d(r.lost):'No'}</td>`}</tr>`;}).join('')+'</tbody>':'<tbody><tr><td>No hay señales en este intervalo.</td></tr></tbody>';
   $('o-more').hidden=L.length<=lim;$('o-more').textContent='Ver todas ('+L.length+')';
-  for(const b of $('o-flt').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.f===S.oF));
+  const n2=x=>x==null?'':(x*100).toFixed(1).replace('.',','),n3=i=>i<0?'':String(+D[a][i].toFixed(4)).replace('.',','),di=i=>i<0?'':isoD(D.t[i]);
+  S.csv=['confirmada;A_fecha;A_precio;B_fecha;B_precio;C_fecha;C_precio;compra_fecha;compra_precio;a_6_meses_%;a_12_meses_%;a_24_meses_%;hasta_hoy_%;peor_momento_%;perdio_A'].concat(E.map(r=>[di(r.i),di(r.A),n3(r.A),di(r.B),n3(r.B),di(r.C),n3(r.C),di(r.b),n3(r.b),...(r.b<0?['','','','','','']:[n2(r.h[0]),n2(r.h[1]),n2(r.h[2]),n2(r.now),n2(r.w),di(r.lost)])].join(';'))).join('\n');
 }
 
 /* ---------- pruebas fijas y productos ---------- */
 function renderFixed(){
-  const F=x=>nf(x,2),lk=(u,t)=>`<a href="${u}">${t}</a>`,FMR='https://econpapers.repec.org/article/eeejbfina/v_3a34_3ay_3a2010_3ai_3a10_3ap_3a2530-2548.htm',AQ='https://www.aqr.com/Insights/Datasets/Century-of-Factor-Premia-Monthly',MOP='https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250',HOP='https://fairmodel.econ.yale.edu/ec439/hurst.pdf',SKW='https://econpapers.repec.org/RePEc:eee:jbfina:v:86:y:2018:i:c:p:143-158',BDG='https://www.cxoadvisory.com/value-premium/extracting-strategic-benefits-from-a-commodities-allocation';
-  const PUB=[['Las que más suben en 12 meses (momentum)',lk(FMR,'Fuertes, Miffre y Rallis')+': 10,1 % de alfa anual, 1979-2007',1.0,.10,-69],
-    ['Las que tienen la curva de futuros a favor',lk(FMR,'Fuertes, Miffre y Rallis')+': 12,7 % de alfa anual',-1.3,-.01,-77],
-    ['Momentum y curva a la vez',lk(FMR,'Fuertes, Miffre y Rallis')+': 21,0 % de alfa anual',1.3,.12,-60],
-    ['Valor, momentum y curva',lk(AQ,'AQR')+': Sharpe de 1,07 (1972-2006) y 0,48 (2007-2026)',3.1,.23,-63],
-    ['Las que han tenido más desplomes que subidas bruscas (asimetría)',lk(SKW,'Fernández-Pérez y otros')+': exceso significativo',5.3,.31,-48],
-    ['Las menos volátiles',lk(BDG,'Blitz y De Groot')+': combinada con otras dos, Sharpe de 0,70 (2002-2012)',4.1,.37,-37],
-    ['Tendencia a 12 meses en cada una',lk(MOP,'Moskowitz, Ooi y Pedersen')+': 58 futuros',2.3,.21,-34],
-    ['Tendencia a 1, 3 y 12 meses, igualando volatilidad',lk(HOP,'Hurst, Ooi y Pedersen')+': desde 1880',3.2,.35,-33],
-    ['Media de 10 meses en cada una','Regla clásica',3.5,.36,-32],
-    ['Canal 12/6 con volatilidad objetivo, en las 21','La regla de esta página, repartida',3.2,.49,-16,1],
-    ['Media de 10 meses, solo oro, plata, platino y paladio','Grupo elegido sabiendo que fue el mejor',8.9,.51,-38],
-    ['Comprar las 21 y mantener','Referencia',2.0,.16,-49],['Mantener la cesta Bloomberg','Referencia',.3,.04,-65],['Mantener bonos euro','Referencia',2.3,.40,-23],['Mantener oro','Referencia',8.7,.59,-37]];
-  $('x-pub').innerHTML='<thead><tr><th>Estrategia y resultado publicado</th><th class="n">Neto al año</th><th class="n">Sharpe</th><th class="n">Caída máxima</th></tr></thead><tbody>'+PUB.map(r=>`<tr${r[5]?' class="sel"':''}><td>${r[0]}<small>${r[1]}</small></td><td class="n">${nf(r[2])} %</td><td class="n">${F(r[3])}</td><td class="n">${nf(r[4],0)} %</td></tr>`).join('')+'</tbody>';
-  const ERA=[['Mantener',.05,null,.11,null,-.7,-71],['Canal 12/6 con volatilidad 15 %',.17,14,.17,17,2.2,-31,1],['Canal 12/3 con volatilidad 15 %',.16,14,.21,16,2.6,-28],['Canal 12/6 sin control de volatilidad',.12,13,.11,9,1.4,-52],['Momentum 12 con volatilidad 15 %',.21,15,.10,9,1.6,-39],['Momentum 9 con volatilidad 15 %',.17,13,.21,15,2.7,-35],['Media de 10 con volatilidad 15 %',.13,12,.14,10,1.9,-39],['Siempre dentro con volatilidad 15 %',.07,12,.12,13,1.4,-50]];
-  $('x-era').innerHTML='<thead><tr><th>Regla</th><th class="n">Sharpe hasta 2006</th><th class="n">Sharpe desde 2007</th><th class="n">Neto al año</th><th class="n">Caída máxima</th></tr></thead><tbody>'+ERA.map(r=>`<tr${r[7]?' class="sel"':''}><td>${r[0]}</td><td class="n">${F(r[1])}${r[2]==null?'':`<small>${r[2]} de 17</small>`}</td><td class="n">${F(r[3])}${r[4]==null?'':`<small>${r[4]} de 23</small>`}</td><td class="n">${nf(r[5])} %</td><td class="n">${nf(r[6],0)} %</td></tr>`).join('')+'</tbody>';
-  const ORO=[['Oro',[.19,-91,.49,-42],[-.18,-75,.15,-42],[.63,-39,.56,-32]],['Plata',[.14,-98,.45,-40],[-.07,-84,.23,-34],[.31,-67,.38,-35]],['Platino',[.09,-90,.45,-33],[.06,-71,.34,-33],[.10,-66,.05,-43]]],EP=['1971-2006','1984-2006','2007-2026'],c2=(s,d)=>`<td class="n">${F(s)}<small>${nf(d,0)} %</small></td>`;
-  $('x-oro').innerHTML='<thead><tr><th>Metal y época</th><th class="n">Mantener</th><th class="n">Regla</th></tr></thead><tbody>'+ORO.map(r=>r.slice(1).map((x,k)=>`<tr><td>${r[0]}, ${EP[k]}</td>${c2(x[0],x[1])+c2(x[2],x[3])}</tr>`).join('')).join('')+'</tbody>';
-  const ROLL={PHAU:[8.0,7.6,-.4],PHAG:[6.0,5.4,-.6],PHPT:[-.6,-1.1,-.5],COPA:[3.3,1.5,-1.9],ALUM:[1.3,-3.3,-4.5],NICK:[-3.0,-4.9,-1.9],ZINC:[2.5,.9,-1.6],CRUD:[-.4,-6.1,-5.7],BRNT:[-1.8,2.0,3.8],NGAS:[-5.2,-29.9,-24.7],CORN:[.1,-5.7,-5.8],WEAT:[-1.5,-12.5,-11.1],SOYB:[-.2,2.5,2.7],COFF:[4.5,-1.0,-5.5],COCO:[2.5,3.7,1.1],SUGA:[2.2,-1.9,-4.1],COTN:[1.1,-.3,-1.4]};
+  const pq=x=>(x>0?'+':'')+nf(x)+' %',tb=(id,h,rows)=>{$(id).innerHTML='<thead><tr>'+h.map((x,k)=>`<th${k?' class="n"':''}>${x}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>`<tr${r.sel?' class="sel"':''}>${(r.c||r).map((x,k)=>`<td${k?' class="n"':''}>${x}</td>`).join('')}</tr>`).join('')+'</tbody>';},two=(a,b)=>a+`<small>${b}</small>`;
+  // intervalo, fuente, nº, exceso 12/24/60 meses, sube tras C / cualquier día a 24 meses, pierde A en 12 meses
+  tb('x-tf',['Intervalo y datos','Nº de C','A 12 meses','A 24 meses','A 5 años','Sube a 24 meses<small>cualquier día</small>','Pierde A en un año'],FX.tf.map(r=>[two(r[0],r[1]),nf(r[2],0),pq(r[3]),`<b>${pq(r[4])}</b>`,pq(r[5]),two(r[6]+' %',r[7]+' %'),r[8]+' %']));
+  tb('x-fam',['A 24 meses','Día','Semana','Mes'],FX.fam.map(r=>[two(r[0],r[1]),...r.slice(2).map(([x,n])=>two(`<b>${pq(x)}</b>`,n+(n===1?' caso':' casos')))]));
+  tb('x-ctl',['A 24 meses, frente a cualquier día','Día','Semana','Mes'],FX.ctl.map(r=>({sel:r[4],c:[r[0],...r.slice(1,4).map(([x,y])=>two(pq(x),pq(y)))]})));
+  tb('x-wait',['Esperar a la C frente a comprar ya','Día','Semana','Mes','Día, con un tope de 12 meses'],FX.wait.map(r=>({sel:r[5],c:[r[0],...r.slice(1,5).map(pq)]})));
+  tb('x-keep',['Comprar y no vender','Neto al año','Caída máxima','Con salidas, neto al año','Con salidas, caída'],FX.keep.map(r=>({sel:r[5],c:[r[0],`<b>${nf(r[1])} %</b>`,nf(r[2],r[2]%1?1:0)+' %',nf(r[3])+' %',nf(r[4],0)+' %']})));
+  tb('x-amp',['Rebote pedido a B (intervalo de día)','Nº de C','A 24 meses, ETC','A 24 meses, futuros','Pierde A en un año'],FX.amp.map(r=>({sel:r[5],c:[r[0],nf(r[1],0),pq(r[2]),pq(r[3]),r[4]+' %']})));
   $('p-roll').innerHTML='<thead><tr><th>Materia prima</th><th class="n">Contado</th><th class="n">ETC</th><th class="n">Diferencia</th></tr></thead><tbody>'+Object.entries(ROLL).sort((x,y)=>x[1][2]-y[1][2]).map(([a,[s,e,d]])=>`<tr><td>${esc(tit(a))}</td><td class="n">${nf(s)} %</td><td class="n">${nf(e)} %</td><td class="n"><b>${d>0?'+':''}${nf(d)}</b></td></tr>`).join('')+'</tbody>';
   $('p-flt').innerHTML=[['all','Todos'],...FAM].map(([f,t])=>`<button type="button" data-f="${f}" aria-pressed="${f==='all'}">${t}</button>`).join('');
 }
 function renderProd(f='all'){
-  $('p-tab').innerHTML='<thead><tr><th>Materia prima</th><th>Producto</th><th>ISIN y símbolo</th><th class="n">Gastos</th><th class="n">Tamaño y tipo</th></tr></thead><tbody>'+PROD.filter(p=>f==='all'||MAT[p[0]][0]===f).map(p=>{const main=PROD.find(q=>q[0]===p[0])===p,m=main&&META?.productos?.[p[0]],nt=[main?'El que usa la página'+(m?' (hoy, '+eu2(m.precio)+' por participación)':''):'',p[7]].filter(Boolean).join('. ');return `<tr><td>${main?`<b>${esc(tit(p[0]))}</b>`:esc(tit(p[0]))}</td><td>${esc(p[1])}<small>${esc(nt)}.</small></td><td>${p[2]}<small>${p[3]?p[3]+' en Xetra':'No cotiza en Xetra'}</small></td><td class="n"><span class="ml">Gastos </span>${nf(p[4],2)} %</td><td class="n"><span class="ml">Tamaño </span>${p[5].toLocaleString('es-ES')} M€<small>${p[6]==='F'?'Físico':'Swap'}</small></td></tr>`;}).join('')+'</tbody>';
+  $('p-tab').innerHTML='<thead><tr><th>Materia prima</th><th>Producto</th><th>ISIN y símbolo</th><th class="n">Gastos</th><th class="n">Tamaño y tipo</th></tr></thead><tbody>'+PROD.filter(p=>f==='all'||MAT[p[0]][0]===f).map(p=>{const m1=main(p[0])===p,m=m1&&META?.productos?.[p[0]],nt=[m1?'El que usa la página'+(m?' (hoy, '+eu2(m.precio)+' por participación)':''):'',p[7]].filter(Boolean).join('. ');return `<tr><td>${m1?`<b>${esc(tit(p[0]))}</b>`:esc(tit(p[0]))}</td><td>${esc(p[1])}<small>${esc(nt)}.</small></td><td>${p[2]}<small>${p[3]?p[3]+' en Xetra':'No cotiza en Xetra'}</small></td><td class="n"><span class="ml">Gastos </span>${nf(p[4],2)} %</td><td class="n"><span class="ml">Tamaño </span>${p[5].toLocaleString('es-ES')} M€<small>${p[6]==='F'?'Físico':'Swap'}</small></td></tr>`;}).join('')+'</tbody>';
   for(const b of $('p-flt').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.f===f));
 }
 
-/* ---------- arranque ---------- */
+/* ---------- arranque de la página ---------- */
 function update(){
   if(!D)return;
-  const P=params(),X=trio(P,P.a);
-  $('n').closest('.fld').hidden=P.rule==='hold';$('m').closest('.fld').hidden=P.rule!=='canal';
-  $('sd-t').textContent=RL[P.rule].t+(P.rule==='canal'?' '+P.n+'/'+P.m:P.rule==='hold'?'':' '+P.n)+(P.vt?' · volatilidad '+pc(P.vt,0):' · sin control de volatilidad')+(P.ap>0?' · '+eur(P.ap)+' al mes':'');
-  if(!X||X.rs.N<250){$('p-msg').textContent='El periodo elegido es demasiado corto o está fuera de los datos: hace falta un año como mínimo.';return;}
-  $('p-msg').textContent='';
-  const full=X.rs.i1===D.n-1?X.rs:run(D,P.a,X.sg.T,runOpt(P,P.a,{end:null,c0:P.c0||10000}));
-  S={P,...X,full,oR:S?S.oR:5,oF:S?S.oF:'all',oAll:false};
-  renderHoy();renderBT();renderOps();stale();if(document.body.dataset.v==='todas')needAll();
+  const P=params(),X=compute(P);
+  for(const b of $('tf').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.tf===P.tf));
+  $('sd-t').textContent=isDef(P)?'Ajustes de la regla: los recomendados':'Ajustes de la regla: cambiados';$('look').placeholder=TF[P.tf].look;$('look-u').textContent=TN[P.tf].vs;
+  $('p-msg').textContent=X.zero?'Pon un capital inicial o una aportación mensual.':X.bad?'El periodo elegido es demasiado corto o está fuera de los datos: hace falta un año como mínimo.':'';
+  if(X.bad){const ok=compute({...P,ini:toMs(DEF.ini),fin:null,c0:P.c0||10000});if(ok.bad)return;Object.assign(X,ok);}
+  const r0=readyDay(D,X.s);
+  S={...X,P:X.P,WA:r0<D.n-250?waits(D,P.a,X.z,r0,D.n-1,0):null,oR:S?S.oR:0,oAll:false};
+  renderHoy();renderBT();renderSig();stale();if(document.body.dataset.v==='todas')needAll();
 }
 function stale(){const p=META?.productos?.[S.P.a],el=$('status');el.querySelector('.st')?.remove();if(!p?.fecha)return;const d=Math.round((D.t[D.n-1]-toMs(p.fecha))/DAY);if(d>7){const s=document.createElement('span');s.className='st';s.textContent=' Ojo: '+art(S.P.a)+' no tiene precio nuevo desde el '+fd(toMs(p.fecha))+', así que su señal puede estar equivocada.';el.append(s);}}
 let tmr=0;const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,200);};
-const SETK='materias-ajustes-v1',SAVE=['mat','rule','ref',...PRM.filter(x=>x!=='fin')];
-function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(Object.fromEntries(SAVE.map(id=>[id,$(id).value]))));}catch(e){}}
-try{const o=JSON.parse(localStorage.getItem(SETK)||'null');if(o)for(const id of SAVE){const x=o[id];if(x==null||(x===''&&id!=='cost'))continue;const el=$(id);if(el.tagName==='SELECT'&&![...el.options].some(op=>op.value===String(x)))continue;el.value=String(x);}}catch(e){}
-{const q=new URLSearchParams(location.search).get('m')?.toUpperCase();if(MAT[q])$('mat').value=q;}
-let prevRule=$('rule').value;loadPF($('mat').value);
-function setMat(a){$('mat').value=a;loadPF(a);saveSet();update();}
+const SETK='materias-ajustes-v2',SAVE=['mat',...PRM.filter(x=>x!=='fin')];
+function saveSet(){try{localStorage.setItem(SETK,JSON.stringify({tf:TFV,...Object.fromEntries(SAVE.map(id=>[id,$(id).value]))}));}catch(e){}}
+try{const o=JSON.parse(localStorage.getItem(SETK)||'null');if(o){if(TN[o.tf])TFV=o.tf;for(const id of SAVE){const x=o[id];if(x==null||(x===''&&id!=='cost'&&id!=='look'))continue;const el=$(id);if(el.tagName==='SELECT'&&![...el.options].some(op=>op.value===String(x)))continue;el.value=String(x);}}}catch(e){}
+{const q=new URLSearchParams(location.search),m=q.get('m')?.toUpperCase(),i={D:'D',W:'W',S:'W',M:'M'}[q.get('i')?.toUpperCase()];if(MAT[m])$('mat').value=m;if(i)TFV=i;}
+loadPF($('mat').value);
+function setMat(a,tf){$('mat').value=a;if(tf)TFV=tf;loadPF(a);saveSet();update();}
+const goHoy=()=>{location.hash='#hoy';};
 $('mat').addEventListener('change',()=>setMat($('mat').value));
-$('rule').addEventListener('change',()=>{const r=$('rule').value;if(+$('n').value===RL[prevRule].n)$('n').value=RL[r].n;prevRule=r;saveSet();update();});
-$('ref').addEventListener('change',()=>{saveSet();update();});
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button[data-tf]');if(b){TFV=b.dataset.tf;saveSet();update();}});
 for(const id of PRM){$(id).addEventListener('input',()=>{saveSet();later();});$(id).addEventListener('change',()=>{saveSet();update();});}
-$('reset').addEventListener('click',()=>{$('rule').value='canal';$('ref').value='TREND';prevRule='canal';for(const id of PRM)$(id).value=id==='fin'&&D?D.date[D.n-1]:DEF[id];saveSet();update();});
+for(const id of ['reset','reset2'])$(id).addEventListener('click',()=>{for(const k of PRM)if(id==='reset'?['amp','ret','conf','look'].includes(k):!['amp','ret','conf','look'].includes(k))$(k).value=k==='fin'&&D?D.date[D.n-1]:DEF[k];saveSet();update();});
 for(const k of PFI)$('pf-'+k).addEventListener('input',()=>{savePF();renderPF();});
+$('h-mx').addEventListener('click',e=>{const b=e.target.closest('button[data-tf]');if(b){TFV=b.dataset.tf;saveSet();update();scrollTo(0,0);}});
 $('t-flt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b){tF=b.dataset.f;drawAll();}});
-$('t-tab').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b){setMat(b.dataset.a);location.hash='#hoy';}});
+$('t-tab').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(b){setMat(b.dataset.a,b.dataset.tf);goHoy();}});
 $('p-flt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b)renderProd(b.dataset.f);});
-$('o-flt').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(b&&S){S.oF=b.dataset.f;S.oAll=false;renderOpList();}});
-$('o-more').addEventListener('click',()=>{if(S){S.oAll=true;renderOpList();}});
-$('o-rng').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b&&S){S.oR=+b.dataset.r;drawOp();}});
-$('b-sd').addEventListener('toggle',()=>{if($('b-sd').open)renderSens();});
-$('o-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(S?S.opsCsv:'');$('o-msg').textContent='Copiado: pégalo en una hoja de cálculo (separador punto y coma).';}catch(e){$('o-msg').textContent='El navegador no ha dejado copiar.';}});
+$('o-more').addEventListener('click',()=>{if(S){S.oAll=true;renderSig();}});
+$('o-rng').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b&&S){S.oR=+b.dataset.r;drawSig();}});
+async function copy(tx,msg,ok){try{await navigator.clipboard.writeText(tx);$(msg).textContent=ok;}catch(e){$(msg).textContent='El navegador no ha dejado copiar.';}}
+$('o-copy').addEventListener('click',()=>copy(S?S.csv:'','o-msg','Copiado: pégalo en una hoja de cálculo (separador punto y coma).'));
+$('tv-copy').addEventListener('click',()=>copy($('tv-src').textContent.trim()+'\n','tv-msg','Copiado: pégalo en el editor Pine de TradingView.'));
 /* ---------- ventanas de ayuda ---------- */
 const pop=$('pop');let popB=null,pin=false;
 function placePop(){if(!popB)return;const r=popB.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;let x=Math.max(12,Math.min(innerWidth-12-w,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+h>innerHeight-8&&r.top-8-h>8)y=r.top-8-h;pop.style.left=x+'px';pop.style.top=y+'px';}
@@ -992,10 +1178,9 @@ document.addEventListener('focusin',e=>{const b=e.target.closest?.('.q');if(b&&b
 document.addEventListener('focusout',e=>{if(e.target===popB&&!pin)hidePop();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popB){const b=popB;hidePop();b.focus();}});
 addEventListener('scroll',placePop,{passive:true});addEventListener('resize',placePop);
-/* ---------- ajustes plegables en el móvil y pestañas ---------- */
-const mq=matchMedia('(max-width:699px)'),sdSet=()=>{$('sd').open=!mq.matches;};sdSet();mq.addEventListener('change',sdSet);
-const VIEWS=['hoy','todas','backtest','operaciones','pruebas','productos','metodo'];
-function route(){let v=location.hash.slice(1);if(!VIEWS.includes(v))v='hoy';document.body.dataset.v=v;for(const s of document.querySelectorAll('main>section'))s.classList.toggle('on',s.dataset.view===v);for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'});}else a.removeAttribute('aria-current');}if(v==='todas')needAll();}
+/* ---------- pestañas ---------- */
+const VIEWS=['hoy','todas','backtest','senales','pruebas','productos','metodo'];
+function route(){let v=location.hash.slice(1);if(v==='operaciones')v='senales';if(!VIEWS.includes(v))v='hoy';document.body.dataset.v=v;for(const s of document.querySelectorAll('main>section'))s.classList.toggle('on',s.dataset.view===v);for(const a of document.querySelectorAll('.tabs a')){if(a.getAttribute('href')==='#'+v){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'});}else a.removeAttribute('aria-current');}if(v==='todas')needAll();}
 addEventListener('hashchange',()=>{route();scrollTo(0,0);});route();
 renderFixed();renderProd();
 /* ---------- datos ---------- */
