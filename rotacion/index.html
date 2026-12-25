@@ -737,11 +737,12 @@ function hoyState(){
   const nx=nextRev(last,fq),onlyCut=fq==='ws'&&!(rev?me:lastBDm(nx)===nx);
   let pl=plan(cur,wN,th);
   if(onlyCut&&!((wN.NDX||0)<(cur.NDX||0)-th))pl={ch:pl.ch,pairs:[],skip:true};
-  return {n,K,last,fq,rev,me,pd,wV,wN,cur,pl,nx,onlyCut};
+  // wA: cartera que sigue la aportación, la de la última revisión que ya tiene datos
+  return {n,K,last,fq,rev,me,pd,wV,wN,wA:rev&&!pl.skip?wN:wV,cur,pl,nx,onlyCut};
 }
 function renderHoy(){
   const {P,full}=S,H=hoyState();S.hoy=H;
-  const {n,K,last,fq,rev,pd,wV,wN,cur,pl,nx}=H;
+  const {n,K,last,fq,rev,pd,wV,wN,wA,cur,pl,nx}=H;
   $('h-when').textContent=ruleName(P,P.rule)+' · refugio: '+RF[P.ref]+' · '+FQT[fq]+'.';
   if(!rev){
     $('h-title').textContent='Mantén '+wtext(wV)+' hasta la revisión del '+fdm(nx);
@@ -778,7 +779,7 @@ function renderHoy(){
     steps.push('El dinero tarda de 2 a 8 días hábiles en llegar al fondo de destino y mientras tanto no está invertido.');
     steps.push('No toques nada más hasta la revisión del '+fdl(nx)+'.');
   }
-  if(P.ap>0)steps.push('Aportación de '+eur(P.ap)+' el primer día hábil de cada mes (la próxima, el '+fdl(nextDCA(todayMs()))+'): '+dcaHow(P,wV)+'.');
+  if(P.ap>0)steps.push('Aportación de '+eur(P.ap)+' el primer día hábil de cada mes (la próxima, el '+fdl(nextDCA(todayMs()))+'): '+dcaHow(P,wA)+'.');
   if(gold)steps.push('El oro solo se puede tener en un ETC: no es un traspaso, sino una venta y una compra en bolsa. La venta con ganancia tributa.');
   const ev=full.events.filter(e=>e.sells.length).pop();
   if(ev)steps.push('Último cambio de la estrategia: decisión del '+fd(D.t[ev.dec])+', '+joinY(pairUp(netEv(ev).sells,netEv(ev).buys).map(([a,b,x])=>pc(x,0)+' de '+LO[a]+' a '+LO[b]))+(ev.buyT!=null?' (compra el '+fd(D.t[ev.buyT])+').':', compra pendiente.'));
@@ -862,7 +863,7 @@ const evMove=e=>{const n=netEv(e);if(!n.buys.length)return n.sells.map(([a,fr])=
 const evText=e=>{const k=kindOf(e);return (e.wk?'Revisión semanal del ':'Revisión del ')+fd(D.t[e.dec])+': '+(k==='ref'?'cambia de refugio':KT[k]+' del '+pc(e.prev.NDX||0,0)+' al '+pc(e.target.NDX||0,0));};
 function renderAlerts(){
   if(!S||!S.hoy)return;
-  const {P,full,rs}=S,H=S.hoy,{rev,last,nx,pl,wV,wN,onlyCut}=H,today=todayMs();
+  const {P,full,rs}=S,H=S.hoy,{rev,last,nx,pl,wN,wA,onlyCut}=H,today=todayMs();
   $('a-when').textContent=ruleName(P,P.rule)+' · refugio: '+RF[P.ref]+' · '+FQT[P.fq]+(P.ap>0?' · aportación de '+eur(P.ap)+' al mes':'')+'.';
   const lastEv=full.events.filter(e=>e.sells.length).pop(),ep=full.pending&&lastEv&&lastEv.buyT==null?lastEv:null,items=[];let on=false,title,sub;
   if(rev&&pl.pairs.length){
@@ -882,7 +883,7 @@ function renderAlerts(){
     sub=(rev?'La revisión con el cierre del '+fdl(last)+' no pide cambios. ':'')+'Próxima revisión: cierre del '+fdl(nx)+'. Si toca mover dinero, aparecerá aquí el '+fdl(nextBD(nx))+' por la tarde.';
     if(!rev&&pl.pairs.length)items.push('Orientativo: si se revisara hoy, tocaría traspasar '+pairsText(pl.pairs)+'. Puede cambiar antes de la revisión.');
   }
-  if(P.ap>0)items.push('Próxima aportación, el '+fdl(nextDCA(today))+': '+eur(P.ap)+'; '+dcaHow(P,wV)+'.');
+  if(P.ap>0)items.push('Próxima aportación, el '+fdl(nextDCA(today))+': '+eur(P.ap)+'; '+dcaHow(P,wA)+'.');
   $('a-title').textContent=title;$('a-sub').textContent=sub;
   const card=$('a-ops');card.className='acard'+(on?' on':'');card.hidden=!items.length;card.innerHTML='<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   // próximas fechas
@@ -891,7 +892,7 @@ function renderAlerts(){
   if(P.ap>0){let d=nextDCA(today);while(d<=end){cal.push({t:d,k:'dca'});d=nextDCA(d+DAY);}}
   cal.sort((x,y)=>x.t-y.t||(x.k==='dca')-(y.k==='dca'));
   const CK={me:'Revisión de fin de mes',wk:P.fq==='ws'?'Revisión semanal (solo para bajar)':'Revisión semanal',dca:'Aportación'};
-  $('a-cal').innerHTML='<thead><tr><th>Fecha</th><th>Qué toca</th><th>Detalle</th></tr></thead><tbody>'+cal.map(c=>`<tr><td>${esc(fds(c.t))}</td><td>${esc(CK[c.k])}</td><td>${esc(c.k==='dca'?eur(P.ap)+': '+dcaHow(P,wV)+'.':'Con el cierre de ese día. '+(c.k==='wk'&&P.fq==='ws'?'Solo se reduce el Nasdaq si la señal empeora. ':'')+'La página dirá el '+fdl(nextBD(c.t))+', por la tarde, si toca traspasar.')}</td></tr>`).join('')+'</tbody>';
+  $('a-cal').innerHTML='<thead><tr><th>Fecha</th><th>Qué toca</th><th>Detalle</th></tr></thead><tbody>'+cal.map(c=>`<tr><td>${esc(fds(c.t))}</td><td>${esc(CK[c.k])}</td><td>${esc(c.k==='dca'?eur(P.ap)+': '+dcaHow(P,wA)+'.':'Con el cierre de ese día. '+(c.k==='wk'&&P.fq==='ws'?'Solo se reduce el Nasdaq si la señal empeora. ':'')+'La página dirá el '+fdl(nextBD(c.t))+', por la tarde, si toca traspasar.')}</td></tr>`).join('')+'</tbody>';
   // historial
   const rows=[],sl=P.apm==='ndx';
   for(const e of rs.events){if(!e.sells.length)continue;const why=evText(e)+(e.buyT==null?' (compra pendiente)':'');
