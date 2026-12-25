@@ -310,7 +310,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 <section id="v-pruebas" data-view="pruebas">
  <div class="wrap">
   <h2>Las reglas recortan las caídas, pero no ganan al Nasdaq de forma fiable</h2>
-  <p class="sub">Pruebas hechas con los ajustes recomendados, 0,40 % de gastos del fondo Nasdaq, 3 sesiones de traspaso y umbral del 5 %. Se calcularon el 18/12/2026 con datos hasta el 17/12/2026 y no cambian al mover los ajustes. Con el coste real del fondo (1,40 %), tanto la estrategia como mantener el Nasdaq ganan alrededor de un punto menos al año.</p>
+  <p class="sub">Pruebas hechas con los ajustes recomendados, 0,40 % de gastos del fondo Nasdaq, 3 sesiones de traspaso y umbral del 5 %. Se calcularon el 18/12/2026 con datos hasta el 17/12/2026 y no cambian al mover los ajustes. Contaban como hábiles los festivos del BCE, que ahora se saltan: la diferencia ronda las dos décimas de rentabilidad al año o menos. Con el coste real del fondo (1,40 %), tanto la estrategia como mantener el Nasdaq ganan alrededor de un punto menos al año.</p>
   <div class="cols mt">
    <div>
     <p class="lead"><b>Hecho:</b> desde 1999 la combinada ganó un <b>13,3 %</b> al año con una caída máxima del <b>29,8 %</b>; mantener el fondo, un 10,7 % con una caída del 83,4 %. Pero casi toda la ventaja viene de esquivar la burbuja puntocom (2000-2002).</p>
@@ -476,10 +476,15 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 const ROB=JSON.parse(document.getElementById('rob').textContent);
 /*ENGINE START*/
 const ASSETS=['NDX','EGB','MM','GOLD','WORLD'];
+// Días hábiles de la zona euro (calendario del BCE). Los festivos del archivo se saltan: esos días no se puede operar
+// y su variación se suma al siguiente día hábil, para que las fechas sean las mismas que las de los avisos.
+const DAY=864e5,HOL={};
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return Date.UTC(y,Math.floor(x/31)-1,x%31+1);}
+function isBD(ms){const d=new Date(ms),w=d.getUTCDay();if(w===0||w===6)return false;const y=d.getUTCFullYear();if(!HOL[y]){const e=easter(y);HOL[y]=new Set([Date.UTC(y,0,1),e-2*DAY,e+DAY,Date.UTC(y,4,1),Date.UTC(y,11,25),Date.UTC(y,11,26)]);}return !HOL[y].has(ms);}
 function parseCSV(txt){
   const L=txt.split(/\r?\n/).filter(s=>s.trim());
   const head=L[0].trim().split(','),rows=[];
-  for(let k=1;k<L.length;k++){const p=L[k].split(',');if(/^\d{4}-\d{2}-\d{2}$/.test(p[0]))rows.push(p);}
+  for(let k=1;k<L.length;k++){const p=L[k].split(',');if(/^\d{4}-\d{2}-\d{2}$/.test(p[0])&&isBD(Date.UTC(+p[0].slice(0,4),+p[0].slice(5,7)-1,+p[0].slice(8,10))))rows.push(p);}
   const n=rows.length,D={n,date:new Array(n),t:new Float64Array(n),ndays:new Float64Array(n)};
   for(let j=1;j<head.length;j++)D[head[j]]=new Float64Array(n);
   rows.forEach((p,i)=>{D.date[i]=p[0];D.t[i]=Date.UTC(+p[0].slice(0,4),+p[0].slice(5,7)-1,+p[0].slice(8,10));for(let j=1;j<head.length;j++)D[head[j]][i]=parseFloat(p[j]);if(i)D.ndays[i]=Math.round((D.t[i]-D.t[i-1])/864e5);});
@@ -542,7 +547,7 @@ function run(D,R,f,o){
         if(h[k]>target+th*V){const sell=h[k]-target,frac=sell/h[k],cost=sell*(tc[a]||0),gain=sell-basis[k]*frac;let tx=0;
           if(a in tax){const g=gain-carry[k];if(g>0){tx=g*tax[a];carry[k]=0;}else carry[k]=-g;}
           basis[k]*=1-frac;h[k]-=sell;transit+=sell-cost-tx;taxes+=tx;e.tax+=tx;e.sells.push([a,sell/Vt,sell]);}}
-      pB=[Math.min(t+L,i1),tw,e];pS=null;V=tot();
+      pB=[t+L,tw,e];pS=null;V=tot();
     }
     if(pB&&pB[0]===t){
       const tw=pB[1],e=pB[2],def=new Float64Array(K),Vt=V+hd;let sd=0;
@@ -562,8 +567,12 @@ function run(D,R,f,o){
     }
     V=tot();const Vt=V+hd;eq[t-i0]=Vt;nav[t-i0]=Vt/units;for(let k=0;k<K;k++)W[(t-i0)*K+k]=(h[k]+(k===0?hd:0))/Vt;
   }
+  // dest: pesos del dinero que rota; el que está en camino cuenta en el fondo al que va
+  const g=Float64Array.from(h),dest={},rot=tot();
+  if(transit>0&&pB){let sd=0;const def=ASSETS.map((a,k)=>Math.max(0,(pB[1][a]||0)*rot-h[k]));for(const x of def)sd+=x;if(sd>0)def.forEach((x,k)=>{g[k]+=transit*x/sd;});}
+  ASSETS.forEach((a,k)=>{dest[a]=rot>1e-9?g[k]/rot:0;});
   flows.push([D.t[i1],eq[N-1]]);
-  return {i0,i1,N,eq,nav,W,events,flows,taxes,contrib,dcaDays,hd,rot:tot(),pending:!!(pS||pB)};
+  return {i0,i1,N,eq,nav,W,events,flows,taxes,contrib,dcaDays,hd,rot,dest,pending:!!(pS||pB)};
 }
 function xirr(fl){const t0=fl[0][0],ts=fl.map(x=>(x[0]-t0)/864e5/365.25),cf=fl.map(x=>x[1]);let lo=-0.99,hi=1,mid=0;for(let it=0;it<200;it++){mid=(lo+hi)/2;let v=0;for(let k=0;k<cf.length;k++)v+=cf[k]/Math.pow(1+mid,ts[k]);if(v>0)lo=mid;else hi=mid;}return mid;}
 function metrics(D,res){
@@ -709,9 +718,6 @@ function yearBars(svg,rows,o){
 }
 
 /* ---------- calendario: días hábiles de la zona euro ---------- */
-const DAY=864e5,HOL={};
-function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),x=h+l-7*m+114;return Date.UTC(y,Math.floor(x/31)-1,x%31+1);}
-function isBD(ms){const d=new Date(ms),w=d.getUTCDay();if(w===0||w===6)return false;const y=d.getUTCFullYear();if(!HOL[y]){const e=easter(y);HOL[y]=new Set([Date.UTC(y,0,1),e-2*DAY,e+DAY,Date.UTC(y,4,1),Date.UTC(y,11,25),Date.UTC(y,11,26)]);}return !HOL[y].has(ms);}
 const nextBD=ms=>{let x=ms+DAY;while(!isBD(x))x+=DAY;return x;};
 const addBD=(ms,k)=>{let x=ms;for(let j=0;j<k;j++)x=nextBD(x);return x;};
 const lastBDm=ms=>{const d=new Date(ms);let e=Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0);while(!isBD(e))e-=DAY;return e;};
@@ -726,6 +732,8 @@ const FQS={m:'la estrategia solo decide con el último cierre de cada mes',w:'se
 const FQN={m:'Mensual',w:'Semanal',ws:'Semanal solo para bajar'};
 const APM={pesos:'repartidas como la cartera de la estrategia',ndxrot:'al fondo Nasdaq, que la revisión siguiente reparte',ndx:'al fondo Nasdaq, sin rotar'};
 const RFS={TREND:'bonos o monetario',MM:'monetario',MOMG:'el mejor de 3',MOMW:'el mejor de 4'};
+// Si aún no hay datos del cierre de fin de mes que decide la aportación, lo dice.
+function dcaIf(P,last,x){if(P.apm!=='pesos')return '';const c=lastBDm(Date.UTC(new Date(x).getUTCFullYear(),new Date(x).getUTCMonth(),0));return last<c?'. Es con la señal de ahora: lo decide el cierre del '+fdl(c):'';}
 function dcaHow(P,w){if(P.apm==='pesos')return 'compra '+joinY(wl(w).map(([a,v])=>eur(P.ap*v)+' de '+LO[a]))+', como la cartera de la estrategia';if(P.apm==='ndxrot')return 'cómprala toda en el fondo Nasdaq; la revisión siguiente la repartirá si hace falta';return 'cómprala toda en el fondo Nasdaq y no la traspases nunca';}
 
 /* ---------- Hoy ---------- */
@@ -735,13 +743,13 @@ function hoyState(){
   let pd=-1;for(let t=n-2;t>=0;t--)if(isDec(D,t,fq)){pd=t;break;}
   if(fq==='ws'){let pm=-1;for(let t=n-2;t>=0;t--)if(D.meIdx[t]>=0){pm=t;break;}const ew=full.events.filter(e=>e.wk&&e.dec>pm).pop();pd=ew?ew.dec:pm;}
   const wV=clean(f(D.mIdx[pd],pd)),wN=clean(f(K,n-1));
-  const N=full.N,Vt=full.eq[N-1],rot=full.rot,cur={};
-  ASSETS.forEach((a,k)=>{let x=full.W[(N-1)*5+k]*Vt;if(a==='NDX')x-=full.hd;cur[a]=rot>1e-9?Math.max(0,x)/rot:0;});
+  const cur=full.dest,busy=rev&&full.pending; // con un traspaso en camino no se hace otra revisión
   const nx=nextRev(last,fq),onlyCut=fq==='ws'&&!(rev?me:lastBDm(nx)===nx);
   let pl=plan(cur,wN,th);
   if(onlyCut&&!((wN.NDX||0)<(cur.NDX||0)-th))pl={ch:pl.ch,pairs:[],skip:true};
+  if(busy)pl={ch:pl.ch,pairs:[]};
   // wA: cartera que sigue la aportación, la de la última revisión que ya tiene datos
-  return {n,K,last,fq,rev,me,pd,wV,wN,wA:rev&&!pl.skip?wN:wV,cur,pl,nx,onlyCut};
+  return {n,K,last,fq,rev,me,pd,wV,wN,wA:rev&&!pl.skip&&!busy?wN:wV,cur,pl,nx,onlyCut};
 }
 function renderHoy(){
   const {P,full}=S,H=hoyState();S.hoy=H;
@@ -782,11 +790,11 @@ function renderHoy(){
     steps.push('El dinero tarda de 2 a 8 días hábiles en llegar al fondo de destino y mientras tanto no está invertido.');
     steps.push('No toques nada más hasta la revisión del '+fdl(nx)+'.');
   }
-  if(P.ap>0)steps.push('Aportación de '+eur(P.ap)+' el primer día hábil de cada mes (la próxima, el '+fdl(nextDCA(todayMs()))+'): '+dcaHow(P,wA)+'.');
+  if(P.ap>0)steps.push('Aportación de '+eur(P.ap)+' el primer día hábil de cada mes (la próxima, el '+fdl(nextDCA(todayMs()))+'): '+dcaHow(P,wA)+dcaIf(P,last,nextDCA(todayMs()))+'.');
   if(gold)steps.push('El oro solo se puede tener en un ETC: no es un traspaso, sino una venta y una compra en bolsa. La venta con ganancia tributa.');
   const ev=full.events.filter(e=>e.sells.length).pop();
-  if(ev)steps.push('Último cambio de la estrategia: decisión del '+fd(D.t[ev.dec])+', '+joinY(pairUp(netEv(ev).sells,netEv(ev).buys).map(([a,b,x])=>pc(x,0)+' de '+LO[a]+' a '+LO[b]))+(ev.buyT!=null?' (compra el '+fd(D.t[ev.buyT])+').':', compra pendiente.'));
-  if(full.pending)steps.unshift('Hay un traspaso en curso en la simulación: la cartera de la estrategia aún no tiene los pesos nuevos.');
+  if(ev)steps.push('Último cambio de la estrategia: decisión del '+fd(D.t[ev.dec])+', '+(ev.buyT!=null?joinY(pairUp(netEv(ev).sells,netEv(ev).buys).map(([a,b,x])=>pc(x,0)+' de '+LO[a]+' a '+LO[b]))+' (compra el '+fd(D.t[ev.buyT])+').':joinY(evMove(ev))+'.'));
+  if(full.pending&&ev)steps.unshift('Hay un traspaso en curso en la estrategia, pedido el '+fdl(D.t[ev.sellT])+': el dinero debería llegar hacia el '+fdl(addBD(D.t[ev.sellT],P.L))+'.');
   $('h-steps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');
   renderPF();
   // todas las reglas
@@ -862,7 +870,7 @@ function renderBT(){
 const netEv=e=>{if(e._n)return e._n;const m={};for(const [a,fr,x] of e.sells){const v=m[a]||(m[a]=[0,0]);v[0]-=fr;v[1]-=x;}for(const [a,fr,x] of e.buys){const v=m[a]||(m[a]=[0,0]);v[0]+=fr;v[1]+=x;}const sells=[],buys=[];for(const a in m){const [fr,x]=m[a];if(fr<-5e-4)sells.push([a,-fr,-x]);else if(fr>5e-4)buys.push([a,fr,x]);}return e._n={sells,buys};};
 const kindOf=e=>{const n=netEv(e);if(n.sells.some(x=>x[0]==='NDX'))return 'down';if(n.buys.some(x=>x[0]==='NDX'))return 'up';if(n.buys.length)return 'ref';const d=(e.target.NDX||0)-(e.prev.NDX||0);return d<-0.01?'down':d>0.01?'up':'ref';};
 const KT={down:'baja el Nasdaq',up:'sube el Nasdaq',ref:'cambia de refugio'};
-const evMove=e=>{const n=netEv(e);if(!n.buys.length)return n.sells.map(([a,fr])=>pc(fr,0)+' de '+NM[a]+' (compra pendiente)');return pairUp(n.sells,n.buys).map(([a,b,x])=>pc(x,0)+' de '+NM[a]+' a '+NM[b]);};
+const evMove=e=>{const n=netEv(e);if(!n.buys.length){const to=ORDER.filter(a=>(e.target[a]||0)>(e.prev[a]||0)+5e-4).map(a=>NM[a]);return n.sells.map(([a,fr])=>pc(fr,0)+' de '+NM[a]+(to.length?' a '+joinY(to):'')+', en camino');}return pairUp(n.sells,n.buys).map(([a,b,x])=>pc(x,0)+' de '+NM[a]+' a '+NM[b]);};
 const evText=e=>{const k=kindOf(e);return (e.wk?'Revisión semanal del ':'Revisión del ')+fd(D.t[e.dec])+': '+(k==='ref'?'cambia de refugio':KT[k]+' del '+pc(e.prev.NDX||0,0)+' al '+pc(e.target.NDX||0,0));};
 function renderAlerts(){
   if(!S||!S.hoy)return;
@@ -886,7 +894,7 @@ function renderAlerts(){
     sub=(rev?'La revisión con el cierre del '+fdl(last)+' no pide cambios. ':'')+'Próxima revisión: cierre del '+fdl(nx)+'. Si toca mover dinero, aparecerá aquí el '+fdl(nextBD(nx))+' por la tarde.';
     if(!rev&&pl.pairs.length)items.push('Orientativo: si se revisara hoy, tocaría traspasar '+pairsText(pl.pairs)+'. Puede cambiar antes de la revisión.');
   }
-  if(P.ap>0)items.push('Próxima aportación, el '+fdl(nextDCA(today))+': '+eur(P.ap)+'; '+dcaHow(P,wA)+'.');
+  if(P.ap>0)items.push('Próxima aportación, el '+fdl(nextDCA(today))+': '+eur(P.ap)+'; '+dcaHow(P,wA)+dcaIf(P,last,nextDCA(today))+'.');
   $('a-title').textContent=title;$('a-sub').textContent=sub;
   const card=$('a-ops');card.className='acard'+(on?' on':'');card.hidden=!items.length;card.innerHTML='<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
   // próximas fechas
