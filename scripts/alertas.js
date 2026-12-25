@@ -165,11 +165,13 @@ if (P.ap) {
   const fb = hoy >= lb ? nextBD(lb) : hoy >= f1 && hoy <= f1 + 4 * DAY ? f1 : null;
   if (fb) {
     const m = new Date(fb), tarde = hoy >= fb;
+    // hora de Madrid a la que suele acabar la primera actualización del día
+    const hora = new Date(fb + 12.5 * 36e5).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', minute: '2-digit' });
     avisos.push({
       title: 'Aportación de ' + MES[m.getUTCMonth()] + ' de ' + m.getUTCFullYear(),
       body: (!tarde ? '**Recordatorio: el ' + fdl(fb) + ' toca la aportación del mes.** Pídela ese día: ' : hoy === fb ? '**Hoy toca la aportación del mes:** ' : '**Toca la aportación del mes** (era el ' + fdl(fb) + '): ') + dcaHow(S.wA) + '.' +
         (P.apm === 'ndxrot' ? ' Si con las aportaciones el Nasdaq se pasa de su peso, la pestaña Alertas de la página, con tu cartera, te dirá cuánto traspasar.' : '') +
-        (tarde ? '' : '\n\nEse mismo día, hacia las 14:30, se conoce la revisión de fin de mes. Si te llega un aviso de traspaso, aplícalo contando también lo que acabas de aportar: la aportación sigue a la cartera nueva.') +
+        (tarde || P.apm !== 'pesos' ? '' : '\n\nAntes de pedirla, mira la página: ese día, hacia las ' + hora + ', ya dirá si la revisión de fin de mes pide traspasar. Si lo pide, te llegará también un aviso, y la aportación va al fondo nuevo.') +
         '\n\nPágina: ' + PAGINA + '#alertas\n\nCierra esta incidencia cuando la hayas hecho.',
     });
   }

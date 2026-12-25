@@ -2,8 +2,10 @@ name: Actualizar datos
 
 on:
   schedule:
-    # 13:15 UTC de lunes a sábado (14:15 en invierno y 15:15 en verano, hora de Madrid):
-    # ya están publicados el cierre de EE. UU. del día anterior y la curva de tipos del BCE.
+    # De lunes a sábado. A las 12:00 de Madrid ya están el cierre de EE. UU. del día anterior y la curva de
+    # tipos del BCE. GitHub suele empezar entre 30 y 50 minutos tarde: la primera acaba hacia las 13:30 en
+    # invierno y las 14:30 en verano (hora de Madrid). La segunda es por si el BCE no respondió en la primera.
+    - cron: '40 11 * * 1-6'
     - cron: '15 13 * * 1-6'
   workflow_dispatch:
     inputs:
