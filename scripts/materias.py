@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Actualiza data/materias/historico.csv, que lee la página «Rotación de materias primas».
+"""Actualiza data/materias/historico.csv, que lee la página «Materias primas: arranque A-B-C».
 
 Una columna por producto (ETC o ETF real, sin apalancar) con su precio de cierre en euros por título, sin
 cubrir el dólar: el coste de rolar los futuros y la comisión del producto ya están dentro del precio.
 Fuente: Yahoo Finance, bolsas de Londres (dólares, pasados a euros con el cambio de referencia del BCE) y
 Milán o París (euros). Con dos bolsas se usa la media; si se separan más de un 5 %, la que encaja con los
 días de alrededor. Además:
-  EGB, MM  bonos de gobierno euro y monetario (los refugios), copiados de data/rotacion/historico.csv
+  EGB, MM  bonos de gobierno euro (solo para comparar con la regla anterior) y monetario (donde espera el
+           dinero), copiados de data/rotacion/historico.csv
   EURUSD   cambio de referencia del BCE, de ese mismo archivo
 Los días son los de data/rotacion/historico.csv: hay que ejecutar antes scripts/rotacion.py.
 

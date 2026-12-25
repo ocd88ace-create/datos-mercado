@@ -29,12 +29,18 @@ Página `rotacion/index.html`: estrategia que tiene un fondo indexado al Nasdaq-
 - Para comprobarlo: Actions → «Actualizar datos» → «Run workflow» con «Crear además una incidencia de prueba» marcado. El correo dice qué tocaría hacer si hoy fuera el día.
 - Pruebas en local: `SECO=1 HASTA=2026-11-30 node scripts/alertas.js` escribe en pantalla lo que haría con los datos hasta esa fecha.
 
-## Rotación de materias primas
+## Materias primas: arranque A-B-C
 
-Página `materias/index.html`: sirve para 30 materias primas y cestas (oro, plata, cobre, petróleo, gas, trigo, café…) con ETC y ETF reales, en euros y sin apalancar. No usa la estrategia de la rotación Nasdaq, sino seguimiento de tendencia: entra cuando el cierre de mes es el más alto de 12, sale cuando es el más bajo de 6 e invierte según la volatilidad (objetivo del 15 %). El resto va a bonos euro o monetario. Pestañas: Hoy (señal, niveles y órdenes en euros), Todas (las 30 de un vistazo y si la regla compensa en cada una), Backtest desde 2008 con costes e impuestos, Operaciones, Pruebas (otras estrategias publicadas, con los mismos datos), Productos con ISIN y Método.
+Página `materias/index.html`: sirve para 30 materias primas y cestas (oro, plata, cobre, petróleo, gas, trigo, café…) con ETC y ETF reales, en euros y sin apalancar. No usa la estrategia de la rotación Nasdaq: busca el momento de compra y después mantiene siempre. Compra en la letra C de la estructura de arranque, en intervalos de día, semana o mes:
 
-- Se publica en `https://ocd88ace-create.github.io/datos-mercado/materias/`. Con `?m=` se abre en una materia prima concreta; por ejemplo, `?m=PHAG` para la plata.
-- `data/materias/historico.csv`: precio de cierre en euros de cada producto (la clave es su símbolo en Londres o Milán), más `EGB`, `MM` y `EURUSD`, copiados de la rotación.
+- A, el suelo: el cierre más bajo de los últimos 12 meses (día), 2 años (semana) o 3 años (mes).
+- B, el rebote: sube desde A al menos 1,5 veces lo que esa materia prima suele moverse en un mes.
+- C, el segundo suelo: devuelve al menos un tercio de la subida sin perder A. Se confirma cuando recupera un tercio de lo que cayó de B a C y se compra al cierre de la sesión siguiente. Un nuevo mínimo del periodo anula la estructura y pasa a ser A.
+
+Pestañas: Hoy (fase, niveles y qué hacer), Todas (las 30 en los tres intervalos y si compensa mantener cada una siempre), Backtest desde 2008 con costes e impuestos (comprando en la C, comprando ya, con la regla anterior con salidas y solo en el monetario), Señales (cada C y qué pasó después), Pruebas, Productos con ISIN y Método, que incluye el mismo indicador en Pine para TradingView.
+
+- Se publica en `https://ocd88ace-create.github.io/datos-mercado/materias/`. Con `?m=` y `?i=` se abre en una materia prima y un intervalo concretos (`D`, `S` o `M`); por ejemplo, `?m=PHAG&i=S` para la plata en semana.
+- `data/materias/historico.csv`: precio de cierre en euros de cada producto (la clave es su símbolo en Londres o Milán), más `MM`, `EGB` y `EURUSD`, copiados de la rotación. `MM` es el monetario, donde espera el dinero; `EGB`, los bonos euro que usa la comparación con la regla anterior.
 - `data/materias/meta.json`: última actualización y último precio de cada producto. Si uno deja de cotizar más de 7 días, la página lo avisa.
 - `scripts/materias.py`: recalcula las últimas 15 sesiones y añade las nuevas con Yahoo Finance; con `--todo` reconstruye el histórico desde 2008. Hay que ejecutarlo después de `scripts/rotacion.py`.
 - No tiene alertas por correo: las de `scripts/alertas.js` son solo de la rotación Nasdaq.
