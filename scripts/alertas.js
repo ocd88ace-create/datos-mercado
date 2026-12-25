@@ -7,7 +7,7 @@
 //
 // Variables de entorno:
 //   GITHUB_TOKEN, GITHUB_REPOSITORY  las pone GitHub Actions.
-//   PRUEBA=1   crea una incidencia de prueba con la situación de hoy, para comprobar que llega el correo.
+//   PRUEBA=1   crea una incidencia de prueba que dice qué tocaría hacer si hoy fuera el día.
 //   SECO=1     no llama a GitHub: escribe en pantalla lo que haría.
 //   HASTA=AAAA-MM-DD  usa los datos solo hasta esa fecha (para probar revisiones pasadas).
 //   HOY=AAAA-MM-DD    fecha de hoy (por defecto, la del sistema; con HASTA, el día hábil siguiente).
@@ -126,8 +126,10 @@ function senal(txt) {
   const N = full.N, Vt = full.eq[N - 1], rot = full.rot, cur = {};
   ASSETS.forEach((a, k) => { let x = full.W[(N - 1) * 5 + k] * Vt; if (a === 'NDX') x -= full.hd; cur[a] = rot > 1e-9 ? Math.max(0, x) / rot : 0; });
   let pl = plan(cur, wN, P.th);
-  if (rev && fq === 'ws' && !me && !((wN.NDX || 0) < (cur.NDX || 0) - P.th)) pl = { ch: pl.ch, pairs: [] };
-  return { D, n, last, rev, wV, wN, cur, pl };
+  const aplica = rev && (fq !== 'ws' || me || (wN.NDX || 0) < (cur.NDX || 0) - P.th);
+  if (rev && !aplica) pl = { ch: pl.ch, pairs: [] };
+  // wA: cartera que sigue la aportación, la de la última revisión que ya tiene datos
+  return { D, n, last, rev, wV, wN, wA: aplica ? wN : wV, cur, pl };
 }
 const S = senal(csv);
 const hoy = process.env.HOY ? toMs(process.env.HOY) : process.env.HASTA ? nextBD(S.last) : (() => { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); })();
@@ -163,22 +165,28 @@ if (P.ap) {
   const fb = hoy >= lb ? nextBD(lb) : hoy >= f1 && hoy <= f1 + 4 * DAY ? f1 : null;
   if (fb) {
     const m = new Date(fb), tarde = hoy >= fb;
+    // hora de Madrid a la que suele acabar la primera actualización del día
+    const hora = new Date(fb + 12.5 * 36e5).toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: 'numeric', minute: '2-digit' });
     avisos.push({
       title: 'Aportación de ' + MES[m.getUTCMonth()] + ' de ' + m.getUTCFullYear(),
-      body: (!tarde ? '**Recordatorio: el ' + fdl(fb) + ' toca la aportación del mes.** Pídela ese día: ' : hoy === fb ? '**Hoy toca la aportación del mes:** ' : '**Toca la aportación del mes** (era el ' + fdl(fb) + '): ') + dcaHow(S.wV) + '.' +
+      body: (!tarde ? '**Recordatorio: el ' + fdl(fb) + ' toca la aportación del mes.** Pídela ese día: ' : hoy === fb ? '**Hoy toca la aportación del mes:** ' : '**Toca la aportación del mes** (era el ' + fdl(fb) + '): ') + dcaHow(S.wA) + '.' +
         (P.apm === 'ndxrot' ? ' Si con las aportaciones el Nasdaq se pasa de su peso, la pestaña Alertas de la página, con tu cartera, te dirá cuánto traspasar.' : '') +
-        (tarde ? '' : '\n\nEse mismo día, hacia las 14:30, se conoce la revisión de fin de mes. Si te llega un aviso de traspaso, aplícalo contando también lo que acabas de aportar: la aportación sigue a la cartera nueva.') +
+        (tarde || P.apm !== 'pesos' ? '' : '\n\nAntes de pedirla, mira la página: ese día, hacia las ' + hora + ', ya dirá si la revisión de fin de mes pide traspasar. Si lo pide, te llegará también un aviso, y la aportación va al fondo nuevo.') +
         '\n\nPágina: ' + PAGINA + '#alertas\n\nCierra esta incidencia cuando la hayas hecho.',
     });
   }
 }
 if (process.env.PRUEBA) {
-  const nx = nextRev(S.last, fq);
   avisos.push({
     title: 'Prueba de alerta (' + fd(hoy) + '): puedes cerrarla',
-    body: '**Esto es una prueba para comprobar que las alertas te llegan por correo.** Ciérrala cuando la veas.\n\nSituación con los datos hasta el ' + fdl(S.last) + ': ' +
-      (S.rev ? (S.pl.pairs.length ? 'la revisión de ese cierre pide traspasar.' : 'la revisión de ese cierre no pide cambios.') : 'ese día no hubo revisión. Señal vigente: ' + wtext(S.wV) + '. Próxima revisión: cierre del ' + fdl(nx) + '.') +
-      '\n\nCuando una revisión pida mover dinero, llegará una incidencia como esta titulada «Toca traspasar: revisión del …», con las operaciones.\n\nPágina: ' + PAGINA,
+    body: '**Esto es una prueba: no tienes que hacer ninguna operación.** Así te llegarán los avisos de verdad.\n\n' +
+      '**Si hoy fuera el día, te pediría esto** (con datos hasta el ' + fdl(S.last) + '):\n\n' +
+      (P.ap ? '- Aportación del mes: ' + dcaHow(S.wA) + '.\n' : '') +
+      '- Revisión de la cartera: ' + (S.pl.pairs.length ? S.pl.pairs.map(opLine).join(' ') : 'no hay que traspasar nada. La estrategia sigue con ' + wtext(clean(S.cur)) + '.') +
+      '\n\nLa próxima revisión usa el cierre del ' + fdl(nextRev(S.last, fq)) + '. ' +
+      (P.ap ? 'El recordatorio de la aportación se titula «Aportación de …». ' : '') +
+      'Si una revisión pide mover dinero, el aviso se titula «Toca traspasar: revisión del …».' +
+      '\n\nPágina: ' + PAGINA + '#alertas\n\nCierra esta incidencia cuando la hayas visto.',
   });
 }
 

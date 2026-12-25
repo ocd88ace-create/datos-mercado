@@ -26,12 +26,12 @@ Página `rotacion/index.html`: estrategia que tiene un fondo indexado al Nasdaq-
 - `config/alertas-rotacion.json`: estrategia que siguen las alertas, recordatorio opcional de la aportación el último día hábil de cada mes (para pedirla el primer día hábil del siguiente, que es cuando compra el backtest) y `activas: false` para apagarlas. El repositorio es público: no guarda importes y las incidencias no los llevan.
 - La página usa esos ajustes la primera vez que se abre en un navegador, guarda en ese navegador lo que se cambie y, en la pestaña Alertas, avisa si sus ajustes no coinciden con los de los correos.
 - El correo llega si en GitHub tienes activadas las notificaciones por correo (Settings → Notifications) y sigues el repositorio, que es lo normal en los tuyos.
-- Para comprobarlo: Actions → «Actualizar datos» → «Run workflow» con «Crear además una incidencia de prueba» marcado.
+- Para comprobarlo: Actions → «Actualizar datos» → «Run workflow» con «Crear además una incidencia de prueba» marcado. El correo dice qué tocaría hacer si hoy fuera el día.
 - Pruebas en local: `SECO=1 HASTA=2026-11-30 node scripts/alertas.js` escribe en pantalla lo que haría con los datos hasta esa fecha.
 
 ## Actualización automática
 
-`.github/workflows/actualizar.yml` ejecuta los dos scripts de lunes a sábado a las 13:15 UTC, guarda los cambios en `data/` y después lanza las alertas por correo. También se puede lanzar a mano desde la pestaña Actions («Run workflow»).
+`.github/workflows/actualizar.yml` ejecuta los dos scripts de lunes a sábado a las 11:40 y a las 13:15 UTC (GitHub suele empezar entre 30 y 50 minutos tarde), guarda los cambios en `data/` y después lanza las alertas por correo. También se puede lanzar a mano desde la pestaña Actions («Run workflow»).
 
 Si el BCE o Yahoo no responden, la rotación no añade días y la ejecución siguiente recupera los que falten: la ejecución queda en verde, con un aviso en su resumen. Solo termina en error, y GitHub avisa por correo, cuando faltan dos días hábiles de datos o más.
 
