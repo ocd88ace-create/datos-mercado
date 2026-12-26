@@ -797,7 +797,7 @@ function renderHoy(){
   if(P.ap>0)steps.push('Aportación de '+eur(P.ap)+' el primer día hábil de cada mes (la próxima, el '+fdl(nextDCA(todayMs()))+'): '+dcaHow(P,wA)+dcaIf(P,last,nextDCA(todayMs()))+'.');
   if(gold)steps.push('El oro solo se puede tener en un ETC: no es un traspaso, sino una venta y una compra en bolsa. La venta con ganancia tributa.');
   const ev=full.events.filter(e=>e.sells.length).pop();
-  if(ev)steps.push('Último cambio de la estrategia: decisión del '+fd(D.t[ev.dec])+', '+(ev.buyT!=null?joinY(pairUp(netEv(ev).sells,netEv(ev).buys).map(([a,b,x])=>pc(x,0)+' de '+LO[a]+' a '+LO[b]))+' (compra el '+fd(D.t[ev.buyT])+').':joinY(evMove(ev))+'.'));
+  if(ev)steps.push('Último cambio de la estrategia: decisión del '+fd(D.t[ev.dec])+', '+(ev.buyT!=null?joinY(pairUp(netEv(ev).sells,netEv(ev).buys).map(([a,b,x])=>pc(x,0)+' de '+LO[a]+' a '+LO[b]))+' (compra el '+fd(D.t[ev.buyT])+').':joinY(evMove(ev))+'.')+' La página da por hecho que lo hiciste: si tienes otra cosa, escríbelo en «Mi cartera» y verás qué mover.');
   if(full.pending&&ev)steps.unshift('Hay un traspaso en curso en la estrategia, pedido el '+fdl(D.t[ev.sellT])+': el dinero debería llegar hacia el '+fdl(addBD(D.t[ev.sellT],P.L))+'.');
   $('h-steps').innerHTML=steps.map(s=>`<li>${esc(s)}</li>`).join('');
   renderPF();
@@ -907,7 +907,7 @@ function renderAlerts(){
   if(P.ap>0){let d=nextDCA(today);while(d<=end){cal.push({t:d,k:'dca'});d=nextDCA(d+DAY);}}
   cal.sort((x,y)=>x.t-y.t||(x.k==='dca')-(y.k==='dca'));
   const CK={me:'Revisión de fin de mes',wk:P.fq==='ws'?'Revisión semanal (solo para bajar)':'Revisión semanal',dca:'Aportación'};
-  $('a-cal').innerHTML='<thead><tr><th>Fecha</th><th>Qué toca</th><th>Detalle</th></tr></thead><tbody>'+cal.map(c=>`<tr><td>${esc(fds(c.t))}</td><td>${esc(CK[c.k])}</td><td>${esc(c.k==='dca'?eur(P.ap)+': '+dcaHow(P,wA)+'.':'Con el cierre de ese día. '+(c.k==='wk'&&P.fq==='ws'?'Solo se reduce el Nasdaq si la señal empeora. ':'')+'La página dirá el '+fdl(nextBD(c.t))+', por la tarde, si toca traspasar.')}</td></tr>`).join('')+'</tbody>';
+  $('a-cal').innerHTML='<thead><tr><th>Fecha</th><th>Qué toca</th><th>Detalle</th></tr></thead><tbody>'+cal.map(c=>`<tr><td>${esc(fds(c.t))}</td><td>${esc(CK[c.k])}</td><td>${esc(c.k==='dca'?eur(P.ap)+': '+dcaHow(P,wA)+dcaIf(P,last,c.t)+'.':'Con el cierre de ese día. '+(c.k==='wk'&&P.fq==='ws'?'Solo se reduce el Nasdaq si la señal empeora. ':'')+'La página dirá el '+fdl(nextBD(c.t))+', por la tarde, si toca traspasar.')}</td></tr>`).join('')+'</tbody>';
   // historial
   const rows=[],sl=P.apm==='ndx';
   for(const e of rs.events){if(!e.sells.length)continue;const why=evText(e)+(e.buyT==null?' (compra pendiente)':'');
