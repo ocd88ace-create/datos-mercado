@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T12:08:28+00:00",
+ "actualizado": "2026-12-26T13:48:04+00:00",
  "activos": {
   "NDX": {
    "simbolo": "^NDX",
@@ -12,7 +12,7 @@
    "simbolo": "^990100-USD-STRD",
    "ultimo": "2026-12-26",
    "filas": 10445,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "SPX": {
@@ -47,7 +47,7 @@
    "simbolo": "^N225",
    "ultimo": "2026-12-25",
    "filas": 10063,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "URTH": {
