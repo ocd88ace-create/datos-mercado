@@ -122,7 +122,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 .pop p{margin:0 0 6px;max-width:none}.pop p:last-child{margin-bottom:0}
 .sgrid{display:grid;gap:10px 18px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:700px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1040px){.sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.f-rule,.f-ref,.f-apm{grid-column:span 3}.f-fq{grid-column:span 2}}
+@media(min-width:1040px){.sgrid{grid-template-columns:repeat(6,minmax(0,1fr))}.f-ref,.f-apm{grid-column:span 3}.f-rule,.f-fq{grid-column:span 2}}
 .sd{flex:1 1 100%}.sd>summary{display:none}
 @media(max-width:699px){.sd>summary{display:flex;gap:10px;font-size:15px;color:var(--ink)}.sd>summary::after{content:"Cambiar";margin-left:auto;color:var(--acc);font-weight:700}.sd[open]>summary::after{content:"Cerrar"}.sd[open]>summary{margin-bottom:6px}}
 .otra{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:10px 14px;border:1px solid var(--acc);border-radius:10px;background:var(--panel);font-size:15px}.otra p{flex:1 1 320px;margin:0;max-width:none}.otra button{flex:none}
@@ -165,6 +165,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
     <option value="MM">Siempre monetario</option>
     <option value="MOMG">El mejor de bonos, oro (ETC) y monetario</option>
     <option value="MOMW">El mejor de bonos, oro, bolsa mundial y monetario</option></select></div>
+    <div class="fld f-rn"><div class="lt"><label for="rn">Meses del refugio</label><button type="button" class="q" data-h="rn" aria-label="Qué significa «Meses del refugio»" aria-describedby="hp-rn">?</button></div><input id="rn" type="number" min="2" max="24" step="1" value="10" inputmode="numeric"></div>
     <div class="fld f-fq"><div class="lt"><label for="fq">Revisión</label><button type="button" class="q" data-h="fq" aria-label="Qué significa «Revisión»" aria-describedby="hp-fq">?</button></div><select id="fq"><option value="m">Mensual, a fin de mes (recomendada)</option><option value="w">Semanal: cada viernes y a fin de mes</option><option value="ws">Semanal solo para bajar el Nasdaq</option></select></div>
     <div class="fld f-ap"><div class="lt"><label for="ap">Aportación al mes (€)</label><button type="button" class="q" data-h="ap" aria-label="Qué significa «Aportación al mes (€)»" aria-describedby="hp-ap">?</button></div><input id="ap" type="number" min="0" step="50" value="0" inputmode="decimal"></div>
     <div class="fld f-apm"><div class="lt"><label for="apm">Destino de la aportación</label><button type="button" class="q" data-h="apm" aria-label="Qué significa «Destino de la aportación»" aria-describedby="hp-apm">?</button></div><select id="apm"><option value="pesos">Repartida como la cartera de la estrategia</option><option value="ndxrot">Al Nasdaq; la revisión siguiente la reparte</option><option value="ndx">Al Nasdaq y se queda ahí (no rota)</option></select></div>
@@ -410,7 +411,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
      <li><b>Volatilidad:</b> invierte mín(100 %; 20 % ÷ volatilidad de las últimas 63 sesiones, anualizada).</li>
      <li><b>Combinada:</b> la mitad sigue a la tendencia (0 o 100 %) y la otra mitad a la volatilidad. Puede quedar, por ejemplo, en 81 % Nasdaq y 19 % refugio.</li>
      <li><b>Rotaciones parciales:</b> solo las hacen la combinada y la de solo volatilidad. Momentum y tendencia son todo o nada.</li>
-     <li><b>Refugio recomendado:</b> bonos euro si su valor está por encima de su media de 10 meses; si no, monetario. Las variantes «el mejor de…» eligen el que más subió en 6 meses, siempre que supere al monetario.</li>
+     <li><b>Refugio recomendado:</b> bonos euro si su valor está por encima de su media de 10 meses; si no, monetario. Las variantes «el mejor de…» eligen el que más subió en 6 meses, siempre que supere al monetario. Los meses se cambian en «Meses del refugio».</li>
      <li><b>Umbral:</b> si la cartera objetivo se aleja menos de un 5 % de la actual, no se toca.</li>
     </ul>
     <h3>Cómo ejecuta</h3>
@@ -449,10 +450,11 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
 </footer>
 <div id="help" hidden>
  <div id="hp-rule"><p><b>Regla.</b> Decide cuánto dinero va al Nasdaq en cada revisión.</p><p><b>Todo o nada</b>, 100 % Nasdaq o 100 % refugio. <b>Momentum</b>: dentro si el Nasdaq subió más que el monetario en los meses de la señal. <b>Tendencia</b>: dentro si está por encima de su media.</p><p><b>Por partes</b>, con rotaciones parciales. <b>Combinada</b>: la mitad sigue a la tendencia y la otra mitad a la volatilidad. <b>Solo volatilidad</b>: invierte menos cuanto más se agita el mercado.</p><p><b>Mantener</b>: nunca sale.</p></div>
- <div id="hp-ref"><p><b>Refugio.</b> Dónde va el dinero que sale del Nasdaq.</p><p>Recomendado: bonos euro si están por encima de su media de 10 meses; si no, monetario. Las opciones «el mejor de…» eligen el que más subió en 6 meses, si supera al monetario. El oro solo existe en ETC: no admite traspaso y cada venta con ganancia tributa.</p></div>
+ <div id="hp-ref"><p><b>Refugio.</b> Dónde va el dinero que sale del Nasdaq.</p><p>Recomendado: bonos euro si están por encima de su media de 10 meses; si no, monetario. Las opciones «el mejor de…» eligen el que más subió en 6 meses, si supera al monetario. Esos meses se cambian en «Meses del refugio». El oro solo existe en ETC: no admite traspaso y cada venta con ganancia tributa.</p></div>
  <div id="hp-fq"><p><b>Revisión.</b> Cada cuánto se mira la señal para decidir.</p><p><b>Mensual</b>: con el cierre del último día hábil de cada mes. <b>Semanal</b>: además, con el cierre de cada viernes. <b>Semanal solo para bajar</b>: los viernes solo se reduce el Nasdaq si la señal empeora; subirlo espera a fin de mes.</p><p>En las pruebas, revisar cada semana rindió menos y no redujo la caída máxima (pestaña Rotaciones).</p></div>
  <div id="hp-ap"><p><b>Aportación al mes.</b> Dinero que añades el primer día hábil de cada mes; 0 significa sin aportaciones.</p><p>Se usa en el backtest y en las alertas. Con aportaciones, el backtest compara la TIR: la rentabilidad que tiene en cuenta cuándo entra cada euro.</p></div>
  <div id="hp-apm"><p><b>Destino de la aportación.</b></p><p><b>Repartida</b>: compras cada fondo en la proporción de la cartera de la estrategia. <b>Al Nasdaq; la revisión siguiente la reparte</b>: una sola compra en el fondo Nasdaq; si con eso la cartera se aleja más que el umbral, la revisión traspasa lo que sobre. Da casi el mismo resultado. <b>Al Nasdaq y se queda ahí</b>: compras Nasdaq cada mes pase lo que pase y esa parte nunca se traspasa (aportación periódica pura).</p><p>Desde 1999, con 10.000 € y 500 € al mes: repartida, 13,1 % de TIR y caída máxima del 29,9 %; al Nasdaq sin rotar, 14,5 % y 57,6 %. Sin rotar rinde más, pero la caída crece a medida que esa parte pesa más.</p></div>
+ <div id="hp-rn"><p><b>Meses del refugio.</b> Cuántos meses mira la estrategia para elegir entre bonos euro y monetario cuando sale del Nasdaq. No cambia cuándo sale.</p><p>Con «bonos si suben» es la media de los últimos cierres de mes de los bonos (recomendado: 10). Con «el mejor de…» es el periodo en el que se compara la subida (recomendado: 6). Con menos meses cambia antes y más veces.</p><p>Con Momentum de 8 meses desde 1999, entre 6 y 24 meses sale casi lo mismo; con 5 o menos, algo peor y con más cambios. Los correos usan el valor de <code>meses_refugio</code> en su archivo de ajustes.</p></div>
  <div id="hp-n"><p><b>Meses de la señal.</b> Cuántos cierres de mes usa la media (tendencia) o el periodo con el que se compara (momentum).</p><p>Los valores clásicos son 10 y 12. Con 6 a 8 o con 14 meses la caída máxima histórica empeora mucho (pestaña Pruebas).</p></div>
  <div id="hp-vt"><p><b>Volatilidad objetivo.</b> La parte de volatilidad invierte en el Nasdaq el mínimo entre 100 % y el objetivo dividido entre la volatilidad reciente (anualizada).</p><p>Con 20 % y una volatilidad del 40 %, invierte la mitad. Un objetivo más alto deja más tiempo en el Nasdaq y aumenta la caída.</p></div>
  <div id="hp-vn"><p><b>Ventana de volatilidad.</b> Número de sesiones de bolsa con las que se mide la volatilidad: 63 sesiones son unos 3 meses.</p><p>Una ventana corta reacciona antes, pero rota más.</p></div>
@@ -602,11 +604,13 @@ const isoD=ms=>{const d=new Date(ms);return d.getUTCFullYear()+'-'+pad(d.getUTCM
 const NM={NDX:'Nasdaq-100',EGB:'Bonos euro',MM:'Monetario',GOLD:'Oro (ETC)',WORLD:'Bolsa mundial'};
 const LO={NDX:'Nasdaq',EGB:'bonos euro',MM:'monetario',GOLD:'oro',WORLD:'bolsa mundial'};
 const ORDER=['NDX','WORLD','GOLD','EGB','MM'];
+const RND={TREND:10,MM:10,MOMG:6,MOMW:6}; // meses del refugio recomendados
+const refT=P=>RF[P.ref]+(P.ref==='TREND'?' (media de '+P.rn+' meses)':P.ref==='MM'?'':' (subida en '+P.rn+' meses)');
 const RL={combo:{n:10,t:'Combinada'},mom:{n:12,t:'Momentum'},sma:{n:10,t:'Tendencia'},vol:{n:10,t:'Solo volatilidad'},bh:{n:10,t:'Mantener el Nasdaq'}};
 const RF={TREND:'bonos euro o monetario',MM:'monetario',MOMG:'el mejor de bonos, oro y monetario',MOMW:'el mejor de bonos, oro, bolsa mundial y monetario'};
-const DEF={n:10,vt:20,vn:63,ini:'1999-01-04',L:3,ter:'1.40',th:5,c0:10000,ap:0};
+const DEF={n:10,rn:10,vt:20,vn:63,ini:'1999-01-04',L:3,ter:'1.40',th:5,c0:10000,ap:0};
 const TC={GOLD:0.001},TAX={GOLD:0.21};
-const PRM=['n','vt','vn','ini','fin','L','ter','th','c0','ap'];
+const PRM=['n','rn','vt','vn','ini','fin','L','ter','th','c0','ap'];
 let D=null,R=null,feeKey=null,S=null;
 
 const wl=w=>ORDER.filter(a=>(w[a]||0)>=0.005).map(a=>[a,w[a]]).sort((x,y)=>y[1]-x[1]);
@@ -632,13 +636,13 @@ const opLine=([a,b,x,all,amt])=>{const g=a==='GOLD'||b==='GOLD',v=g?'Vende ':'Tr
 function params(){
   const num=(id,d)=>{const v=parseFloat($(id).value);return isFinite(v)?v:d;},cl=(x,a,b)=>Math.min(b,Math.max(a,x));
   const rule=$('rule').value,ref=$('ref').value,fq=$('fq').value,apm=$('apm').value;
-  return {rule,ref,fq,apm,n:Math.round(cl(num('n',RL[rule].n),2,24)),vt:cl(num('vt',20),5,60)/100,vn:Math.round(cl(num('vn',63),10,252)),
+  return {rule,ref,fq,apm,rn:Math.round(cl(num('rn',RND[ref]),2,24)),n:Math.round(cl(num('n',RL[rule].n),2,24)),vt:cl(num('vt',20),5,60)/100,vn:Math.round(cl(num('vn',63),10,252)),
     ini:Math.max(toMs($('ini').value)??toMs(DEF.ini),toMs(DEF.ini)),fin:toMs($('fin').value),L:Math.round(cl(num('L',3),0,15)),
     ter:cl(num('ter',1.4),0,3)/100,th:cl(num('th',5),0,30)/100,c0:Math.max(0,num('c0',10000)),ap:Math.max(0,num('ap',0))};
 }
 function mkRule(P,kind,dflt){
   const n=dflt?RL[kind].n:P.n,vt=dflt?0.2:P.vt,vn=dflt?63:P.vn;
-  const rk=P.ref==='MOMG'?{ref:'MOM',cands:['EGB','GOLD','MM'],lb:6}:P.ref==='MOMW'?{ref:'MOM',cands:['EGB','GOLD','WORLD','MM'],lb:6}:{ref:P.ref};
+  const rk=P.ref==='MOMG'?{ref:'MOM',cands:['EGB','GOLD','MM'],lb:P.rn}:P.ref==='MOMW'?{ref:'MOM',cands:['EGB','GOLD','WORLD','MM'],lb:P.rn}:{ref:P.ref,ref_n:P.rn};
   if(kind==='bh')return makeRule(D,R,'bh');
   if(kind==='combo')return makeRule(D,R,'combo',{n,vt,vn,...rk});
   if(kind==='mom')return makeRule(D,R,'trend',{kind:'mom',n,...rk});
@@ -754,7 +758,7 @@ function hoyState(){
 function renderHoy(){
   const {P,full}=S,H=hoyState();S.hoy=H;
   const {n,K,last,fq,rev,pd,wV,wN,wA,cur,pl,nx}=H;
-  $('h-when').textContent=ruleName(P,P.rule)+' · refugio: '+RF[P.ref]+' · '+FQT[fq]+'.';
+  $('h-when').textContent=ruleName(P,P.rule)+' · refugio: '+refT(P)+' · '+FQT[fq]+'.';
   if(!rev){
     $('h-title').textContent='Mantén '+wtext(wV)+' hasta la revisión del '+fdm(nx);
     $('h-sub').textContent=(pl.pairs.length?'Si se revisara hoy, la estrategia traspasaría '+pairsText(pl.pairs)+'.':'Si se revisara hoy, no habría que mover nada.')+' La próxima revisión es con el cierre del '+fdl(nx)+'.';
@@ -775,8 +779,8 @@ function renderHoy(){
   if(P.rule==='combo'||P.rule==='vol'){const v=rvol(R.NDX,n-1,P.vn),x=Math.min(1,P.vt/v);
     figs.push([pc(v),'Volatilidad de las últimas '+P.vn+' sesiones, anualizada','Con objetivo del '+pc(P.vt,0)+', esa parte invierte el '+pc(x,0)+' en el Nasdaq.',P.rule==='vol']);}
   if(P.rule!=='bh'){
-    if(P.ref==='TREND'){let s=0;for(let k=K-9;k<K;k++)s+=M.EGB[k];const F=s/9,x=M.EGB[K]/F-1;figs.push([spc(x),'Bonos euro sobre su nivel de salida (media de 10 meses)',x>=0?'El refugio hoy serían los bonos.':'El refugio hoy sería el monetario.',false]);}
-    else if(P.ref!=='MM'){const c=P.ref==='MOMG'?['EGB','GOLD','MM']:['EGB','GOLD','WORLD','MM'],ws=c.map(a=>[a,momD(D,a,6,K,n-1)]).sort((p,q)=>q[1]-p[1]);figs.push([NM[ws[0][0]],'Refugio con más subida en 6 meses',ws.map(([a,v])=>NM[a]+' '+spc(v)).join(' · '),false]);}
+    if(P.ref==='TREND'){let s=0;for(let k=K-P.rn+1;k<K;k++)s+=M.EGB[k];const F=s/(P.rn-1),x=M.EGB[K]/F-1;figs.push([spc(x),'Bonos euro sobre su nivel de salida (media de '+P.rn+' meses)',x>=0?'El refugio hoy serían los bonos.':'El refugio hoy sería el monetario.',false]);}
+    else if(P.ref!=='MM'){const c=P.ref==='MOMG'?['EGB','GOLD','MM']:['EGB','GOLD','WORLD','MM'],ws=c.map(a=>[a,momD(D,a,P.rn,K,n-1)]).sort((p,q)=>q[1]-p[1]);figs.push([NM[ws[0][0]],'Refugio con más subida en '+P.rn+' meses',ws.map(([a,v])=>NM[a]+' '+spc(v)).join(' · '),false]);}
   }
   $('h-figs').innerHTML=figs.map(([v,l,e,hot])=>`<div class="fig${hot?' hot':''}"><b>${esc(v)}</b><span>${esc(l)}</span><em>${esc(e)}</em></div>`).join('');
   // pasos
@@ -846,7 +850,7 @@ function renderPF(){
 function renderBT(){
   const {P,rs,rb,ms,mb}=S,t0=D.t[rs.i0],t1=D.t[rs.i1],dca=P.ap>0;
   $('b-title').textContent=ruleName(P,P.rule)+': '+pc(ms.cagr)+' al año y caída máxima del '+pc(-ms.maxdd);
-  $('b-sub').textContent='Mantener el fondo del Nasdaq en el mismo periodo: '+pc(mb.cagr)+' al año y '+pc(-mb.maxdd)+' de caída máxima. Del '+fd(t0)+' al '+fd(t1)+' ('+nf(ms.yrs,1)+' años), con refugio '+RF[P.ref]+', '+FQT[P.fq]+', '+pc(P.ter,2)+' de coste del fondo y '+P.L+' sesiones por traspaso'+(P.ap>0?'; aportaciones de '+eur(P.ap)+' al mes, '+APM[P.apm]:'')+'.';
+  $('b-sub').textContent='Mantener el fondo del Nasdaq en el mismo periodo: '+pc(mb.cagr)+' al año y '+pc(-mb.maxdd)+' de caída máxima. Del '+fd(t0)+' al '+fd(t1)+' ('+nf(ms.yrs,1)+' años), con refugio '+refT(P)+', '+FQT[P.fq]+', '+pc(P.ter,2)+' de coste del fondo y '+P.L+' sesiones por traspaso'+(P.ap>0?'; aportaciones de '+eur(P.ap)+' al mes, '+APM[P.apm]:'')+'.';
   const pair=(h,a,b,f,abs)=>{const mx=Math.max(Math.abs(a),Math.abs(b))||1;return `<div class="pair"><div class="h">${esc(h)}</div>${[['Estrategia',a,'i-acc'],['Mantener',b,'i-bh']].map(([l,v,c])=>`<div class="pr"><span>${l}</span><div class="tr"><i class="${c}" style="width:${(Math.abs(v)/mx*100).toFixed(1)}%"></i></div><b>${esc(f(abs?Math.abs(v):v))}</b></div>`).join('')}</div>`;};
   $('b-pairs').innerHTML=(dca?pair('TIR con aportaciones',ms.irr,mb.irr,pc):pair('Rentabilidad anual',ms.cagr,mb.cagr,pc))+pair('Caída máxima',ms.maxdd,mb.maxdd,x=>pc(x),true)+pair('Volatilidad anual',ms.vol,mb.vol,pc)+pair('Peor año natural',ms.worst,mb.worst,pc);
   const fg=[[eur(rs.eq[rs.N-1]),'Valor final con la estrategia','Manteniendo: '+eur(rb.eq[rb.N-1])+(dca?' · aportado: '+eur(rs.contrib):' · invertido: '+eur(rs.contrib)),true],
@@ -875,7 +879,7 @@ const evText=e=>{const k=kindOf(e);return (e.wk?'Revisión semanal del ':'Revisi
 function renderAlerts(){
   if(!S||!S.hoy)return;
   const {P,full,rs}=S,H=S.hoy,{rev,last,nx,pl,wN,wA,onlyCut}=H,today=todayMs();
-  $('a-when').textContent=ruleName(P,P.rule)+' · refugio: '+RF[P.ref]+' · '+FQT[P.fq]+(P.ap>0?' · aportación de '+eur(P.ap)+' al mes':'')+'.';
+  $('a-when').textContent=ruleName(P,P.rule)+' · refugio: '+refT(P)+' · '+FQT[P.fq]+(P.ap>0?' · aportación de '+eur(P.ap)+' al mes':'')+'.';
   const lastEv=full.events.filter(e=>e.sells.length).pop(),ep=full.pending&&lastEv&&lastEv.buyT==null?lastEv:null,items=[];let on=false,title,sub;
   if(rev&&pl.pairs.length){
     on=true;const od=nextBD(last),E=eurPlan(wN,onlyCut);
@@ -943,7 +947,7 @@ function parcT(rs){const ev=rs.events.filter(e=>e.sells.length),n=ev.filter(parc
 function renderRot(){
   const {P,rs,rb,ms,mb,alt}=S,dca=P.ap>0,t0=D.t[rs.i0],t1=D.t[rs.i1];
   $('ro-title').textContent=P.rule==='bh'?'Mantener el Nasdaq no rota nunca':ms.switches+' rotaciones en '+nf(ms.yrs,1)+' años: '+nf(ms.swy,1)+' al año';
-  $('ro-sub').textContent=ruleName(P,P.rule)+', refugio '+RF[P.ref]+', '+FQT[P.fq]+', del '+fd(t0)+' al '+fd(t1)+'. Cada rotación se decide con un cierre, vende el día hábil siguiente y compra '+P.L+' sesiones después.'+parcT(rs);
+  $('ro-sub').textContent=ruleName(P,P.rule)+', refugio '+refT(P)+', '+FQT[P.fq]+', del '+fd(t0)+' al '+fd(t1)+'. Cada rotación se decide con un cierre, vende el día hábil siguiente y compra '+P.L+' sesiones después.'+parcT(rs);
   for(const el of document.querySelectorAll('.vL'))el.textContent=P.L;
   const used=ORDER.filter(as=>{const k=ASSETS.indexOf(as);for(let i=0;i<rs.N;i++)if(rs.W[i*5+k]>0.002)return true;return false;});
   $('ro-lga').innerHTML=P.rule!=='bh'?used.map(as=>`<span><span class="sw b-${as}"></span>${NM[as]}</span>`).join(''):'';
@@ -990,6 +994,7 @@ function renderTests(){
 function update(){
   if(!D)return;
   const P=params();
+  $('rn').disabled=P.ref==='MM'||P.rule==='bh';
   // El desplegable muestra los meses que se usan de verdad: los del campo «Meses de la señal» en la regla elegida.
   for(const op of $('rule').options){const k=op.value,m=k===P.rule?P.n:nDe(k);if(k==='mom')op.textContent='Momentum de '+m+' meses · todo o nada';else if(k==='sma')op.textContent='Tendencia: media de '+m+' meses · todo o nada';}
   if(P.ter!==feeKey){R=netReturns(D,{NDX:P.ter+0.001,EGB:0.0012,MM:0.001,GOLD:0.0012,WORLD:0.001});feeKey=P.ter;}
@@ -1006,39 +1011,42 @@ function update(){
 let tmr=0;const later=()=>{clearTimeout(tmr);tmr=setTimeout(update,180);};
 /* ---------- ajustes guardados en este navegador y estrategia de los avisos por correo ---------- */
 const SETK='rotacion-ajustes-v1',SAVE=['rule','ref','fq','apm',...PRM.filter(x=>x!=='fin')];
-let CFG=null;const CFG0={"activas":true,"regla":"mom","refugio":"TREND","revision":"m","meses":8,"volatilidad_objetivo":20,"ventana_volatilidad":63,"umbral":5,"sesiones_traspaso":3,"gastos_nasdaq":1.4,"inicio":"1999-01-04","aviso_aportacion":true,"destino_aportacion":"pesos"}; /* copia de config/alertas-rotacion.json al generar la página: se usa si no se puede leer la de GitHub */
+let CFG=null;const CFG0={"activas":true,"regla":"mom","refugio":"TREND","meses_refugio":10,"revision":"m","meses":8,"volatilidad_objetivo":20,"ventana_volatilidad":63,"umbral":5,"sesiones_traspaso":3,"gastos_nasdaq":1.4,"inicio":"1999-01-04","aviso_aportacion":true,"destino_aportacion":"pesos"}; /* copia de config/alertas-rotacion.json al generar la página: se usa si no se puede leer la de GitHub */
 /* Hasta el 25/12/2026 el coste por defecto era 0,40 (solo la comisión): quien lo tuviera guardado sin tocarlo pasa al coste real. */
 const savedSet=(()=>{try{const o=JSON.parse(localStorage.getItem(SETK)||'null');if(o&&!o.cv&&+o.ter===0.4)o.ter=DEF.ter;return o;}catch(e){return null;}})();
-function applySet(o){for(const id of SAVE){const x=o[id];if(x==null||x==='')continue;const el=$(id);if(el.tagName==='SELECT'&&![...el.options].some(op=>op.value===String(x)))continue;el.value=String(x);}}
+function applySet(o){for(const id of SAVE){const x=o[id];if(x==null||x==='')continue;const el=$(id);if(el.tagName==='SELECT'&&![...el.options].some(op=>op.value===String(x)))continue;el.value=String(x);}
+  if(o.ref&&(o.rn==null||o.rn===''))$('rn').value=RND[$('ref').value];} // guardado antes de que existiera el ajuste
 function saveSet(){try{localStorage.setItem(SETK,JSON.stringify({...Object.fromEntries(SAVE.map(id=>[id,$(id).value])),cv:3}));}catch(e){}}
-const cfgToSet=c=>({rule:c.regla,ref:c.refugio,fq:c.revision,apm:c.destino_aportacion,n:c.meses,vt:c.volatilidad_objetivo,vn:c.ventana_volatilidad,th:c.umbral,L:c.sesiones_traspaso,ter:c.gastos_nasdaq,ini:c.inicio});
+const cfgToSet=c=>({rule:c.regla,ref:c.refugio,rn:c.meses_refugio,fq:c.revision,apm:c.destino_aportacion,n:c.meses,vt:c.volatilidad_objetivo,vn:c.ventana_volatilidad,th:c.umbral,L:c.sesiones_traspaso,ter:c.gastos_nasdaq,ini:c.inicio});
 /* Hasta el 25/12/2026 la página arrancaba con la Combinada: quien la tenga guardada sin haber tocado sus ajustes pasa a la estrategia de los avisos. */
 const deSerie=!!savedSet&&!(savedSet.cv>2)&&savedSet.rule==='combo'&&savedSet.ref==='TREND'&&savedSet.fq==='m'&&+savedSet.n===10&&+savedSet.vt===20&&+savedSet.vn===63&&+savedSet.th===5;
 /* Meses de partida de cada regla: los de los avisos en la suya. */
+const rnDe=f=>CFG&&CFG.refugio===f&&+CFG.meses_refugio>0?Math.round(+CFG.meses_refugio):RND[f];
 const nDe=r=>CFG&&CFG.regla===r&&+CFG.meses>0?Math.round(+CFG.meses):RL[r].n;
-function usaAvisos(){const c=cfgToSet(CFG);applySet({rule:c.rule,ref:c.ref,fq:c.fq,n:c.n,vt:c.vt,vn:c.vn,th:c.th,...(CFG.aviso_aportacion===true?{apm:c.apm}:{})});prevRule=$('rule').value;saveSet();}
+function usaAvisos(){const c=cfgToSet(CFG);applySet({rule:c.rule,ref:c.ref,rn:c.rn,fq:c.fq,n:c.n,vt:c.vt,vn:c.vn,th:c.th,...(CFG.aviso_aportacion===true?{apm:c.apm}:{})});prevRule=$('rule').value;prevRef=$('ref').value;saveSet();}
 if(savedSet)applySet(savedSet);
 const tipoR=k=>k==='bh'?'que no rota nunca':k==='combo'||k==='vol'?'que mueve el dinero por partes':'que es todo o nada';
 function renderCfg(){
   const el=$('a-cfg'),ot=$('otra');ot.hidden=true;if(!CFG||!S){el.hidden=true;return;}el.hidden=false;
   if(CFG.activas===false){el.textContent='Los avisos por correo están apagados (activas: false en config/alertas-rotacion.json).';return;}
-  const c=cfgToSet(CFG),P=S.P,cr={n:Math.round(+c.n||10),vt:(+c.vt||20)/100,vn:Math.round(+c.vn||63)},k=RL[c.rule]?c.rule:'combo';
+  const c=cfgToSet(CFG),P=S.P,cr={ref:c.ref,rn:Math.round(+c.rn||RND[c.ref]||10),n:Math.round(+c.n||10),vt:(+c.vt||20)/100,vn:Math.round(+c.vn||63)},k=RL[c.rule]?c.rule:'combo';
   const usesN=['combo','mom','sma'].includes(k),usesV=['combo','vol'].includes(k),d=[];
   if(P.rule!==k)d.push('la regla «'+ruleName(P,P.rule)+'», '+tipoR(P.rule)+', en vez de «'+ruleName(cr,k)+'», '+tipoR(k));
   else if((usesN&&P.n!==cr.n)||(usesV&&(Math.abs(P.vt-cr.vt)>1e-9||P.vn!==cr.vn)))d.push('la regla «'+ruleName(P,k)+'»'+(P.vn!==cr.vn&&usesV?' con otra ventana de volatilidad':'')+' en vez de «'+ruleName(cr,k)+'»');
   if(k!=='bh'&&P.rule!=='bh'&&P.ref!==c.ref)d.push('el refugio «'+(RFS[P.ref]||P.ref)+'» en vez de «'+(RFS[c.ref]||c.ref)+'»');
+  else if(k!=='bh'&&P.rule!=='bh'&&P.ref!=='MM'&&P.rn!==cr.rn)d.push(P.rn+' meses para elegir el refugio en vez de '+cr.rn);
   if(P.fq!==c.fq)d.push('la revisión «'+(FQN[P.fq]||'').toLowerCase()+'» en vez de «'+(FQN[c.fq]||'').toLowerCase()+'»');
   if(Math.abs(P.th-(+c.th||0)/100)>1e-9)d.push('un umbral del '+nf(P.th*100,0)+' % en vez del '+nf(+c.th||0,0)+' %');
   if(CFG.aviso_aportacion===true&&P.ap>0&&P.apm!==c.apm)d.push('otro destino para las aportaciones');
-  el.textContent='Tus avisos por correo siguen: '+ruleName(cr,k)+(k!=='bh'?' · refugio '+(RFS[c.ref]||c.ref):'')+' · revisión '+(FQN[c.fq]||'').toLowerCase()+' · umbral del '+(+c.th||0)+' %'+(CFG.aviso_aportacion===true?' · recordatorio de las aportaciones a fin de mes, '+(APM[c.apm]||''):'')+'.';
+  el.textContent='Tus avisos por correo siguen: '+ruleName(cr,k)+(k!=='bh'?' · refugio '+(RF[c.ref]?refT(cr):c.ref):'')+' · revisión '+(FQN[c.fq]||'').toLowerCase()+' · umbral del '+(+c.th||0)+' %'+(CFG.aviso_aportacion===true?' · recordatorio de las aportaciones a fin de mes, '+(APM[c.apm]||''):'')+'.';
   if(d.length){$('otra-t').textContent='Lo que ves no es lo que siguen tus correos. Aquí usas '+joinY(d).replace(/ %/g,'\u00a0%')+'.';ot.hidden=false;}
 }
 $('otra-b').addEventListener('click',()=>{if(!CFG)return;usaAvisos();update();});
-let prevRule=$('rule').value;
+let prevRule=$('rule').value,prevRef=$('ref').value;
 $('rule').addEventListener('change',()=>{const r=$('rule').value;if(+$('n').value===nDe(prevRule))$('n').value=nDe(r);prevRule=r;update();});
-$('ref').addEventListener('change',update);$('fq').addEventListener('change',update);$('apm').addEventListener('change',update);
+$('ref').addEventListener('change',()=>{const f=$('ref').value;if(+$('rn').value===rnDe(prevRef))$('rn').value=rnDe(f);prevRef=f;update();});$('fq').addEventListener('change',update);$('apm').addEventListener('change',update);
 for(const id of PRM){$(id).addEventListener('input',later);$(id).addEventListener('change',update);}
-$('reset').addEventListener('click',()=>{for(const id of PRM)$(id).value=id==='fin'&&D?D.date[D.n-1]:id==='n'?nDe($('rule').value):DEF[id];update();saveSet();});
+$('reset').addEventListener('click',()=>{for(const id of PRM)$(id).value=id==='fin'&&D?D.date[D.n-1]:id==='n'?nDe($('rule').value):id==='rn'?rnDe($('ref').value):DEF[id];update();saveSet();});
 for(const id of SAVE){$(id).addEventListener('change',saveSet);if(PRM.includes(id))$(id).addEventListener('input',saveSet);}
 const PFK=[...ASSETS,'SLV'];
 for(const a of PFK){const el=$('pf-'+a);el.addEventListener('input',()=>{try{localStorage.setItem('rotacion-cartera-v1',JSON.stringify(Object.fromEntries(PFK.map(x=>[x,$('pf-'+x).value]))));}catch(e){}renderPF();renderAlerts();});}
@@ -1085,7 +1093,7 @@ async function getText(u,onp){const r=await fetch(u,{cache:'no-cache'});if(!r.ok
   for(const u of ['../config/alertas-rotacion.json','https://raw.githubusercontent.com/ocd88ace-create/datos-mercado/main/config/alertas-rotacion.json']){
     try{const r=await fetch(u,{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.regla){CFG=j;break;}}}catch(e){}}
   if(!CFG)CFG=CFG0;
-  if(!savedSet){applySet(cfgToSet(CFG));prevRule=$('rule').value;}else if(deSerie)usaAvisos();
+  if(!savedSet){applySet(cfgToSet(CFG));prevRule=$('rule').value;prevRef=$('ref').value;}else if(deSerie)usaAvisos();
   update();
 })();
 }

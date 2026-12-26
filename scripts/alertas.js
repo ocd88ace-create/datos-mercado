@@ -30,7 +30,7 @@ const { ASSETS, isBD } = E;
 // Valores de reserva: los mismos que config/alertas-rotacion.json, por si falta el archivo o algún ajuste.
 const DEF = {
   activas: true, regla: 'mom', refugio: 'TREND', revision: 'm', meses: 8, volatilidad_objetivo: 20,
-  ventana_volatilidad: 63, umbral: 5, sesiones_traspaso: 3, gastos_nasdaq: 1.4, inicio: '1999-01-04',
+  ventana_volatilidad: 63, meses_refugio: 0, umbral: 5, sesiones_traspaso: 3, gastos_nasdaq: 1.4, inicio: '1999-01-04',
   aviso_aportacion: true, destino_aportacion: 'pesos',
 };
 let cfg = { ...DEF };
@@ -38,6 +38,7 @@ const fcfg = process.env.CONFIG || path.join(ROOT, 'config/alertas-rotacion.json
 if (fs.existsSync(fcfg)) cfg = { ...DEF, ...JSON.parse(fs.readFileSync(fcfg, 'utf8')) };
 else console.log('::warning title=Faltan los ajustes de las alertas::No está ' + path.relative(ROOT, fcfg) + ': se usan los de reserva de scripts/alertas.js.');
 const okv = (v, lista, d) => (lista.includes(v) ? v : d);
+const RND = { TREND: 10, MM: 10, MOMG: 6, MOMW: 6 }; // meses del refugio si el archivo no los trae
 const P = {
   rule: okv(cfg.regla, ['combo', 'mom', 'sma', 'vol', 'bh'], DEF.regla),
   ref: okv(cfg.refugio, ['TREND', 'MM', 'MOMG', 'MOMW'], 'TREND'),
@@ -62,6 +63,7 @@ const fdl = (ms) => new Date(ms).toLocaleDateString('es-ES', { weekday: 'long', 
 const NM = { NDX: 'Nasdaq-100', EGB: 'Bonos euro', MM: 'Monetario', GOLD: 'Oro (ETC)', WORLD: 'Bolsa mundial' };
 const LO = { NDX: 'Nasdaq', EGB: 'bonos euro', MM: 'monetario', GOLD: 'oro', WORLD: 'bolsa mundial' };
 const FNs = { NDX: 'fondo Nasdaq', EGB: 'fondo de bonos euro', MM: 'fondo monetario', GOLD: 'ETC de oro', WORLD: 'fondo de bolsa mundial' };
+P.rn = Math.round(Math.min(24, Math.max(2, +cfg.meses_refugio || RND[P.ref])));
 const ORDER = ['NDX', 'WORLD', 'GOLD', 'EGB', 'MM'];
 const RN = { combo: 'Combinada', mom: 'Momentum', sma: 'Tendencia', vol: 'Solo volatilidad', bh: 'Mantener el Nasdaq' };
 const RF = { TREND: 'bonos euro o monetario', MM: 'monetario', MOMG: 'el mejor de bonos, oro y monetario', MOMW: 'el mejor de bonos, oro, bolsa mundial y monetario' };
@@ -110,7 +112,7 @@ const csvAll = fs.readFileSync(path.join(ROOT, 'data/rotacion/historico.csv'), '
 const corta = (txt, d) => txt.split(/\r?\n/).filter((l) => !/^\d{4}-/.test(l) || l.slice(0, 10) <= d).join('\n');
 const csv = process.env.HASTA ? corta(csvAll, process.env.HASTA) : csvAll;
 const fq = P.fq;
-const rk = P.ref === 'MOMG' ? { ref: 'MOM', cands: ['EGB', 'GOLD', 'MM'], lb: 6 } : P.ref === 'MOMW' ? { ref: 'MOM', cands: ['EGB', 'GOLD', 'WORLD', 'MM'], lb: 6 } : { ref: P.ref };
+const rk = P.ref === 'MOMG' ? { ref: 'MOM', cands: ['EGB', 'GOLD', 'MM'], lb: P.rn } : P.ref === 'MOMW' ? { ref: 'MOM', cands: ['EGB', 'GOLD', 'WORLD', 'MM'], lb: P.rn } : { ref: P.ref, ref_n: P.rn };
 // Estado de la estrategia con los datos de txt, como la pestaña Hoy de la página. Sin aportaciones:
 // el aviso sigue la señal y no necesita importes.
 function senal(txt) {
@@ -140,7 +142,7 @@ const atraso = (ms) => { let k = 0, x = nextBD(ms); while (x < hoy) { x = nextBD
 let tr = -1;
 for (let t = S.n - 1; t >= 0 && S.n - t <= 8; t--) if (isRev(S.D.t[t], fq)) { if (atraso(S.D.t[t]) <= 3) tr = t; break; }
 const SR = tr < 0 ? null : tr === S.n - 1 ? S : senal(corta(csv, S.D.date[tr]));
-const desc = RN[P.rule] + ' (' + (P.rule === 'mom' ? P.n + ' meses' : P.rule === 'vol' ? 'volatilidad ' + Math.round(P.vt * 100) + ' %' : P.rule === 'bh' ? 'sin rotación' : P.n + ' meses' + (P.rule === 'combo' ? ' + volatilidad ' + Math.round(P.vt * 100) + ' %' : '')) + '), refugio ' + RF[P.ref] + ', ' + FQT[fq];
+const desc = RN[P.rule] + ' (' + (P.rule === 'mom' ? P.n + ' meses' : P.rule === 'vol' ? 'volatilidad ' + Math.round(P.vt * 100) + ' %' : P.rule === 'bh' ? 'sin rotación' : P.n + ' meses' + (P.rule === 'combo' ? ' + volatilidad ' + Math.round(P.vt * 100) + ' %' : '')) + '), refugio ' + RF[P.ref] + (P.ref === 'TREND' ? ' (media de ' + P.rn + ' meses)' : P.ref === 'MM' ? '' : ' (subida en ' + P.rn + ' meses)') + ', ' + FQT[fq];
 const pie = '\n\n---\nAviso automático de la actualización diaria (GitHub Actions) con estos ajustes: ' + desc + ', umbral del ' + pc(P.th, 0) + '. Se cambian en `config/alertas-rotacion.json`. Es una simulación con datos estimados, no asesoramiento financiero.';
 
 const avisos = [];
