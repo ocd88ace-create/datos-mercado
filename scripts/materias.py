@@ -4,8 +4,11 @@
 Una columna por producto (ETC o ETF real, sin apalancar) con su precio de cierre en euros por título, sin
 cubrir el dólar: el coste de rolar los futuros y la comisión del producto ya están dentro del precio.
 Fuente: Yahoo Finance, bolsas de Londres (dólares, pasados a euros con el cambio de referencia del BCE) y
-Milán o París (euros). Con dos bolsas se usa la media; si se separan más de un 5 %, la que encaja con los
-días de alrededor. Además:
+Milán o París (euros). Con dos bolsas se usa la media; si se separan más de un 5 %, la más cercana al último
+precio. Un salto de más del 12 % que solo da una bolsa espera al cierre siguiente. Así cada precio sale de lo
+que se sabía ese día, sin mirar los siguientes, y las pruebas de la página ven lo mismo que se habría visto.
+Un precio repetido es un día sin cierre (fiesta, sin operaciones o fallo de Yahoo): la página no lo cuenta.
+Además:
   EGB, MM  bonos de gobierno euro (solo para comparar con la regla anterior) y monetario (donde espera el
            dinero), copiados de data/rotacion/historico.csv
   EURUSD   cambio de referencia del BCE, de ese mismo archivo
@@ -26,6 +29,9 @@ META = os.path.join(RAIZ, 'data', 'materias', 'meta.json')
 INICIO = dt.date(2008, 1, 2)
 VENTANA = 15        # sesiones que se recalculan en cada actualización
 CADUCA = 7          # días naturales sin cotizar a partir de los que un precio se considera parado
+SEPARA = .05        # separación entre las dos bolsas a partir de la que no se usa la media
+SALTO = .12         # salto que hay que confirmar si solo lo da una bolsa
+HORAS = 700         # días hacia atrás en los que Yahoo conserva los precios de cada hora
 LIMITE = time.time() + 6 * 60
 # Cierres de Milán que Yahoo da mal: el 16 y el 17 de julio de 2012 repiten un precio de junio, y en 2008 y hasta
 # agosto de 2012 llegan con un día de retraso. Los retrasados solo se descartan si está Londres, que lleva el día bueno.
@@ -46,10 +52,11 @@ SERIES = {
 }
 
 
-def yahoo(sym, divisa, desde):
-    """{fecha: cierre}, ajustado por contrasplits; vacío si no responde o cotiza en otra divisa"""
-    u = ('https://query1.finance.yahoo.com/v8/finance/chart/%s?period1=%d&period2=%d&interval=1d&events=div%%2Csplit'
-         % (urllib.parse.quote(sym, safe=''), int(time.mktime(desde.timetuple())), int(time.time()) + 86400))
+def pide(sym, desde, hasta, intervalo):
+    """respuesta de Yahoo para un símbolo, o None"""
+    u = ('https://query1.finance.yahoo.com/v8/finance/chart/%s?period1=%d&period2=%d&interval=%s&events=div%%2Csplit'
+         % (urllib.parse.quote(sym, safe=''), int(time.mktime(desde.timetuple())), int(time.mktime(hasta.timetuple())),
+            intervalo))
     for espera in (3, 15, 40, 0):
         if time.time() > LIMITE:
             break
@@ -59,17 +66,47 @@ def yahoo(sym, divisa, desde):
             if j.get('error') and j['error'].get('code') == 'Not Found':
                 break
             j = j['result'][0]
-            if j['meta'].get('currency') != divisa:
-                print('%s cotiza en %s y no en %s: no se usa' % (sym, j['meta'].get('currency'), divisa))
-                break
-            q = j['indicators']['quote'][0]['close']
-            adj = (j['indicators'].get('adjclose') or [{}])[0].get('adjclose') or q
-            off = j['meta'].get('gmtoffset', 0)
-            return {dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date(): c
-                    for t, c in zip(j['timestamp'], adj) if c and c > 0}
+            j['timestamp'], j['indicators']['quote'][0]['close']    # sin precios no sirve
+            return j
         except (ValueError, KeyError, TypeError, IndexError):
             time.sleep(max(0, min(espera, LIMITE - time.time())))
-    return {}
+    return None
+
+
+def cierres(j, ajustado=True):
+    """[(día, cierre o None)] de una respuesta de Yahoo, en orden"""
+    q = j['indicators']['quote'][0]['close']
+    adj = (j['indicators'].get('adjclose') or [{}])[0].get('adjclose') or q
+    off = j['meta'].get('gmtoffset', 0)
+    return [(dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date(), c)
+            for t, c in zip(j['timestamp'], adj if ajustado else q)]
+
+
+def por_horas(sym, dias, s):
+    """{día: último precio} de los días en que Yahoo no da el cierre diario pero sí los precios de cada hora"""
+    j = pide(sym, min(dias) - dt.timedelta(days=7), max(dias) + dt.timedelta(days=7), '60m')
+    h = {d: c for d, c in (cierres(j, False) if j else []) if c and c > 0}
+    # solo si en los días de alrededor coincide con el cierre diario: así no se cuela otra escala
+    cerca = [math.log(h[d] / s[d]) for d in h if d in s]
+    if not cerca or abs(statistics.median(cerca)) > .03:
+        return {}
+    return {d: h[d] for d in dias if d in h}
+
+
+def yahoo(sym, divisa, desde):
+    """{fecha: cierre}, ajustado por contrasplits; vacío si no responde o cotiza en otra divisa"""
+    j = pide(sym, desde, dt.date.today() + dt.timedelta(days=1), '1d')
+    if not j:
+        return {}
+    if j['meta'].get('currency') != divisa:
+        print('%s cotiza en %s y no en %s: no se usa' % (sym, j['meta'].get('currency'), divisa))
+        return {}
+    x = cierres(j)
+    s = {d: c for d, c in x if c and c > 0}
+    vacios = [d for d, c in x if d not in s and 0 < (dt.date.today() - d).days <= HORAS]
+    if vacios and s:
+        s.update(por_horas(sym, vacios, s))
+    return s
 
 
 def asof(serie, dias):
@@ -98,40 +135,27 @@ def reescala(x, otra):
                     x[d] += salto - real
 
 
-def sin_picos(x, umbral=.12):
-    """quita los cierres sueltos que saltan más de un 12 % y vuelven en tres días o menos"""
-    for k in (1, 2, 3):
-        ds = sorted(x)
-        v = [x[d] for d in ds]
-        malos = set()
-        for i in range(1, len(v) - k):
-            ida, vuelta = v[i] - v[i - 1], v[i + k] - v[i + k - 1]
-            if abs(ida) > umbral and ida * vuelta < 0 and abs(v[i + k] - v[i - 1]) < abs(ida) * .35:
-                malos.update(range(i, i + k))
-        for i in malos:
-            x.pop(ds[i], None)
-
-
 def combina(bolsas, dias):
-    """logaritmo del precio en euros de cada día a partir de una o dos bolsas"""
+    """{día: logaritmo del precio en euros} a partir de una o dos bolsas. Recorre los días en orden y decide cada precio
+    con los de ese día y el último aceptado: nunca con los siguientes."""
     for i, x in enumerate(bolsas):
         reescala(x, bolsas[1 - i] if len(bolsas) == 2 else None)
-    for x in bolsas:
-        sin_picos(x)
-    if len(bolsas) == 1:
-        return bolsas[0]
-    a, b = bolsas
-    media = {d: (a[d] + b[d]) / 2 for d in dias if d in a and d in b}
-    out = {}
-    for i, d in enumerate(dias):
-        if d in media:
-            out[d] = media[d]
-            if abs(a[d] - b[d]) > .05:
-                cerca = [media[q] for q in dias[max(0, i - 3):i + 4] if q in media]
-                m = statistics.median(cerca)
-                out[d] = a[d] if abs(a[d] - m) < abs(b[d] - m) else b[d]
-        elif d in a or d in b:
-            out[d] = a.get(d, b.get(d))
+    out, ultimo, duda = {}, None, None
+    for d in dias:
+        v = [x[d] for x in bolsas if d in x]
+        if not v:
+            continue
+        if len(v) == 2 and (ultimo is None or abs(v[0] - v[1]) <= SEPARA):
+            p = sum(v) / 2
+        else:
+            p = v[0] if len(v) == 1 else min(v, key=lambda q: abs(q - ultimo))
+        if len(v) == 1 and ultimo is not None and abs(p - ultimo) > SALTO:
+            # un salto así en una sola bolsa puede ser un error: cuenta si el cierre siguiente lo confirma
+            if duda is None or abs(p - duda) >= abs(p - ultimo):
+                duda = p
+                continue
+        out[d] = ultimo = p
+        duda = None
     return out
 
 

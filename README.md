@@ -35,16 +35,16 @@ Página `materias/index.html`: sirve para 30 materias primas y cestas (oro, plat
 
 - A, el suelo: el cierre más bajo de los últimos 12 meses (día), 2 años (semana) o 3 años (mes).
 - B, el rebote: sube desde A al menos 1,5 veces lo que esa materia prima suele moverse en un mes.
-- C, el segundo suelo: devuelve al menos un tercio de la subida sin perder A. Se confirma cuando recupera un tercio de lo que cayó de B a C y se compra al cierre de la sesión siguiente. Un nuevo mínimo del periodo anula la estructura y pasa a ser A.
+- C, el segundo suelo: devuelve al menos un tercio de la subida sin perder A. Se confirma cuando recupera un tercio de lo que cayó de B a C y se compra al cierre de la siguiente sesión con precio. Un nuevo mínimo del periodo anula la estructura y pasa a ser A.
 
 Pestañas: Hoy (fase, niveles y qué hacer), Todas (las 30 en los tres intervalos y si compensa mantener cada una siempre), Backtest desde 2008 con costes e impuestos (comprando en la C, comprando ya, con la regla anterior con salidas y solo en el monetario), Señales (cada C y qué pasó después), Pruebas, Productos con ISIN y Método, que incluye el mismo indicador en Pine para TradingView.
 
 - Se publica en `https://ocd88ace-create.github.io/datos-mercado/materias/`. Con `?m=` y `?i=` se abre en una materia prima y un intervalo concretos (`D`, `S` o `M`); por ejemplo, `?m=PHAG&i=S` para la plata en semana.
-- `data/materias/historico.csv`: precio de cierre en euros de cada producto (la clave es su símbolo en Londres o Milán), más `MM`, `EGB` y `EURUSD`, copiados de la rotación. `MM` es el monetario, donde espera el dinero; `EGB`, los bonos euro que usa la comparación con la regla anterior.
+- `data/materias/historico.csv`: precio de cierre en euros de cada producto (la clave es su símbolo en Londres o Milán), más `MM`, `EGB` y `EURUSD`, copiados de la rotación. `MM` es el monetario, donde espera el dinero; `EGB`, los bonos euro que usa la comparación con la regla anterior. Un precio igual al del día anterior significa que ese día no hubo cierre (fiesta, sin operaciones o fallo de Yahoo): la página no lo cuenta ni como vela ni como día de compra.
 - `data/materias/meta.json`: última actualización y último precio de cada producto. Si uno deja de cotizar más de 7 días, la página lo avisa.
-- `scripts/materias.py`: recalcula las últimas 15 sesiones y añade las nuevas con Yahoo Finance; con `--todo` reconstruye el histórico desde 2008. Hay que ejecutarlo después de `scripts/rotacion.py`.
+- `scripts/materias.py`: recalcula las últimas 15 sesiones y añade las nuevas con Yahoo Finance; con `--todo` reconstruye el histórico desde 2008. Hay que ejecutarlo después de `scripts/rotacion.py`. Decide si un precio es válido solo con los datos de ese día y el último aceptado, nunca con los siguientes, para que las pruebas vean lo mismo que se habría visto entonces. Si Yahoo no da un cierre reciente, usa el último precio de ese día en su serie por horas.
 - No tiene alertas por correo: las de `scripts/alertas.js` son solo de la rotación Nasdaq.
-- Las cifras de la pestaña Pruebas son fijas, calculadas el 25/12/2026.
+- Las cifras de la pestaña Pruebas son fijas, calculadas el 26/12/2026.
 
 ## Actualización automática
 
