@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T13:48:04+00:00",
+ "actualizado": "2026-12-28T12:26:43+00:00",
  "activos": {
   "NDX": {
    "simbolo": "^NDX",
@@ -45,9 +45,9 @@
   },
   "N225": {
    "simbolo": "^N225",
-   "ultimo": "2026-12-25",
-   "filas": 10063,
-   "añadidos": 0,
+   "ultimo": "2026-12-28",
+   "filas": 10064,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "URTH": {
