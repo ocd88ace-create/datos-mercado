@@ -1,127 +1,127 @@
 {
- "actualizado": "2026-12-29T14:03:43+00:00",
- "ultimo": "2026-12-28",
- "añadidos": 0,
+ "actualizado": "2026-12-30T12:18:37+00:00",
+ "ultimo": "2026-12-29",
+ "añadidos": 1,
  "productos": {
   "PHAU": {
-   "precio": 311.31,
-   "fecha": "2026-12-28"
+   "precio": 309.188,
+   "fecha": "2026-12-29"
   },
   "PHAG": {
-   "precio": 35.495,
-   "fecha": "2026-12-28"
+   "precio": 35.2496,
+   "fecha": "2026-12-29"
   },
   "PHPT": {
-   "precio": 116.62,
-   "fecha": "2026-12-28"
+   "precio": 119.09,
+   "fecha": "2026-12-29"
   },
   "PHPD": {
-   "precio": 79.02,
-   "fecha": "2026-12-28"
+   "precio": 79.35,
+   "fecha": "2026-12-29"
   },
   "PHPM": {
-   "precio": 194.86,
-   "fecha": "2026-12-28"
+   "precio": 194.81,
+   "fecha": "2026-12-29"
   },
   "COPA": {
-   "precio": 43.22,
-   "fecha": "2026-12-28"
+   "precio": 43.1122,
+   "fecha": "2026-12-29"
   },
   "ALUM": {
-   "precio": 3.4315,
-   "fecha": "2026-12-28"
+   "precio": 3.32875,
+   "fecha": "2026-12-29"
   },
   "NICK": {
-   "precio": 12.012,
-   "fecha": "2026-12-28"
+   "precio": 11.8271,
+   "fecha": "2026-12-29"
   },
   "ZINC": {
-   "precio": 12.042,
-   "fecha": "2026-12-28"
+   "precio": 12.0437,
+   "fecha": "2026-12-29"
   },
   "TINM": {
-   "precio": 90.0234,
-   "fecha": "2026-12-24"
+   "precio": 85.6828,
+   "fecha": "2026-12-29"
   },
   "LEAD": {
-   "precio": 14.7101,
-   "fecha": "2026-12-24"
+   "precio": 14.7369,
+   "fecha": "2026-12-29"
   },
   "AIGI": {
-   "precio": 16.03,
-   "fecha": "2026-12-28"
+   "precio": 15.8774,
+   "fecha": "2026-12-29"
   },
   "CRUD": {
-   "precio": 14.946,
-   "fecha": "2026-12-28"
+   "precio": 14.9777,
+   "fecha": "2026-12-29"
   },
   "BRNT": {
-   "precio": 88.4,
-   "fecha": "2026-12-28"
+   "precio": 88.629,
+   "fecha": "2026-12-29"
   },
   "NGAS": {
-   "precio": 3.9365,
-   "fecha": "2026-12-28"
+   "precio": 3.90248,
+   "fecha": "2026-12-29"
   },
   "UGAS": {
-   "precio": 81.97,
-   "fecha": "2026-12-28"
+   "precio": 82.7877,
+   "fecha": "2026-12-29"
   },
   "AIGE": {
-   "precio": 4.976,
-   "fecha": "2026-12-28"
+   "precio": 4.971,
+   "fecha": "2026-12-29"
   },
   "CORN": {
-   "precio": 15.598,
-   "fecha": "2026-12-28"
+   "precio": 15.8888,
+   "fecha": "2026-12-29"
   },
   "WEAT": {
-   "precio": 15.71,
-   "fecha": "2026-12-28"
+   "precio": 16.0241,
+   "fecha": "2026-12-29"
   },
   "SOYB": {
-   "precio": 28.02,
-   "fecha": "2026-12-28"
+   "precio": 28.21,
+   "fecha": "2026-12-29"
   },
   "COFF": {
-   "precio": 61.92,
-   "fecha": "2026-12-28"
+   "precio": 61.47,
+   "fecha": "2026-12-29"
   },
   "COCO": {
-   "precio": 8.50631,
-   "fecha": "2026-12-24"
+   "precio": 8.15513,
+   "fecha": "2026-12-29"
   },
   "SUGA": {
-   "precio": 10.024,
-   "fecha": "2026-12-28"
+   "precio": 10.123,
+   "fecha": "2026-12-29"
   },
   "COTN": {
-   "precio": 2.3585,
-   "fecha": "2026-12-28"
+   "precio": 2.34614,
+   "fecha": "2026-12-29"
   },
   "AIGA": {
-   "precio": 5.81,
-   "fecha": "2026-12-28"
+   "precio": 5.867,
+   "fecha": "2026-12-29"
   },
   "HOGS": {
-   "precio": 19.968,
-   "fecha": "2026-12-28"
+   "precio": 19.8341,
+   "fecha": "2026-12-29"
   },
   "CATL": {
-   "precio": 9.02057,
-   "fecha": "2026-12-24"
+   "precio": 9.10945,
+   "fecha": "2026-12-29"
   },
   "AIGC": {
-   "precio": 14.142,
-   "fecha": "2026-12-28"
+   "precio": 14.1439,
+   "fecha": "2026-12-29"
   },
   "COMF": {
-   "precio": 27.7279,
-   "fecha": "2026-12-24"
+   "precio": 27.3448,
+   "fecha": "2026-12-29"
   },
   "COMO": {
-   "precio": 34.685,
-   "fecha": "2026-12-28"
+   "precio": 34.56,
+   "fecha": "2026-12-29"
   }
  }
 }
