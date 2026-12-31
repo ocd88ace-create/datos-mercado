@@ -1,46 +1,46 @@
 {
- "actualizado": "2026-12-30T14:03:08+00:00",
+ "actualizado": "2026-12-31T12:21:31+00:00",
  "activos": {
   "NDX": {
    "simbolo": "^NDX",
-   "ultimo": "2026-12-29",
-   "filas": 10329,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 10330,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "MXWO": {
    "simbolo": "^990100-USD-STRD",
-   "ultimo": "2026-12-29",
-   "filas": 10447,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 10448,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "SPX": {
    "simbolo": "^GSPC",
-   "ultimo": "2026-12-29",
-   "filas": 10327,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 10328,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "SX5E": {
    "simbolo": "^STOXX50E",
-   "ultimo": "2026-12-29",
-   "filas": 4952,
-   "añadidos": 0,
+   "ultimo": "2026-12-31",
+   "filas": 4954,
+   "añadidos": 2,
    "fuente": "yahoo"
   },
   "IBEX": {
    "simbolo": "^IBEX",
-   "ultimo": "2026-12-29",
-   "filas": 8482,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 8483,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "DAX": {
    "simbolo": "^GDAXI",
-   "ultimo": "2026-12-29",
-   "filas": 9862,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 9863,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "N225": {
@@ -52,30 +52,30 @@
   },
   "URTH": {
    "simbolo": "URTH",
-   "ultimo": "2026-12-29",
-   "filas": 3762,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 3763,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "EEM": {
    "simbolo": "EEM",
-   "ultimo": "2026-12-29",
-   "filas": 5966,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 5967,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "GLD": {
    "simbolo": "GLD",
-   "ultimo": "2026-12-29",
-   "filas": 5562,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 5563,
+   "añadidos": 1,
    "fuente": "yahoo"
   },
   "TLT": {
    "simbolo": "TLT",
-   "ultimo": "2026-12-29",
-   "filas": 6144,
-   "añadidos": 0,
+   "ultimo": "2026-12-30",
+   "filas": 6145,
+   "añadidos": 1,
    "fuente": "yahoo"
   }
  }
