@@ -1,46 +1,46 @@
 {
- "actualizado": "2026-12-31T12:21:31+00:00",
+ "actualizado": "2026-12-31T14:01:46+00:00",
  "activos": {
   "NDX": {
    "simbolo": "^NDX",
    "ultimo": "2026-12-30",
    "filas": 10330,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "MXWO": {
    "simbolo": "^990100-USD-STRD",
    "ultimo": "2026-12-30",
    "filas": 10448,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "SPX": {
    "simbolo": "^GSPC",
    "ultimo": "2026-12-30",
    "filas": 10328,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "SX5E": {
    "simbolo": "^STOXX50E",
    "ultimo": "2026-12-31",
    "filas": 4954,
-   "añadidos": 2,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "IBEX": {
    "simbolo": "^IBEX",
    "ultimo": "2026-12-30",
    "filas": 8483,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "DAX": {
    "simbolo": "^GDAXI",
    "ultimo": "2026-12-30",
    "filas": 9863,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "N225": {
@@ -54,28 +54,28 @@
    "simbolo": "URTH",
    "ultimo": "2026-12-30",
    "filas": 3763,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "EEM": {
    "simbolo": "EEM",
    "ultimo": "2026-12-30",
    "filas": 5967,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "GLD": {
    "simbolo": "GLD",
    "ultimo": "2026-12-30",
    "filas": 5563,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   },
   "TLT": {
    "simbolo": "TLT",
    "ultimo": "2026-12-30",
    "filas": 6145,
-   "añadidos": 1,
+   "añadidos": 0,
    "fuente": "yahoo"
   }
  }
